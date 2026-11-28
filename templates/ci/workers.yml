@@ -1,0 +1,443 @@
+# ============================================================================
+# workers.yml — Workers 站统一流水线（Cloudflare Workers + OpenNext）
+# 适用：paid-tools（voice / headshot / photo-studio → HueMirror + YardCanvas）
+# 安装：复制到仓库 `.github/workflows/workers.yml`（paid-tools 根目录）。
+#
+# 阶段：typecheck → build（next）→ cf:build（open-next）→ bundle dry-run
+#       → 记录回滚点 → 部署（Workers Builds 或 wrangler）→ /api/version + /api/health
+#       → 关键路径回归（smoke 27 项 + monitor）→ 飞书通知
+#
+# 现状（2026-11-29）：
+#   - 已有 ci.yml：只验证（npm ci + typecheck + 3 个 next build），不跑 open-next、不部署；
+#     本模板是其超集，落地时用本文件替换 ci.yml 或在 ci.yml 里加 deploy job。
+#   - 生产部署当前走 Workers Builds（push main 自动构建），本模板的 deploy 仅 workflow_dispatch。
+#   - 已知缺口：/api/version 的 commit 仍是 dev（构建未注入 GIT_COMMIT）；
+#     本模板在构建/部署时注入 GIT_COMMIT，代码侧读取逻辑已存在，注入后即可 commit 对账。
+#
+# 占位 secrets：
+#   CLOUDFLARE_API_TOKEN         Workers Scripts:Edit（只放 environment production）
+#   CLOUDFLARE_ACCOUNT_ID
+#   FEISHU_WEBHOOK
+#   HARBOR_INGEST_TOKEN          V1 才需要
+# 占位 vars：
+#   HARBOR_INGEST_URL            V1 才需要
+# ============================================================================
+name: workers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "部署到 Cloudflare Workers（默认 false：只验证 + dry-run）"
+        type: boolean
+        default: false
+      target:
+        description: "只跑指定 worker：voice|headshot|photo（留空 = 全部）"
+        type: string
+        default: ""
+
+concurrency:
+  group: workers-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  NEXT_TELEMETRY_DISABLED: "1"
+  TARGET_FILTER: ${{ inputs.target }}
+
+jobs:
+  # --------------------------------------------------------------------------
+  # 1) 验证：typecheck + next build + open-next build + bundle dry-run
+  # --------------------------------------------------------------------------
+  verify:
+    name: typecheck+build+dry-run (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: voice
+            build: npm run build:voice
+            cf_build: npm run cf:build:voice
+            site_url: https://stemextractor.com
+            site_kind: voice
+          - app: headshot
+            build: npm run build:headshot
+            cf_build: npm run cf:build:headshot
+            site_url: https://headshotsnap.com
+            site_kind: headshot
+          - app: photo-studio
+            build: npm run build:photo
+            cf_build: npm run cf:build:photo
+            site_url: https://gethuemirror.com
+            site_kind: haircolor
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Skip（dispatch 指定了其他 target）
+        if: ${{ env.TARGET_FILTER != '' && matrix.app != env.TARGET_FILTER && env.TARGET_FILTER != 'photo' }}
+        run: echo "skip ${{ matrix.app }}"
+
+      - name: Setup Node ${{ env.NODE_VERSION }}
+        if: ${{ env.TARGET_FILTER == '' || matrix.app == env.TARGET_FILTER || env.TARGET_FILTER == 'photo' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install（npm ci）
+        if: ${{ env.TARGET_FILTER == '' || matrix.app == env.TARGET_FILTER || env.TARGET_FILTER == 'photo' }}
+        run: npm ci --no-audit --no-fund
+
+      - name: Prisma client（Workers 构建必需）
+        if: ${{ env.TARGET_FILTER == '' || matrix.app == env.TARGET_FILTER || env.TARGET_FILTER == 'photo' }}
+        run: npm run db:generate
+
+      - name: Typecheck（三个 app 一起，等价 npm run typecheck）
+        if: ${{ env.TARGET_FILTER == '' || matrix.app == env.TARGET_FILTER || env.TARGET_FILTER == 'photo' }}
+        run: npm run typecheck
+
+      - name: Build — ${{ matrix.app }}（next build）
+        if: ${{ env.TARGET_FILTER == '' || matrix.app == env.TARGET_FILTER || env.TARGET_FILTER == 'photo' }}
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ matrix.site_url }}
+          NEXT_PUBLIC_SITE_KIND: ${{ matrix.site_kind }}
+          GIT_COMMIT: ${{ github.sha }}
+        run: ${{ matrix.build }}
+
+      - name: Build — ${{ matrix.app }}（open-next / Workers bundle）
+        if: ${{ env.TARGET_FILTER == '' || matrix.app == env.TARGET_FILTER || env.TARGET_FILTER == 'photo' }}
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ matrix.site_url }}
+          NEXT_PUBLIC_SITE_KIND: ${{ matrix.site_kind }}
+          GIT_COMMIT: ${{ github.sha }}
+        run: ${{ matrix.cf_build }}
+
+      - name: Bundle dry-run（不部署，只验证产物可打包）
+        if: ${{ env.TARGET_FILTER == '' || matrix.app == env.TARGET_FILTER || env.TARGET_FILTER == 'photo' }}
+        working-directory: apps/${{ matrix.app }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_SITE_URL: ${{ matrix.site_url }}
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/.dry/${{ matrix.app }}"
+          npx wrangler deploy --dry-run --outdir "$OUT"
+          test -f "$OUT/worker.js" || { echo "::error::dry-run 未产出 worker.js"; exit 1; }
+          size=$(du -sh "$OUT" | cut -f1)
+          echo "dry-run OK: $OUT（$size）"
+          {
+            echo "### dry-run ${{ matrix.app }}"
+            echo "- bundle: $size"
+            echo "- commit: ${GITHUB_SHA:0:7}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload dry-run 产物摘要
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dryrun-${{ matrix.app }}
+          path: .dry/${{ matrix.app }}/worker.js
+          if-no-files-found: ignore
+          retention-days: 3
+
+  # --------------------------------------------------------------------------
+  # 2) 回滚点 + 部署（仅 dispatch 且 deploy=true）
+  # --------------------------------------------------------------------------
+  deploy:
+    name: deploy (${{ matrix.worker }})
+    needs: verify
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - worker: paid-tools-voice
+            app: voice
+            cf_build: npm run cf:build:voice
+            deploy: npm run cf:deploy:voice
+            site_url: https://stemextractor.com
+            site_kind: voice
+            domain: stemextractor.com
+          - worker: paid-tools-headshot
+            app: headshot
+            cf_build: npm run cf:build:headshot
+            deploy: npm run cf:deploy:headshot
+            site_url: https://headshotsnap.com
+            site_kind: headshot
+            domain: headshotsnap.com
+          - worker: paid-tools-haircolor
+            app: photo-studio
+            cf_build: npm run cf:build:photo
+            deploy: npx wrangler deploy -c wrangler.haircolor.jsonc
+            site_url: https://gethuemirror.com
+            site_kind: haircolor
+            domain: gethuemirror.com
+          - worker: paid-tools-landscape
+            app: photo-studio
+            cf_build: npm run cf:build:photo
+            deploy: npx wrangler deploy -c wrangler.jsonc
+            site_url: https://getyardcanvas.com
+            site_kind: landscape
+            domain: getyardcanvas.com
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Prisma client
+        run: npm run db:generate
+
+      - name: 记录回滚点（部署前版本）
+        working-directory: apps/${{ matrix.app }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          suffix=""
+          if [ "${{ matrix.app }}" = "photo-studio" ]; then
+            [ "${{ matrix.worker }}" = "paid-tools-haircolor" ] && suffix=" -c wrangler.haircolor.jsonc"
+          fi
+          npx wrangler deployments list --json $suffix > "$GITHUB_WORKSPACE/rollback-before-${{ matrix.worker }}.json" || true
+          test -s "$GITHUB_WORKSPACE/rollback-before-${{ matrix.worker }}.json" || echo "::warning::未取到部署前版本列表，回滚请用 git commit 重部署"
+          echo "回滚点已记录：rollback-before-${{ matrix.worker }}.json"
+
+      - name: Build for Workers（Linux）
+        working-directory: .
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ matrix.site_url }}
+          NEXT_PUBLIC_SITE_KIND: ${{ matrix.site_kind }}
+          GIT_COMMIT: ${{ github.sha }}
+        run: ${{ matrix.cf_build }}
+
+      - name: Deploy — ${{ matrix.worker }}
+        working-directory: apps/${{ matrix.app }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GIT_COMMIT: ${{ github.sha }}
+        run: ${{ matrix.deploy }}
+
+      - name: Upload 回滚点
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rollback-point-${{ matrix.worker }}
+          path: rollback-before-${{ matrix.worker }}.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # --------------------------------------------------------------------------
+  # 3) 部署后冒烟：/api/version + /api/health + 关键页
+  # --------------------------------------------------------------------------
+  smoke:
+    name: smoke (${{ matrix.worker }})
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - worker: paid-tools-voice
+            domain: stemextractor.com
+            paths: "/ /pricing /sitemap.xml /robots.txt"
+          - worker: paid-tools-headshot
+            domain: headshotsnap.com
+            paths: "/ /pricing /sitemap.xml /robots.txt"
+          - worker: paid-tools-haircolor
+            domain: gethuemirror.com
+            paths: "/ /sitemap.xml /robots.txt"
+          - worker: paid-tools-landscape
+            domain: getyardcanvas.com
+            paths: "/ /sitemap.xml /robots.txt"
+    steps:
+      - name: Wait for Workers propagation
+        run: sleep 20
+
+      - name: Smoke — /api/version + /api/health
+        shell: bash
+        env:
+          DOMAIN: ${{ matrix.domain }}
+          COMMIT_EXPECT: ${{ github.sha }}
+          # commit 对账在 GIT_COMMIT 注入上线前是 warn；注入生效后改成 fail
+          COMMIT_POLICY: warn
+        run: |
+          set -uo pipefail
+          fail=0
+          echo "== https://$DOMAIN/api/version =="
+          version=$(curl -sS --max-time 20 "https://$DOMAIN/api/version" || true)
+          echo "$version"
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://$DOMAIN/api/version")
+          [ "$code" = "200" ] || { echo "::error::/api/version http=$code"; fail=1; }
+          commit=$(printf '%s' "$version" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("commit",""))' 2>/dev/null || echo "")
+          short=${COMMIT_EXPECT:0:7}
+          if [ "$commit" = "$short" ] || [ "$commit" = "$COMMIT_EXPECT" ]; then
+            echo "commit 对账 OK: $commit"
+          else
+            if [ "$COMMIT_POLICY" = "fail" ]; then
+              echo "::error::commit 对账失败：线上=$commit 期望=$short"
+              fail=1
+            else
+              echo "::warning::commit 对账未通过（线上=$commit 期望=$short）——GIT_COMMIT 注入生效后改 COMMIT_POLICY=fail"
+            fi
+          fi
+          echo "== https://$DOMAIN/api/health =="
+          health=$(curl -sS --max-time 20 "https://$DOMAIN/api/health" || true)
+          echo "$health"
+          hcode=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://$DOMAIN/api/health")
+          [ "$hcode" = "200" ] || { echo "::error::/api/health http=$hcode"; fail=1; }
+          printf '%s' "$health" | grep -q '"status"[[:space:]]*:[[:space:]]*"ok"' || \
+            echo "::warning::/api/health 未返回 status=ok（R2 等依赖可能未配置）"
+          exit $fail
+
+      - name: Smoke — 关键页面
+        shell: bash
+        env:
+          DOMAIN: ${{ matrix.domain }}
+          PATHS: ${{ matrix.paths }}
+        run: |
+          set -uo pipefail
+          fail=0
+          for path in $PATHS; do
+            code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 20 "https://$DOMAIN$path")
+            case "$path" in
+              /sitemap.xml) grep -q '<urlset' /tmp/body || fail=1;;
+              /robots.txt)  grep -qi 'Sitemap:' /tmp/body || fail=1;;
+              *) grep -qi '<title' /tmp/body || fail=1;;
+            esac
+            if [ "$code" != "200" ]; then echo "::error::页面 FAIL $path http=$code"; fail=1; else echo "页面 ok $path"; fi
+          done
+          exit $fail
+
+  # --------------------------------------------------------------------------
+  # 4) 全量回归：tools/smoke-paid-tools.mjs（27 项）+ monitor（warn 不阻断）
+  # --------------------------------------------------------------------------
+  regression:
+    name: regression (paid-tools smoke + monitor)
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Smoke — 关键路径（期望 27/27 PASS）
+        shell: bash
+        run: node --no-warnings tools/smoke-paid-tools.mjs --no-proxy --json-out=smoke.json --md-out=smoke.md
+
+      - name: Monitor — 指标/阈值（critical 阻断，warn 不阻断）
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          node --no-warnings tools/monitor-paid-tools.mjs --no-proxy --quiet --json-out=monitor.json --md-out=monitor.md > /dev/null
+          code=$?
+          echo "monitor_exit=${code}" >> "$GITHUB_ENV"
+          [ "$code" -eq 2 ] && { echo "::error::monitor critical（exit 2）"; exit 2; }
+          [ "$code" -eq 1 ] && echo "::warning::monitor warn（exit 1），不阻断"
+          exit 0
+
+      - name: Step Summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "# Workers 部署后回归"
+            echo ""
+            echo "monitor_exit=${monitor_exit:-未运行}"
+            echo ""
+            [ -f smoke.md ] && cat smoke.md
+            echo ""
+            [ -f monitor.md ] && cat monitor.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Harbor RegressionRun 入库（V1；未配置 URL 时 skip）
+        if: always()
+        continue-on-error: true
+        env:
+          HARBOR_INGEST_URL: ${{ vars.HARBOR_INGEST_URL }}
+          HARBOR_INGEST_TOKEN: ${{ secrets.HARBOR_INGEST_TOKEN }}
+        run: |
+          if [ -z "${HARBOR_INGEST_URL}" ]; then echo "未配置 HARBOR_INGEST_URL，跳过"; exit 0; fi
+          python3 - <<'PY' > regression-payload.json
+          import json, os
+          print(json.dumps({
+            "repo": os.environ.get("GITHUB_REPOSITORY"),
+            "commit": os.environ.get("GITHUB_SHA"),
+            "runUrl": os.environ.get("GITHUB_SERVER_URL","") + "/" + os.environ.get("GITHUB_REPOSITORY","") + "/actions/runs/" + os.environ.get("GITHUB_RUN_ID",""),
+            "smoke": open("smoke.json").read() if os.path.exists("smoke.json") else None,
+            "monitor": open("monitor.json").read() if os.path.exists("monitor.json") else None,
+          }, ensure_ascii=False))
+          PY
+          curl -sS -X POST "$HARBOR_INGEST_URL" -H "authorization: Bearer ${HARBOR_INGEST_TOKEN}" \
+            -H "content-type: application/json" --data @regression-payload.json
+
+      - name: Upload 回归报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-reports
+          path: |
+            smoke.json
+            smoke.md
+            monitor.json
+            monitor.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # --------------------------------------------------------------------------
+  # 5) 飞书通知
+  # --------------------------------------------------------------------------
+  notify:
+    name: feishu notify
+    needs: [verify, deploy, smoke, regression]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 发送飞书消息
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          VERIFY: ${{ needs.verify.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          SMOKE: ${{ needs.smoke.result }}
+          REGRESSION: ${{ needs.regression.result }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FEISHU_WEBHOOK}" ]; then echo "未配置 FEISHU_WEBHOOK，跳过"; exit 0; fi
+          text="[workers] ${GITHUB_REPOSITORY}@${GITHUB_REF_NAME}
+          commit: ${GITHUB_SHA:0:7}
+          verify=${VERIFY} deploy=${DEPLOY} smoke=${SMOKE} regression=${REGRESSION}
+          run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          payload=$(python3 -c 'import json,os;print(json.dumps({"msg_type":"text","content":{"text":os.environ["TEXT"]}},ensure_ascii=False))' TEXT="$text")
+          curl -sS -X POST -H 'content-type: application/json' -d "$payload" "$FEISHU_WEBHOOK" >/dev/null
+          echo "飞书通知已发送"

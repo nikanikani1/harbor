@@ -62,6 +62,16 @@ MoveScope      moverscope.com     5/6  www 归一超时
 
 > 注：StemExtractor 的 `DNS ENOTFOUND` 事后确认是本机 resolver 抖动（RDAP 域名正常、复测 200），巡检器已加 3 次重试 + resolve4 兜底；TidyContracts 是真超时（Render 休眠/暂停）。**第一次跑就抓到 1 个真问题 + 1 个误报并当场修掉误报**——这正是「有人看」和「没人看」的区别。
 
+## 共享工作台 V0.5（人与 AI 的共同事实）
+
+- **变更台账 `/changes`**：每次改站必须登记一条（类型 / 为什么 / 改前 / 改后 / 影响 / 操作者 human|AI）。AI 改完执行
+  `node tools/log-change.mjs --site=... --type=... --title=... --why=... --before=... --after=...`；
+  也支持 `POST /api/changes`（header `x-harbor-token`，token 在 `.env` 的 `HARBOR_CHANGE_TOKEN`）。
+- **站点详情新增**：站点档案（最初想法 / 受众 / 营收路径 / 退出）、技术栈分层、变更时间线、账号与密钥引用（只存 env/vault 引用，不落明文）、公用/私有任务与进度。
+- **监控 `/monitoring`**：渠道（飞书群 + webhook 引用）与「监控项 → 渠道」映射；当前只启用系统异常群，其余渠道待建群后填 env。
+- **数据**：`ChangeLog`、`SiteProfile`、`TechStack`、`Credential`、`ApiUsageSnapshot`、`MonitorChannel`、`MonitorRule`、`ReviewEffect`、`DecisionLog`、`RegressionRun`；`Task` 增加 `visibility/progress`。
+- 规则：**没登记 ChangeLog 的改动视为没完成**；密钥只写引用与额度，不写明文。
+
 ## 外网访问（2026-11-28 已收敛为固定域名）
 
 - **固定地址：`https://harbor.moverscope.com`**（免费：用的是现有 `moverscope.com` 的一个子域，不额外买域名）

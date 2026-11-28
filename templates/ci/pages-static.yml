@@ -1,0 +1,377 @@
+# ============================================================================
+# pages-static.yml — 静态站统一流水线（Cloudflare Pages）
+# 适用：sites-static（EncodeKit / XMLFormatter / YueziHK / FitoutHK）
+# 安装：复制到仓库 `.github/workflows/pages-static.yml`（sites-static 根目录）。
+# 复制到 movers 仓库时用文末「movers 变体」替换 matrix / build 步骤。
+#
+# 阶段：install/构建 → HTML 链接与资源检查 → 本地关键页冒烟 → Pages 部署
+#       → 部署后回归 → 飞书通知
+#
+# 重要现状（2026-11-29）：
+#   - 4 个 Pages 项目已接 Git 集成，push 到 master 会自动构建部署；
+#     因此本工作流的 push/PR 只做「验证」，deploy 只在 workflow_dispatch + deploy=true 时跑。
+#   - 若要改成「CI 独占部署」：先在 Cloudflare 关掉 Pages 的 Git 集成，再让 push 也进 deploy job。
+#
+# 占位 secrets（仓库 Settings → Secrets and variables → Actions）：
+#   CLOUDFLARE_API_TOKEN    Pages:Edit（生产写权限，只放 environment production）
+#   CLOUDFLARE_ACCOUNT_ID
+#   FEISHU_WEBHOOK          飞书自定义机器人 webhook
+#   HARBOR_INGEST_TOKEN     Harbor 入库 token（V1 才需要；现在留空即 skip）
+# 占位 vars：
+#   HARBOR_INGEST_URL       https://harbor.example.com/api/ci/regression（V1）
+# ============================================================================
+name: pages-static
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "encode-decode/**"
+      - "xml-formatter/**"
+      - "hk-yuezi/**"
+      - "hk-renovation/**"
+      - "pack-dist.mjs"
+      - "qa-check.mjs"
+      - ".github/workflows/pages-static.yml"
+  pull_request:
+    paths:
+      - "encode-decode/**"
+      - "xml-formatter/**"
+      - "hk-yuezi/**"
+      - "hk-renovation/**"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "部署到 Cloudflare Pages（默认 false：只验证）"
+        type: boolean
+        default: false
+      site:
+        description: "只跑指定站点（留空 = 全部）"
+        type: string
+        default: ""
+
+concurrency:
+  group: pages-static-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+  WRANGLER_VERSION: "4"
+  SITE_FILTER: ${{ inputs.site }}
+
+jobs:
+  # --------------------------------------------------------------------------
+  # 1) 构建 + 检查 + 本地冒烟
+  # --------------------------------------------------------------------------
+  verify:
+    name: verify (${{ matrix.site }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: encode-decode
+            project: encodekit
+            domain: base64kit.com
+            build: "PYTHONIOENCODING=utf-8 python3 _build/build.py"
+            stage_src: "."
+            qa: "node ../qa-check.mjs --site . --json ../qa-results/encode-decode.json"
+            smoke: "/ /about/ /privacy/ /sitemap.xml /robots.txt"
+          - site: xml-formatter
+            project: xmlformatter
+            domain: prettyxml.com
+            build: "PYTHONIOENCODING=utf-8 python3 _build/build.py"
+            stage_src: "."
+            qa: "node ../qa-check.mjs --site . --json ../qa-results/xml-formatter.json"
+            smoke: "/ /about/ /privacy/ /sitemap.xml /robots.txt"
+          - site: hk-yuezi
+            project: hk-yuezi
+            domain: yuezi.hk
+            build: "PYTHONIOENCODING=utf-8 python3 _build/build.py"
+            stage_src: "dist"
+            qa: "PYTHONIOENCODING=utf-8 python3 _build/qa.py"
+            smoke: "/ /centres/ /contact/ /sitemap.xml /robots.txt"
+          - site: hk-renovation
+            project: fitout-hk
+            domain: fitout.hk
+            build: "PYTHONIOENCODING=utf-8 python3 _build/build.py"
+            stage_src: "dist"
+            qa: "PYTHONIOENCODING=utf-8 python3 _build/qa.py"
+            smoke: "/ /companies/ /contact/ /sitemap.xml /robots.txt"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Skip（dispatch 指定了其他站点）
+        if: ${{ env.SITE_FILTER != '' && matrix.site != env.SITE_FILTER }}
+        run: |
+          echo "skip ${{ matrix.site }}（SITE_FILTER=${{ env.SITE_FILTER }}）"
+          exit 0
+
+      - name: Setup Python
+        if: ${{ env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Setup Node（qa-check.mjs / pack 脚本）
+        if: ${{ env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Build — ${{ matrix.site }}
+        if: ${{ env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER }}
+        working-directory: ${{ matrix.site }}
+        run: ${{ matrix.build }}
+
+      - name: QA — HTML 链接/资源/SEO 检查
+        if: ${{ env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER }}
+        working-directory: ${{ matrix.site }}
+        run: ${{ matrix.qa }}
+
+      - name: Stage — 生成可部署目录（排除 _build/_qa/*.md）
+        if: ${{ env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER }}
+        working-directory: ${{ matrix.site }}
+        run: |
+          set -euo pipefail
+          # 注意：pack-dist.mjs 目前硬编码 D:/ai-workspace/sites，不能在 CI 用；
+          # 这里用等价 rsync，口径参考 sites/pack-dist.mjs 的 EXCLUDE 列表。
+          STAGE="$GITHUB_WORKSPACE/.stage/${{ matrix.site }}"
+          mkdir -p "$STAGE"
+          rsync -a --delete \
+            --exclude '_build' --exclude '_qa' --exclude 'dist' \
+            --exclude 'qa-shots' --exclude 'node_modules' \
+            --exclude '*.md' --exclude '.*' \
+            "./${{ matrix.stage_src }}/" "$STAGE/"
+          echo "staged files: $(find "$STAGE" -type f | wc -l)"
+          test -f "$STAGE/index.html" || { echo "::error::staging 缺 index.html"; exit 1; }
+          test -f "$STAGE/sitemap.xml" || echo "::warning::${{ matrix.site }} staging 无 sitemap.xml"
+
+      - name: Smoke — 本地静态服务器关键页
+        if: ${{ env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAGE="$GITHUB_WORKSPACE/.stage/${{ matrix.site }}"
+          python3 -m http.server 8899 --directory "$STAGE" >/tmp/http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          sleep 2
+          fail=0
+          for path in ${{ matrix.smoke }}; do
+            code=$(curl -s -o /tmp/body -w '%{http_code}' "http://127.0.0.1:8899${path}")
+            case "$path" in
+              *.xml|*.txt)
+                if [ "$code" != "200" ] || [ ! -s /tmp/body ]; then
+                  echo "::error::smoke FAIL ${path} http=${code}"; fail=1
+                else
+                  echo "smoke ok ${path} http=${code}"
+                fi
+                ;;
+              *)
+                if [ "$code" != "200" ] || ! grep -qi '<title' /tmp/body; then
+                  echo "::error::smoke FAIL ${path} http=${code}（缺 200 或 <title）"; fail=1
+                else
+                  echo "smoke ok ${path} http=${code} title=$(grep -oi '<title[^>]*>[^<]*' /tmp/body | head -1 | sed 's/<title[^>]*>//')"
+                fi
+                ;;
+            esac
+          done
+          exit $fail
+
+      - name: Upload 部署产物 + QA 报告
+        if: always() && (env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER)
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-${{ matrix.site }}
+          path: |
+            .stage/${{ matrix.site }}
+            qa-results/*.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # --------------------------------------------------------------------------
+  # 2) 部署（仅 workflow_dispatch 且 deploy=true；否则跳过）
+  # --------------------------------------------------------------------------
+  deploy:
+    name: deploy (${{ matrix.site }})
+    needs: verify
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: encode-decode
+            project: encodekit
+          - site: xml-formatter
+            project: xmlformatter
+          - site: hk-yuezi
+            project: hk-yuezi
+          - site: hk-renovation
+            project: fitout-hk
+    steps:
+      - name: Skip（dispatch 指定了其他站点）
+        if: ${{ env.SITE_FILTER != '' && matrix.site != env.SITE_FILTER }}
+        run: echo "skip ${{ matrix.site }}"
+
+      - name: Download 产物
+        if: ${{ env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER }}
+        uses: actions/download-artifact@v4
+        with:
+          name: static-${{ matrix.site }}
+          path: .
+
+      - name: Deploy — Cloudflare Pages ${{ matrix.project }}
+        if: ${{ env.SITE_FILTER == '' || matrix.site == env.SITE_FILTER }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@${{ env.WRANGLER_VERSION }} pages deploy \
+            "$GITHUB_WORKSPACE/.stage/${{ matrix.site }}" \
+            --project-name="${{ matrix.project }}" \
+            --branch=master \
+            --commit-dirty=true
+          {
+            echo "### 部署：${{ matrix.site }} → ${{ matrix.project }}.pages.dev"
+            echo "- commit: ${GITHUB_SHA:0:7}"
+            echo "- actor: ${GITHUB_ACTOR}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # --------------------------------------------------------------------------
+  # 3) 部署后回归（只在真的部署后跑）
+  # --------------------------------------------------------------------------
+  regression:
+    name: post-deploy regression (${{ matrix.site }})
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: encode-decode
+            domain: base64kit.com
+            deep: /base64-decode/
+          - site: xml-formatter
+            domain: prettyxml.com
+            deep: /xml-formatter/
+          - site: hk-yuezi
+            domain: yuezi.hk
+            deep: /centres/
+          - site: hk-renovation
+            domain: fitout.hk
+            deep: /companies/
+    steps:
+      - name: Wait for Pages propagation
+        run: sleep 30
+
+      - name: Regression — 线上关键页 / SEO 文件 / www 301
+        shell: bash
+        run: |
+          set -uo pipefail
+          DOMAIN="${{ matrix.domain }}"
+          pass=0; fail=0; detail=""
+          check() { # check <label> <url> <expect_status> [contains]
+            local label="$1" url="$2" expect="$3" contains="${4:-}"
+            local body; body=$(mktemp)
+            local code; code=$(curl -sS -L --max-time 20 -o "$body" -w '%{http_code}' "$url" || echo 000)
+            local ok=1
+            [ "$code" = "$expect" ] || ok=0
+            if [ -n "$contains" ]; then grep -q "$contains" "$body" || ok=0; fi
+            if [ "$ok" = "1" ]; then pass=$((pass+1)); detail="$detail{\"check\":\"$label\",\"ok\":true},";
+            else fail=$((fail+1)); detail="$detail{\"check\":\"$label\",\"ok\":false,\"code\":\"$code\",\"url\":\"$url\"},";
+                 echo "::error::regression FAIL $label url=$url code=$code"; fi
+            rm -f "$body"
+          }
+          check "home"        "https://$DOMAIN/"                  200 "<title"
+          check "deep"        "https://$DOMAIN${{ matrix.deep }}"  200 "<title"
+          check "sitemap"     "https://$DOMAIN/sitemap.xml"        200 "<urlset"
+          check "robots"      "https://$DOMAIN/robots.txt"         200 "Sitemap:"
+          # www → apex 必须 301/308，且最终落到 apex
+          www_code=$(curl -s -o /dev/null -w '%{http_code}' "https://www.$DOMAIN/")
+          case "$www_code" in 301|308) pass=$((pass+1)); echo "regression ok www-301";;
+            *) fail=$((fail+1)); echo "::error::www.$DOMAIN 未 301（http=$www_code）";;
+          esac
+          detail="${detail%,}"
+          printf '{"site":"${{ matrix.site }}","domain":"%s","commit":"%s","pass":%d,"fail":%d,"checks":[%s]}\n' \
+            "$DOMAIN" "${GITHUB_SHA}" "$pass" "$fail" "$detail" > "regression-${{ matrix.site }}.json"
+          echo "pass=$pass fail=$fail"
+          exit $([ "$fail" -eq 0 ] && echo 0 || echo 1)
+
+      - name: Harbor RegressionRun 入库（V1；未配置 URL 时 skip）
+        if: always()
+        continue-on-error: true
+        env:
+          HARBOR_INGEST_URL: ${{ vars.HARBOR_INGEST_URL }}
+          HARBOR_INGEST_TOKEN: ${{ secrets.HARBOR_INGEST_TOKEN }}
+        run: |
+          if [ -z "${HARBOR_INGEST_URL}" ]; then echo "HARBOR_INGEST_URL 未配置，跳过入库"; exit 0; fi
+          curl -sS -X POST "$HARBOR_INGEST_URL" \
+            -H "authorization: Bearer ${HARBOR_INGEST_TOKEN}" \
+            -H "content-type: application/json" \
+            --data @"regression-${{ matrix.site }}.json"
+
+      - name: Upload 回归报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-${{ matrix.site }}
+          path: regression-${{ matrix.site }}.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # --------------------------------------------------------------------------
+  # 4) 飞书通知（成功/失败都发一条）
+  # --------------------------------------------------------------------------
+  notify:
+    name: feishu notify
+    needs: [verify, deploy, regression]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 发送飞书消息
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          VERIFY: ${{ needs.verify.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          REGRESSION: ${{ needs.regression.result }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FEISHU_WEBHOOK}" ]; then echo "未配置 FEISHU_WEBHOOK，跳过通知"; exit 0; fi
+          text="[pages-static] ${GITHUB_REPOSITORY}@${GITHUB_REF_NAME}
+          commit: ${GITHUB_SHA:0:7}
+          verify: ${VERIFY}
+          deploy: ${DEPLOY}
+          regression: ${REGRESSION}
+          run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          payload=$(python3 -c 'import json,os;print(json.dumps({"msg_type":"text","content":{"text":os.environ["TEXT"]}},ensure_ascii=False))' TEXT="$text")
+          curl -sS -X POST -H 'content-type: application/json' -d "$payload" "$FEISHU_WEBHOOK" >/dev/null
+          echo "飞书通知已发送"
+
+# ============================================================================
+# movers 变体（复制到 movers 仓库 .github/workflows/pages-static.yml 时改这三处）
+# ----------------------------------------------------------------------------
+# matrix include:
+#   - site: web
+#     project: moverscope
+#     domain: moverscope.com
+#     build: "npm ci && npx next build --webpack"   # 无 Python；在 web/ 下执行
+#     stage_src: "out"
+#     qa: "test -f out/index.html && test -f out/sitemap.xml"
+#     smoke: "/ /cost/ /movers/ /data-changelog/ /sitemap.xml /robots.txt"
+# 同时删掉 Setup Python / setup-node 之外的 Python 依赖，jobs 的 working-directory
+# 用 `web` 而不是站点目录；deploy 的 Pages 项目名 = moverscope（root=web, build=next build --webpack, output=out）。
+# ============================================================================

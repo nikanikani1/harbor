@@ -1,0 +1,342 @@
+# ============================================================================
+# next.yml — Next 站流水线（Cloudflare Workers + OpenNext + Neon/Prisma）
+# 适用：contract-site（远程仓库 station-sites，TidyContracts / tidycontracts.com）
+# 安装：复制到仓库 `.github/workflows/next.yml`，并删除/停用现有 deploy-cloudflare.yml。
+#
+# 阶段：lint → typecheck → 测试 → next build → open-next build → bundle dry-run
+#       → 记录回滚点 → 部署 → 关键路由冒烟（含多语言）→ 回归 → 飞书通知
+#
+# 现状（2026-11-29）：
+#   - 现有 .github/workflows/deploy-cloudflare.yml 有 bug：仓库根就是 contract-site，
+#     但步骤里写 `working-directory: contract-site`，在 ubuntu runner 上目录不存在 → 必失败；
+#     且只在 push cloudflare-migration / 手动时跑，没有 lint/typecheck/冒烟。
+#   - 生产已由 Worker route 接管 tidycontracts.com；Render 服务待清理。
+#   - /api/version 仍读 RENDER_GIT_COMMIT / RENDER_SERVICE_NAME → 在 CF 上恒为 unknown；
+#     需改成 CF 可注入变量（GIT_COMMIT / WORKERS_CI_COMMIT_SHA），本模板先按 warn 处理。
+#   - Prisma：CI 只跑 generate，不做 db push/migrate；数据库变更必须单独审批与备份。
+#
+# 占位 secrets：
+#   NEON_DATABASE_URL           构建期数据库连接串（只读账号即可）
+#   CLOUDFLARE_API_TOKEN        Workers Scripts:Edit（environment production）
+#   CLOUDFLARE_ACCOUNT_ID
+#   FEISHU_WEBHOOK
+#   HARBOR_INGEST_TOKEN         V1
+# 占位 vars：
+#   NEXT_PUBLIC_SITE_URL        默认 https://tidycontracts.com
+#   HARBOR_INGEST_URL           V1
+# ============================================================================
+name: next
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "部署到 Cloudflare Workers（默认 false：只验证）"
+        type: boolean
+        default: false
+
+concurrency:
+  group: next-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  NEXT_TELEMETRY_DISABLED: "1"
+  NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://tidycontracts.com' }}
+  # build 期只读；不要在这里做写入
+  DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+
+jobs:
+  # --------------------------------------------------------------------------
+  # 1) 静态检查 + 构建 + bundle dry-run
+  # --------------------------------------------------------------------------
+  verify:
+    name: lint+typecheck+test+build+dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install（npm ci；postinstall 会 prisma generate）
+        run: npm ci --no-audit --no-fund
+
+      - name: Prisma generate（显式再跑一次，避免 postinstall 被跳过）
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL || 'postgresql://user:pass@localhost:5432/placeholder' }}
+        run: npx prisma generate --schema=prisma/schema.prisma
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck（tsc --noEmit）
+        run: npx tsc --noEmit
+
+      - name: 测试（有 test 脚本就跑，没有则明确 skip）
+        shell: bash
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.test?0:1)"; then
+            npm test
+          else
+            echo "::warning::package.json 没有 test 脚本 —— 当前只有 test-*.cjs 手工脚本；建议补 vitest 单测（见 docs/PIPELINE.md 待补动作）"
+          fi
+
+      - name: Build（next build --webpack）
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL || 'postgresql://user:pass@localhost:5432/placeholder' }}
+        run: npm run build
+
+      - name: Build for Workers（open-next build）
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL || 'postgresql://user:pass@localhost:5432/placeholder' }}
+          GIT_COMMIT: ${{ github.sha }}
+        run: npm run cf:build
+
+      - name: Bundle dry-run（不部署）
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --dry-run --outdir .dry
+          test -f .dry/worker.js || { echo "::error::dry-run 未产出 worker.js"; exit 1; }
+          echo "dry-run OK: $(du -sh .dry | cut -f1)"
+          {
+            echo "### contract-site dry-run"
+            echo "- bundle: $(du -sh .dry | cut -f1)"
+            echo "- commit: ${GITHUB_SHA:0:7}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 数据库 schema 变更提醒
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          if git diff --name-only origin/${{ github.base_ref }}...HEAD -- prisma/ | grep -q .; then
+            echo "::warning::本 PR 改了 prisma/ —— 数据库变更必须：1) 向前兼容 2) 单独备份 3) 部署前手动审批，CI 不会自动 db push"
+          fi
+
+      - name: Upload dry-run + 构建产物摘要
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-dryrun
+          path: |
+            .dry/worker.js
+            .open-next/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  # --------------------------------------------------------------------------
+  # 2) 回滚点 + 部署（仅 dispatch 且 deploy=true，且需 production 审批）
+  # --------------------------------------------------------------------------
+  deploy:
+    name: deploy (tidycontracts-cf)
+    needs: verify
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Prisma generate
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        run: npx prisma generate --schema=prisma/schema.prisma
+
+      - name: 记录回滚点（部署前版本）
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler deployments list --json > rollback-before.json || true
+          test -s rollback-before.json || echo "::warning::未取到部署前版本列表，回滚兜底用 git commit 重新部署"
+          echo "回滚点已记录"
+
+      - name: Build for Workers（Linux）
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          GIT_COMMIT: ${{ github.sha }}
+          NEXT_PUBLIC_SITE_URL: ${{ env.NEXT_PUBLIC_SITE_URL }}
+        run: npm run cf:build
+
+      - name: Deploy — tidycontracts-cf
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+
+      - name: Upload 回滚点
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rollback-point
+          path: rollback-before.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # --------------------------------------------------------------------------
+  # 3) 部署后冒烟：多语言路由 + API + SEO 文件
+  # --------------------------------------------------------------------------
+  smoke:
+    name: smoke (tidycontracts.com)
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wait for Worker route propagation
+        run: sleep 20
+
+      - name: Smoke — 关键路由
+        shell: bash
+        env:
+          DOMAIN: tidycontracts.com
+          COMMIT_EXPECT: ${{ github.sha }}
+          COMMIT_POLICY: warn
+        run: |
+          set -uo pipefail
+          fail=0
+          check() { # <label> <path> <contains>
+            local label="$1" path="$2" contains="$3"
+            local code; code=$(curl -sS -L --max-time 25 -o /tmp/body -w '%{http_code}' "https://$DOMAIN$path")
+            if [ "$code" = "200" ] && grep -q "$contains" /tmp/body; then
+              echo "ok $label $path"
+            else
+              echo "::error::smoke FAIL $label $path http=$code（期望 200 且含 $contains）"; fail=1
+            fi
+          }
+          check "home-en"   "/en"           "<title"
+          check "home-zh"   "/zh"           "<title"
+          check "pricing"   "/en/pricing"   "<title"
+          check "review"    "/en/review"    "<title"
+          check "templates" "/en/templates" "<title"
+          check "robots"    "/robots.txt"   "Sitemap:"
+          check "sitemap"   "/sitemap.xml"  "<urlset"
+
+          # 根路径应当是到 /en 或 /zh 的 30x
+          root_code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/")
+          case "$root_code" in 301|302|307|308) echo "ok root-redirect $root_code";;
+            *) echo "::error::根路径期望 30x，实际 http=$root_code"; fail=1;; esac
+
+          # / 带跟随应落到 200（防止重定向环）
+          final_code=$(curl -sS -L -o /dev/null -w '%{http_code}' "https://$DOMAIN/")
+          [ "$final_code" = "200" ] || { echo "::error::根路径跟随重定向后 http=$final_code"; fail=1; }
+
+          echo "== /api/version =="
+          version=$(curl -sS --max-time 20 "https://$DOMAIN/api/version" || true)
+          echo "$version"
+          commit=$(printf '%s' "$version" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("commit",""))' 2>/dev/null || echo "")
+          short=${COMMIT_EXPECT:0:7}
+          if [ -n "$commit" ] && [ "$commit" != "unknown" ] && { [ "$commit" = "$short" ] || [ "$commit" = "$COMMIT_EXPECT" ]; }; then
+            echo "commit 对账 OK: $commit"
+          else
+            if [ "$COMMIT_POLICY" = "fail" ]; then
+              echo "::error::commit 对账失败：线上=$commit 期望=$short"; fail=1
+            else
+              echo "::warning::commit 对账未通过（线上=$commit 期望=$short）——/api/version 仍读 RENDER_*，需改成 GIT_COMMIT 注入"
+            fi
+          fi
+          exit $fail
+
+  # --------------------------------------------------------------------------
+  # 4) 回归：静态站共用清单 + 线上结构抽检
+  # --------------------------------------------------------------------------
+  regression:
+    name: regression (routes + SEO)
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regression — 页面结构 / 内链 / sitemap 对齐
+        shell: bash
+        run: |
+          set -uo pipefail
+          DOMAIN=tidycontracts.com
+          fail=0
+          for path in /en /zh /en/pricing /en/privacy /en/terms /en/guides /en/templates; do
+            code=$(curl -sS -L -o /tmp/body -w '%{http_code}' --max-time 25 "https://$DOMAIN$path")
+            grep -qi '<title' /tmp/body || fail=1
+            # 不应出现构建期 localhost canonical
+            grep -q 'canonical[^>]*localhost' /tmp/body && { echo "::error::$path canonical 指向 localhost"; fail=1; }
+            [ "$code" = "200" ] || { echo "::error::regression FAIL $path http=$code"; fail=1; }
+          done
+          # sitemap 里至少有一条 tidycontracts.com，且不是 localhost
+          curl -sS --max-time 20 "https://$DOMAIN/sitemap.xml" -o /tmp/sitemap.xml
+          grep -q 'tidycontracts.com' /tmp/sitemap.xml || { echo "::error::sitemap 不含正式域名"; fail=1; }
+          grep -q 'localhost' /tmp/sitemap.xml && { echo "::error::sitemap 含 localhost"; fail=1; }
+          printf '{"site":"tidycontracts","commit":"%s","pass":%d,"fail":%d}\n' "${GITHUB_SHA}" 0 "$fail" > regression.json
+          exit $fail
+
+      - name: Harbor RegressionRun 入库（V1；未配置 URL 时 skip）
+        if: always()
+        continue-on-error: true
+        env:
+          HARBOR_INGEST_URL: ${{ vars.HARBOR_INGEST_URL }}
+          HARBOR_INGEST_TOKEN: ${{ secrets.HARBOR_INGEST_TOKEN }}
+        run: |
+          if [ -z "${HARBOR_INGEST_URL}" ]; then echo "未配置，跳过"; exit 0; fi
+          curl -sS -X POST "$HARBOR_INGEST_URL" -H "authorization: Bearer ${HARBOR_INGEST_TOKEN}" \
+            -H "content-type: application/json" --data @regression.json
+
+      - name: Upload 回归报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-report
+          path: regression.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # --------------------------------------------------------------------------
+  # 5) 飞书通知
+  # --------------------------------------------------------------------------
+  notify:
+    name: feishu notify
+    needs: [verify, deploy, smoke, regression]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 发送飞书消息
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          VERIFY: ${{ needs.verify.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          SMOKE: ${{ needs.smoke.result }}
+          REGRESSION: ${{ needs.regression.result }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FEISHU_WEBHOOK}" ]; then echo "未配置 FEISHU_WEBHOOK，跳过"; exit 0; fi
+          text="[next] ${GITHUB_REPOSITORY}@${GITHUB_REF_NAME}
+          commit: ${GITHUB_SHA:0:7}
+          verify=${VERIFY} deploy=${DEPLOY} smoke=${SMOKE} regression=${REGRESSION}
+          run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          payload=$(python3 -c 'import json,os;print(json.dumps({"msg_type":"text","content":{"text":os.environ["TEXT"]}},ensure_ascii=False))' TEXT="$text")
+          curl -sS -X POST -H 'content-type: application/json' -d "$payload" "$FEISHU_WEBHOOK" >/dev/null
+          echo "飞书通知已发送"

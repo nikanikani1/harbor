@@ -21,10 +21,24 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
       domains: true,
       properties: true,
       aliases: true,
+      profile: true,
+      techStacks: { orderBy: [{ layer: "asc" }, { name: "asc" }] },
+      changes: { orderBy: { occurredAt: "desc" }, take: 15 },
       timeline: { orderBy: { at: "desc" }, take: 12 },
     },
   });
   if (!site) notFound();
+
+  const [credentials, tasks] = await Promise.all([
+    prisma.credential.findMany({
+      where: { OR: [{ siteId: site.id }, { siteId: null }] },
+      orderBy: [{ service: "asc" }, { label: "asc" }],
+    }),
+    prisma.task.findMany({
+      where: { OR: [{ siteId: site.id }, { visibility: "shared" }] },
+      orderBy: { key: "asc" },
+    }),
+  ]);
 
   const latestRun = await prisma.taskRun.findFirst({
     where: { task: { key: "site_health" } },
@@ -185,6 +199,156 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
             </tbody>
           </table>
         )}
+      </Section>
+
+      <div className="grid-2">
+        <Section title="站点档案" meta="最初的想法 / 营收 / 退出">
+          {!site.profile ? (
+            <div className="empty">还没有档案。</div>
+          ) : (
+            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              <li className="kv">
+                <span className="k">想法</span>
+                <span className="v" style={{ maxWidth: 300, textAlign: "left" }}>{site.profile.idea ?? "—"}</span>
+              </li>
+              <li className="kv">
+                <span className="k">受众</span>
+                <span className="v">{site.profile.audience ?? "—"}</span>
+              </li>
+              <li className="kv">
+                <span className="k">营收路径</span>
+                <span className="v" style={{ maxWidth: 300, textAlign: "left" }}>{site.profile.revenuePath ?? "—"}</span>
+              </li>
+              <li className="kv">
+                <span className="k">退出</span>
+                <span className="v" style={{ maxWidth: 300, textAlign: "left" }}>{site.profile.exitPlan ?? "—"}</span>
+              </li>
+              <li className="kv">
+                <span className="k">当前阶段</span>
+                <span className="v" style={{ maxWidth: 300, textAlign: "left" }}>{site.profile.currentStage ?? "—"}</span>
+              </li>
+            </ul>
+          )}
+        </Section>
+
+        <Section title="账号与密钥引用" meta={`${credentials.length} 条（只存引用）`}>
+          <table className="ledger">
+            <thead>
+              <tr>
+                <th>服务</th>
+                <th>引用</th>
+                <th>额度</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {credentials.map((c) => (
+                <tr key={c.id}>
+                  <td className="tiny">{c.service} · {c.label}</td>
+                  <td className="st idle" style={{ fontSize: 10 }}>
+                    {c.credentialRef ?? "—"}
+                  </td>
+                  <td className="tiny">{c.quotaUnit ? `${c.quotaLimit ?? "—"} ${c.quotaUnit}` : "—"}</td>
+                  <td>
+                    <span className={`tag ${c.status === "active" ? "" : "err"}`}>{c.status}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Section>
+      </div>
+
+      <Section title="技术栈" sub="分层次；换栈保留历史" meta={`${site.techStacks.length} 项`}>
+        <table className="ledger">
+          <thead>
+            <tr>
+              <th>层</th>
+              <th>技术</th>
+              <th>版本</th>
+              <th>状态</th>
+              <th>自</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {site.techStacks.map((t) => (
+              <tr key={t.id}>
+                <td className="tiny">{t.layer}</td>
+                <td>{t.name}</td>
+                <td className="tiny">{t.version ?? "—"}</td>
+                <td>
+                  <span className={`tag ${t.status === "active" ? "" : t.status === "deprecated" ? "err" : "buoy"}`}>{t.status}</span>
+                </td>
+                <td className="tiny">{t.since ? fmtDate(t.since) : "—"}</td>
+                <td className="tiny">{t.notes ?? ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Section>
+
+      <Section title="变更时间线" sub="为什么改 / 改前改后" meta={`最近 ${site.changes.length} 条 · 全量见 /changes`}>
+        {site.changes.length === 0 ? (
+          <div className="empty">还没有变更记录。AI 改完站要执行 tools/log-change.mjs。</div>
+        ) : (
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {site.changes.map((c) => (
+              <li key={c.id} className="kv" style={{ display: "block" }}>
+                <div style={{ fontWeight: 600 }}>
+                  <span className="tag">{c.type}</span> {c.title}
+                </div>
+                <div className="st idle" style={{ fontSize: 10.5 }}>
+                  {fmtDate(c.occurredAt, true)} · {c.operator} · {c.why ?? ""}
+                </div>
+                {(c.before || c.after) && (
+                  <div className="tiny">
+                    {c.before ?? "—"} → {c.after ?? "—"} {c.impact ? `· ${c.impact}` : ""}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+
+      <Section title="任务（公用 + 私有）" sub="公用任务全站共享；私有任务只属于本站" meta={`${tasks.length} 个`}>
+        <table className="ledger">
+          <thead>
+            <tr>
+              <th>任务</th>
+              <th>可见性</th>
+              <th>计划</th>
+              <th>进度</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tasks.map((t) => (
+              <tr key={t.id}>
+                <td>
+                  <div className="site-cell">
+                    <b>{t.name}</b>
+                    <span>{t.key}</span>
+                  </div>
+                </td>
+                <td>
+                  <span className={`tag ${t.visibility === "shared" ? "" : "buoy"}`}>{t.visibility}</span>
+                </td>
+                <td className="tiny">{t.schedule}</td>
+                <td>
+                  <div className="score">
+                    <b>{t.progress}%</b>
+                    <div className={`bar ${t.progress > 0 && t.progress < 100 ? "buoy" : ""}`}>
+                      <span style={{ width: `${t.progress}%` }} />
+                    </div>
+                  </div>
+                </td>
+                <td>{t.enabled ? <span className="st ok"><i />启用</span> : <span className="st idle"><i />停用</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </Section>
 
       <div className="grid-2">

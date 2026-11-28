@@ -78,6 +78,13 @@ model Site {
   kpiTargets    SiteKpiTarget[]
   deployments   Deployment[]
   reports       SiteReport[]
+  profile       SiteProfile?
+  techStacks    TechStack[]
+  changes       ChangeLog[]
+  credentials   Credential[]
+  reviewEffects ReviewEffect[]
+  decisions     DecisionLog[]
+  regressionRuns RegressionRun[]
 
   @@index([status, archetype])
 }
@@ -435,6 +442,10 @@ model Task {
   schedule       String     // cron "0 8 * * *" 或 interval "15m"
   timezone       String     @default("Asia/Shanghai")
   enabled        Boolean    @default(true)
+  visibility     String     @default("shared") // shared=公用任务 / site=站点私有
+  progress       Int        @default(0)        // 0-100，正在执行时的进度
+  progressNote   String?                       // 当前在做什么
+  ownerKind      String?                       // human / ai
   timeoutSec     Int        @default(300)
   maxRetries     Int        @default(2)
   dryRun         Boolean    @default(false)
@@ -643,4 +654,175 @@ model Settlement {
   createdAt   DateTime @default(now())
 
   @@index([buyerId, periodStart])
+}
+
+// ---------------------------------------------------------------------------
+// 9. 共享工作台 V2：站点档案 / 技术栈 / 变更台账 / 密钥引用 / 监控渠道 /
+//    复盘效果 / 决策日志 / 回归记录
+// ---------------------------------------------------------------------------
+
+// 站点「最初的想法」与商业逻辑（每站一条）
+model SiteProfile {
+  id           String   @id @default(cuid())
+  siteId       String   @unique
+  site         Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  idea         String?  // 为什么做这个站
+  audience     String?  // 目标用户
+  problem      String?  // 解决什么问题
+  revenuePath  String?  // 营收路径（广告/订阅/客资/联盟）
+  exitPlan     String?  // 最后卖给谁 / 怎么退出
+  principles   String?  // 设计/运营原则与红线
+  currentStage String?  // 当前阶段与目标
+  updatedAt    DateTime @updatedAt
+}
+
+// 每站技术栈（分层次记录，换栈时保留历史状态）
+model TechStack {
+  id        String   @id @default(cuid())
+  siteId    String
+  site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  layer     String   // framework / hosting / db / auth / payment / analytics / ai / email / build / other
+  name      String
+  version   String?
+  status    String   @default("active") // active / deprecated / planned
+  since     DateTime?
+  notes     String?
+  updatedAt DateTime @updatedAt
+
+  @@unique([siteId, layer, name])
+}
+
+// 变更台账：每次改站必写一条（人 / AI 都要写）
+model ChangeLog {
+  id             String   @id @default(cuid())
+  siteId         String?
+  site           Site?    @relation(fields: [siteId], references: [id])
+  type           String   // deploy / content / tech_stack / secret / task / config / review / incident / launch
+  title          String
+  why            String?  // 为什么改
+  before         String?  // 改之前
+  after          String?  // 改之后
+  impact         String?  // 预期影响 / 受影响范围
+  evidenceUrl    String?  // commit / 截图 / 报告
+  operator       String   @default("ai:dsh") // human:xxx / ai:model
+  agentRunId     String?
+  deploymentId   String?
+  reviewCycleId  String?
+  severity       String   @default("normal") // normal / major / hotfix
+  tags           String?
+  occurredAt     DateTime @default(now())
+  createdAt      DateTime @default(now())
+
+  @@index([siteId, occurredAt])
+  @@index([type, occurredAt])
+}
+
+// 账号 / 密钥引用（不存明文；只存位置、额度、轮换与验证时间）
+model Credential {
+  id               String   @id @default(cuid())
+  siteId           String?
+  site             Site?    @relation(fields: [siteId], references: [id])
+  service          String   // Cloudflare / Google / Waffo / Replicate / Neon / R2 / Semrush / Dynadot / Feishu / GitHub
+  label            String
+  account          String?
+  credentialRef    String?  // vault:xxx / env:NAME / 浏览器登录态
+  status           String   @default("active") // active / expired / rotating / revoked
+  quotaLimit       Float?
+  quotaUsed        Float?
+  quotaUnit        String?  // requests / credits / usd / leads / api_calls
+  quotaResetAt     DateTime?
+  lastVerifiedAt   DateTime?
+  rotateAt         DateTime?
+  notes            String?
+
+  @@unique([service, label])
+}
+
+model ApiUsageSnapshot {
+  id          String     @id @default(cuid())
+  credentialId String
+  periodStart DateTime
+  periodEnd   DateTime
+  used        Float
+  limit       Float?
+  cost        Float?
+  currency    String?    @default("USD")
+  note        String?
+  createdAt   DateTime   @default(now())
+
+  @@index([credentialId, periodStart])
+}
+
+// 监控渠道：飞书群 / webhook 引用（只存 env 变量名与末 6 位，不存明文）
+model MonitorChannel {
+  id           String   @id @default(cuid())
+  key          String   @unique // system / seo / lead / task / deploy / report
+  name         String            // 建议群名
+  purpose      String?
+  webhookRef   String?           // env 变量名，如 FEISHU_WEBHOOK_SYSTEM
+  webhookMask  String?           // 末 6 位，便于核对
+  severityMin  String   @default("warning") // info / warning / critical
+  enabled      Boolean  @default(true)
+  notes        String?
+}
+
+// 监控项 → 渠道映射
+model MonitorRule {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  name      String
+  category  String   // uptime / function / seo / lead / task / deploy / security
+  siteId    String?
+  severity  String   @default("warning")
+  channelId String
+  condition String?
+  enabled   Boolean  @default(true)
+  notes     String?
+}
+
+// 复盘效果：某次改动 → 某个指标的变化（用数据回答「改了有没有用」）
+model ReviewEffect {
+  id             String   @id @default(cuid())
+  siteId         String
+  site           Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  reviewActionId String?
+  changeLogId    String?
+  metric         String   // impressions / clicks / position / leads / revenue / conversion
+  baseline       Float?
+  after          Float?
+  deltaPct       Float?
+  observedAt     DateTime
+  verdict        String   @default("pending") // positive / neutral / negative / pending
+  note           String?
+
+  @@index([siteId, observedAt])
+}
+
+// 决策日志（ADR）：为什么最后变成现在这样
+model DecisionLog {
+  id        String   @id @default(cuid())
+  siteId    String?
+  site      Site?    @relation(fields: [siteId], references: [id])
+  title     String
+  context   String?
+  options   String?
+  decision  String
+  rationale String?
+  decidedBy String   @default("ai+human")
+  decidedAt DateTime @default(now())
+}
+
+// 回归测试运行记录（每次部署后跑）
+model RegressionRun {
+  id         String   @id @default(cuid())
+  siteId     String?
+  site       Site?    @relation(fields: [siteId], references: [id])
+  startedAt  DateTime @default(now())
+  finishedAt DateTime?
+  status     String   @default("running") // running / pass / warn / fail
+  passed     Int      @default(0)
+  failed     Int      @default(0)
+  degraded   Int      @default(0)
+  summary    String?
+  reportPath String?
 }
