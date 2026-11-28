@@ -1,0 +1,641 @@
+// ============================================================================
+// Harbor V0 · SQLite 开发库（由 workbench-design/schema.prisma 自动生成）
+// 生产切 Postgres 时：provider 改 postgresql，String 改回 enum，Float 改回 Decimal。
+// ============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// 0. 枚举 = 状态机
+// ---------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ---------------------------------------------------------------------------
+// 1. 站点与资产
+// ---------------------------------------------------------------------------
+
+model Site {
+  id            String        @id @default(cuid())
+  slug          String        @unique            // yuezi / fitout / encodekit
+  name          String                           // YueziHK
+  nameZh        String?                          // 香港月子中心指南
+  archetype     String
+  status        String    @default("LAUNCHING")
+  primaryDomain String?       @unique
+  codebaseId    String?                          // 10 站只有 4 套代码资产
+  codebase      Codebase?     @relation(fields: [codebaseId], references: [id])
+  repoPath      String?                          // D:\ai-workspace\sites\hk-yuezi
+  hosting       String?                          // cloudflare-pages / workers / render
+  language      String?                          // zh-HK / en
+  monetization  String?                          // adsense / waffo / lead_brokerage / affiliate
+  launchDate    DateTime?
+  killedAt      DateTime?
+  killReason    String?
+  businessGoal  String?                          // 立项时写的「卖给谁/怎么退出」
+  notes         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  aliases       SiteAlias[]
+  domains       Domain[]
+  properties    SiteProperty[]
+  launchRuns    LaunchRun[]
+  reviews       ReviewCycle[]
+  actions       ReviewAction[]
+  keywords      Keyword[]
+  placements    BacklinkPlacement[]
+  leads         Lead[]
+  tasks         Task[]
+  metrics       SiteMetricDaily[]
+  gscQueries    GscQueryDaily[]
+  healthChecks  HealthCheck[]
+  costs         Cost[]
+  revenues      Revenue[]
+  timeline      TimelineEvent[]
+  alerts        Alert[]
+  agentRuns     AgentRun[]
+  kpiTargets    SiteKpiTarget[]
+  deployments   Deployment[]
+  reports       SiteReport[]
+
+  @@index([status, archetype])
+}
+
+model Codebase {
+  id       String  @id @default(cuid())
+  slug     String  @unique   // paid-tools / sites-static / contract-site / movers
+  name     String
+  repoPath String  @unique
+  buildCmd String?
+  hosting  String?
+  notes    String?           // 「一份代码多站」时的构建变量说明
+  sites    Site[]
+}
+
+model SiteAlias {
+  id     String @id @default(cuid())
+  siteId String
+  site   Site   @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  alias  String             // StemSplit.ai / PortraitLab / apps/voice
+  kind   String             // name / product / dir / domain
+
+  @@unique([siteId, alias])
+}
+
+model Domain {
+  id            String    @id @default(cuid())
+  siteId        String?
+  site          Site?     @relation(fields: [siteId], references: [id])
+  fqdn          String    @unique
+  registrar     String?   // dynadot
+  registeredAt  DateTime?
+  expiresAt     DateTime?
+  autoRenew     Boolean   @default(false)
+  transferLock  Boolean   @default(false)
+  nameservers   String?
+  cfZoneId      String?
+  sslExpiresAt  DateTime?
+  status        String    @default("active")   // active / expired / parked
+  notes         String?
+}
+
+model SiteProperty {
+  id          String    @id @default(cuid())
+  siteId      String
+  site        Site      @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  kind        String    // GSC / GA4 / BING / ADSENSE / WAFFO / FORMSUBMIT / EMAIL_ROUTING
+  externalId  String?   // G-XXXX / sc-domain:xxx / property id（缺失时为空）
+  status      String    @default("active")
+  verifiedAt  DateTime?
+  notes       String?
+
+  @@unique([siteId, kind])
+}
+
+model SiteKpiTarget {
+  id          String    @id @default(cuid())
+  siteId      String
+  site        Site      @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  metric      String    // leads_per_week / clicks_per_week / revenue
+  target      Float
+  deadline    DateTime?
+  killRule    String?   // 「W8 < 5 leads → 砍」
+  active      Boolean   @default(true)
+}
+
+// 每日聚合指标（多源归一，空值表示该源没有这个指标）
+model SiteMetricDaily {
+  id             String   @id @default(cuid())
+  siteId         String
+  site           Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  date           DateTime
+  impressions    Int?
+  clicks         Int?
+  ctr            Float?
+  avgPosition    Float?
+  sessions       Int?
+  users          Int?
+  conversions    Int?
+  indexedPages   Int?
+  submittedPages Int?
+  referringDoms  Int?
+  revenue        Float?
+  source         String   @default("mixed")   // gsc+ga4+cf 合成
+
+  @@unique([siteId, date])
+  @@index([siteId, date])
+}
+
+// GSC 查询/页面级明细（只存 Top N + 变化词，避免爆库）
+model GscQueryDaily {
+  id          String   @id @default(cuid())
+  siteId      String
+  site        Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  date        DateTime
+  query       String
+  page        String
+  country     String?
+  device      String?
+  impressions Int
+  clicks      Int
+  position    Float
+
+  @@index([siteId, date])
+  @@index([siteId, query])
+}
+
+model Keyword {
+  id              String   @id @default(cuid())
+  siteId          String
+  site            Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  phrase          String
+  volume          Int?
+  kd              Int?
+  intent          String?  // informational / transactional / local
+  cpc             Float?
+  currentPosition Float?
+  bestPage        String?
+  tier            Int?     // 1-4，按 site-seo-review §3
+  source          String?  // semrush-csv / gsc / manual
+  updatedAt       DateTime @updatedAt
+
+  @@unique([siteId, phrase])
+}
+
+// ---------------------------------------------------------------------------
+// 2. 上线流水线（用户最关心的「新站进度检测」）
+// ---------------------------------------------------------------------------
+
+model LaunchRun {
+  id            String       @id @default(cuid())
+  siteId        String?
+  site          Site?        @relation(fields: [siteId], references: [id])
+  workingName   String
+  archetype     String
+  templateKey   String       // tool-v1 / leadgen-hk-v1 / content-v1
+  status        String @default("DRAFT")
+  targetDate    DateTime?
+  startedAt     DateTime     @default(now())
+  completedAt   DateTime?
+  readiness     Int          @default(0)   // 0-100，由 step 完成度加权
+  blockedReason String?
+  notes         String?
+  steps         LaunchStep[]
+
+  @@index([status])
+}
+
+model LaunchStep {
+  id            String           @id @default(cuid())
+  runId         String
+  run           LaunchRun        @relation(fields: [runId], references: [id], onDelete: Cascade)
+  key           String           // domain.registered / hosting.deployed / gsc.verified ...
+  title         String
+  category      String
+  kind          String
+  order         Int
+  status        String @default("PENDING")
+  weight        Int              @default(1)
+  autoCheckKey  String?          // 对应 checker 的 key，如 http.apex_200 / gsc.sitemap_readable
+  lastCheckedAt DateTime?
+  evidenceUrl   String?          // 截图/日志/commit
+  blocker       String?
+  detail        String?          // JSON：检查返回值、失败原因
+  doneAt        DateTime?
+
+  @@unique([runId, key])
+  @@index([runId, order])
+}
+
+// ---------------------------------------------------------------------------
+// 3. 周期复盘（周）与行动闭环
+// ---------------------------------------------------------------------------
+
+model ReviewCycle {
+  id            String       @id @default(cuid())
+  siteId        String
+  site          Site         @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  weekStart     DateTime
+  weekEnd       DateTime
+  status        String @default("OPEN")
+  pulledAt      DateTime?
+  summaryJson   String?      // 总览快照：曝光/点击/CTR/均排/收录/客资
+  diagnosis     String?      // 卡在哪：收录 / 权重 / 内容 / CTR
+  decision      String?      // 本周焦点 + 不做清单
+  nextCheckAt   DateTime?
+  actions       ReviewAction[]
+
+  @@unique([siteId, weekStart])
+}
+
+model ReviewAction {
+  id            String             @id @default(cuid())
+  cycleId       String
+  cycle         ReviewCycle        @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  siteId        String
+  site          Site               @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  title         String
+  kind          String             // content / internal_link / backlink / title / tech / new_page
+  targetUrl     String?
+  keyword       String?
+  hypothesis    String?            // 「补 X 后目标词从 56 进 40」
+  expectedMetric String?
+  verifyOn      DateTime?          // 两周后验证
+  status        String @default("PROPOSED")
+  deployedAt    DateTime?
+  verifiedAt    DateTime?
+  resultJson    String?            // 验证结果：排名/曝光变化
+  taskId        String?            // 若派给 AI/脚本执行
+}
+
+// ---------------------------------------------------------------------------
+// 4. 外链 CRM
+// ---------------------------------------------------------------------------
+
+model BacklinkTarget {
+  id              String              @id @default(cuid())
+  url             String              @unique   // 提交入口 URL
+  domain          String
+  name            String?
+  type            String?             // directory / profile / forum / guest_post / resource_page / qa / social / bookmark
+  dr              Int?
+  as              Int?                // Semrush Authority Score，别与 DR 混用
+  dofollow        Boolean?
+  requiresAccount Boolean             @default(false)
+  requiresReview  Boolean             @default(false)
+  language        String?
+  cost            Float?
+  score           Int?                // 0-100 综合分
+  status          String      @default("CANDIDATE")
+  lastCheckedAt   DateTime?
+  notes           String?
+  placements      BacklinkPlacement[]
+
+  @@index([status, score])
+}
+
+model BacklinkPlacement {
+  id            String         @id @default(cuid())
+  targetId      String
+  target        BacklinkTarget @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  siteId        String
+  site          Site           @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  status        String @default("QUEUED")
+  anchor        String?
+  destinationUrl String?
+  submittedAt   DateTime?
+  liveUrl       String?
+  verifiedAt    DateTime?
+  evidencePath  String?        // 截图/回执路径
+  failureReason String?        // 固定词表：需电话 / 验证码过不了 / 审核拒绝...
+  executedBy    String?        // human / agent / taskRunId
+
+  @@unique([targetId, siteId, destinationUrl])
+  @@index([siteId, status])
+}
+
+// ---------------------------------------------------------------------------
+// 5. 客资与买家（本地服务 lead-gen）
+// ---------------------------------------------------------------------------
+
+model Lead {
+  id            String      @id @default(cuid())
+  siteId        String
+  site          Site        @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  receivedAt    DateTime    @default(now())
+  name          String?
+  phone         String?
+  whatsapp      String?
+  email         String?
+  district      String?
+  need          String?
+  budget        String?
+  timeline      String?
+  grade         String?
+  intentScore   Int?        // 0-100 自动评分
+  status        String  @default("NEW")
+  sourcePage    String?
+  referrer      String?
+  utmJson       String?
+  consent       Boolean     @default(false)   // PDPO：必须已同意转交
+  consentAt     DateTime?
+  consentText   String?
+  slaDueAt      DateTime?   // 收到后 5 分钟
+  firstContactAt DateTime?
+  mergedIntoId  String?     // 同一人重复提交合并
+  notes         String?
+  transfers     LeadTransfer[]
+
+  @@index([siteId, status])
+  @@index([phone])
+}
+
+model Buyer {
+  id            String         @id @default(cuid())
+  slug          String         @unique
+  name          String
+  type          String?        // 月子中心 / 装修公司 / 搬家公司
+  districts     String?
+  website       String?
+  contactName   String?
+  phone         String?
+  whatsapp      String?
+  email         String?
+  minBudget     String?
+  priceModel    String?        // per_lead / per_deal / monthly
+  price         String?
+  exclusivity   String?        // exclusive / non_exclusive
+  capacityPerMonth Int?        // 多买家扩容时：每月可接多少条
+  regions       String?        // 可接地区（逗号分隔）
+  commissionRate Float?        // 按成交结算时的比例
+  settlementTerms String?      // 周结 / 月结 / 按条预付
+  status        String         @default("prospect") // prospect / contacted / trial / active / dead
+  priority      String?
+  notes         String?
+  transfers     LeadTransfer[]
+  settlements   Settlement[]
+  createdAt     DateTime       @default(now())
+}
+
+model LeadTransfer {
+  id          String    @id @default(cuid())
+  leadId      String
+  lead        Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  buyerId     String
+  buyer       Buyer     @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  sentAt      DateTime  @default(now())
+  channel     String?   // wechat / whatsapp / email
+  cardJson    String?   // 脱敏 lead card
+  feedbackAt  DateTime?
+  feedback    String?   // 已联系 / 未接 / 已参观 / 成交 / 无效
+  outcome     String?   // won / lost / pending
+  amount      Float?
+  settledAt   DateTime?
+
+  @@unique([leadId, buyerId])
+}
+
+// ---------------------------------------------------------------------------
+// 6. 任务引擎与巡检
+// ---------------------------------------------------------------------------
+
+model Task {
+  id             String     @id @default(cuid())
+  key            String     @unique   // daily.site_health / gsc.sync / review.weekly
+  name           String
+  siteId         String?
+  site           Site?      @relation(fields: [siteId], references: [id])
+  kind           String     // http_check / gsc_pull / imap_ingest / backlink_verify / report / agent_job
+  schedule       String     // cron "0 8 * * *" 或 interval "15m"
+  timezone       String     @default("Asia/Shanghai")
+  enabled        Boolean    @default(true)
+  timeoutSec     Int        @default(300)
+  maxRetries     Int        @default(2)
+  dryRun         Boolean    @default(false)
+  concurrencyKey String?    // 同 key 不并发
+  notifyPolicy   String     @default("on_failure") // always / on_failure / never
+  paramsJson     String?
+  lastRunAt      DateTime?
+  nextRunAt      DateTime?
+  runs           TaskRun[]
+
+  @@index([enabled, nextRunAt])
+}
+
+model TaskRun {
+  id          String      @id @default(cuid())
+  taskId      String
+  task        Task        @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  status      String
+  trigger     String @default("SCHEDULE")
+  startedAt   DateTime    @default(now())
+  finishedAt  DateTime?
+  durationMs  Int?
+  exitCode    Int?
+  summary     String?
+  error       String?
+  logPath     String?
+  artifactsJson String?
+
+  @@index([taskId, startedAt])
+}
+
+model HealthCheck {
+  id         String   @id @default(cuid())
+  siteId     String
+  site       Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  taskRunId  String?
+  target     String   // home / detail / sitemap / robots / www_redirect / http_redirect / ssl / forms
+  url        String
+  ok         Boolean
+  statusCode Int?
+  latencyMs  Int?
+  detail     String?
+  checkedAt  DateTime @default(now())
+
+  @@index([siteId, checkedAt])
+}
+
+model Alert {
+  id        String        @id @default(cuid())
+  siteId    String?
+  site      Site?         @relation(fields: [siteId], references: [id])
+  severity  String
+  source    String        // task_run / health_check / lead_sla / domain_expiry / kill_rule
+  title     String
+  body      String?
+  status    String  @default("OPEN")
+  createdAt DateTime     @default(now())
+  ackedAt   DateTime?
+  resolvedAt DateTime?
+
+  @@index([status, severity])
+}
+
+// ---------------------------------------------------------------------------
+// 7. 成本 / 收入 / 时间线 / AI 运行记录
+// ---------------------------------------------------------------------------
+
+model Cost {
+  id         String   @id @default(cuid())
+  siteId     String?
+  site       Site?    @relation(fields: [siteId], references: [id])
+  category   String   // domain / hosting / ai / tool / backlink / ads
+  vendor     String?
+  amount     Float
+  currency   String   @default("CNY")
+  periodStart DateTime
+  periodEnd  DateTime
+  note       String?
+}
+
+model Revenue {
+  id         String   @id @default(cuid())
+  siteId     String?
+  site       Site?    @relation(fields: [siteId], references: [id])
+  source     String   // adsense / waffo / affiliate / lead_commission
+  amount     Float
+  currency   String   @default("USD")
+  periodStart DateTime
+  periodEnd  DateTime
+  note       String?
+}
+
+model TimelineEvent {
+  id        String   @id @default(cuid())
+  siteId    String?
+  site      Site?    @relation(fields: [siteId], references: [id])
+  at        DateTime @default(now())
+  kind      String   // deploy / gsc / index / backlink / lead / incident / review / launch
+  title     String
+  summary   String?
+  refType   String?
+  refId     String?
+
+  @@index([siteId, at])
+}
+
+model AgentRun {
+  id            String    @id @default(cuid())
+  siteId        String?
+  site          Site?     @relation(fields: [siteId], references: [id])
+  taskRunId     String?
+  agent         String    // dsh / claude-code / codex / browser-agent
+  purpose       String
+  promptSummary String?
+  status        String    @default("running")
+  startedAt     DateTime  @default(now())
+  finishedAt    DateTime?
+  outputPath    String?
+  artifactsJson String?
+  costUsd       Float?
+
+  @@index([siteId, startedAt])
+}
+
+model Account {
+  id           String    @id @default(cuid())
+  service      String    // Google / Cloudflare / Dynadot / Waffo / Semrush
+  login        String?
+  credentialRef String?  // 「DPAPI vault: accounts/cloudflare」不存明文
+  mfa          Boolean   @default(false)
+  lastVerified DateTime?
+  notes        String?
+
+  @@unique([service, login])
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  siteId    String?
+  kind      String   // daily / weekly / postmortem / idea
+  title     String
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// 8. V0 追加：远程访问（云端 Web + 本机 Runner）、多买家结算、退出/代运营报告
+// ---------------------------------------------------------------------------
+
+// 本机执行器：云端 web 负责看板与状态，本机 runner 负责需要登录态/文件/git 的任务
+model Runner {
+  id              String    @id @default(cuid())
+  name            String    @unique   // windows-main
+  host            String?             // DESKTOP-XXX
+  version         String?
+  capabilities    String?             // browser,shell,git,deploy,imap
+  status          String    @default("offline") // online / offline / degraded
+  lastHeartbeatAt DateTime?
+  createdAt       DateTime  @default(now())
+}
+
+// 部署审计：支持「改一次 photo-studio 影响 2 站」的记录与回滚
+model Deployment {
+  id          String   @id @default(cuid())
+  siteId      String
+  site        Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  codebaseId  String?
+  commit      String?
+  url         String?
+  status      String   @default("success") // success / failed / rolled_back
+  deployedAt  DateTime @default(now())
+  rollbackOf  String?
+  note        String?
+
+  @@index([siteId, deployedAt])
+}
+
+// 站点报告：组合/退出/代运营交付包
+model SiteReport {
+  id          String   @id @default(cuid())
+  siteId      String
+  site        Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  kind        String   // portfolio / exit / agency
+  periodStart DateTime?
+  periodEnd   DateTime?
+  filePath    String?
+  summary     String?
+  generatedAt DateTime @default(now())
+
+  @@index([siteId, kind])
+}
+
+// 买家结算（多买家扩张后按周/月对账）
+model Settlement {
+  id          String   @id @default(cuid())
+  buyerId     String
+  buyer       Buyer    @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  periodStart DateTime
+  periodEnd   DateTime
+  leadsCount  Int      @default(0)
+  amount      Float
+  currency    String   @default("HKD")
+  status      String   @default("pending") // pending / invoiced / paid
+  note        String?
+  createdAt   DateTime @default(now())
+
+  @@index([buyerId, periodStart])
+}
