@@ -65,12 +65,22 @@ MoveScope      moverscope.com     5/6  www 归一超时
 ## 共享工作台 V0.5（人与 AI 的共同事实）
 
 - **变更台账 `/changes`**：每次改站必须登记一条（类型 / 为什么 / 改前 / 改后 / 影响 / 操作者 human|AI）。AI 改完执行
-  `node tools/log-change.mjs --site=... --type=... --title=... --why=... --before=... --after=...`；
-  也支持 `POST /api/changes`（header `x-harbor-token`，token 在 `.env` 的 `HARBOR_CHANGE_TOKEN`）。
+  `node tools/log-change.mjs --site=... --type=... --title=... --why=... --before=... --after=...`；也支持
+  `POST /api/changes`（header `x-harbor-token`，token 在 `.env` 的 `HARBOR_CHANGE_TOKEN`）。
 - **站点详情新增**：站点档案（最初想法 / 受众 / 营收路径 / 退出）、技术栈分层、变更时间线、账号与密钥引用（只存 env/vault 引用，不落明文）、公用/私有任务与进度。
-- **监控 `/monitoring`**：渠道（飞书群 + webhook 引用）与「监控项 → 渠道」映射；当前只启用系统异常群，其余渠道待建群后填 env。
+- **监控 `/monitoring`**：6 个渠道 + 8 条「监控项 → 渠道」映射，按飞书盘点方案落地（系统故障 G1 / 外链 G2 / 客资 G3 / AI 任务 G4 / SEO 与日报待建）。
 - **数据**：`ChangeLog`、`SiteProfile`、`TechStack`、`Credential`、`ApiUsageSnapshot`、`MonitorChannel`、`MonitorRule`、`ReviewEffect`、`DecisionLog`、`RegressionRun`；`Task` 增加 `visibility/progress`。
-- 规则：**没登记 ChangeLog 的改动视为没完成**；密钥只写引用与额度，不写明文。
+- **CI 回写**：`POST /api/ci/regression` + `tools/ci-report.mjs`，部署/回归结果可自动写 `RegressionRun`、`ChangeLog`、失败自动开 `Alert`。
+- 规则：**没登记 ChangeLog 的改动视为没完成**；密钥只写引用与额度，不写明文；飞书 webhook 只认 `FEISHU_WEBHOOK`，不再多级 fallback（避免发错群）。
+
+### 配套文档
+
+- 完整 V2 蓝图（24 张表、12 Tab、四层门禁）：[`../workbench-design/WORKBENCH-V2.md`](../workbench-design/WORKBENCH-V2.md)
+- 流水线与变更门禁：[`docs/PIPELINE.md`](docs/PIPELINE.md)、[`templates/ci/`](templates/ci/)
+- 回归测试：[`docs/REGRESSION.md`](docs/REGRESSION.md)（`node worker/regression.mjs`）
+- 飞书渠道盘点：[`../workbench-design/evidence/04-feishu-channels.md`](../workbench-design/evidence/04-feishu-channels.md)
+
+## 外网访问（2026-11-28 已收敛为固定域名）
 
 ## 外网访问（2026-11-28 已收敛为固定域名）
 

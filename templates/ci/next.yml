@@ -61,8 +61,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Checkout
+      - name: Checkout（fetch-depth 0：PR 里要对比 prisma/ 变更）
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node ${{ env.NODE_VERSION }}
         uses: actions/setup-node@v4
@@ -110,12 +112,12 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          npx wrangler deploy --dry-run --outdir .dry
-          test -f .dry/worker.js || { echo "::error::dry-run 未产出 worker.js"; exit 1; }
-          echo "dry-run OK: $(du -sh .dry | cut -f1)"
+          npx wrangler deploy --dry-run --outdir dryrun
+          test -f dryrun/worker.js || { echo "::error::dry-run 未产出 worker.js"; exit 1; }
+          echo "dry-run OK: $(du -sh dryrun | cut -f1)"
           {
             echo "### contract-site dry-run"
-            echo "- bundle: $(du -sh .dry | cut -f1)"
+            echo "- bundle: $(du -sh dryrun | cut -f1)"
             echo "- commit: ${GITHUB_SHA:0:7}"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -132,8 +134,7 @@ jobs:
         with:
           name: next-dryrun
           path: |
-            .dry/worker.js
-            .open-next/
+            dryrun/worker.js
           if-no-files-found: ignore
           retention-days: 3
 

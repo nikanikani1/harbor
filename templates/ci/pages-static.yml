@@ -93,14 +93,14 @@ jobs:
             project: hk-yuezi
             domain: yuezi.hk
             build: "PYTHONIOENCODING=utf-8 python3 _build/build.py"
-            stage_src: "dist"
+            stage_src: "."
             qa: "PYTHONIOENCODING=utf-8 python3 _build/qa.py"
             smoke: "/ /centres/ /contact/ /sitemap.xml /robots.txt"
           - site: hk-renovation
             project: fitout-hk
             domain: fitout.hk
             build: "PYTHONIOENCODING=utf-8 python3 _build/build.py"
-            stage_src: "dist"
+            stage_src: "."
             qa: "PYTHONIOENCODING=utf-8 python3 _build/qa.py"
             smoke: "/ /companies/ /contact/ /sitemap.xml /robots.txt"
     steps:
@@ -142,11 +142,11 @@ jobs:
           set -euo pipefail
           # 注意：pack-dist.mjs 目前硬编码 D:/ai-workspace/sites，不能在 CI 用；
           # 这里用等价 rsync，口径参考 sites/pack-dist.mjs 的 EXCLUDE 列表。
-          STAGE="$GITHUB_WORKSPACE/.stage/${{ matrix.site }}"
+          STAGE="$GITHUB_WORKSPACE/stage/${{ matrix.site }}"
           mkdir -p "$STAGE"
           rsync -a --delete \
             --exclude '_build' --exclude '_qa' --exclude 'dist' \
-            --exclude 'qa-shots' --exclude 'node_modules' \
+            --exclude 'qa-shots' --exclude 'node_modules' --exclude '*.zip' \
             --exclude '*.md' --exclude '.*' \
             "./${{ matrix.stage_src }}/" "$STAGE/"
           echo "staged files: $(find "$STAGE" -type f | wc -l)"
@@ -158,7 +158,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          STAGE="$GITHUB_WORKSPACE/.stage/${{ matrix.site }}"
+          STAGE="$GITHUB_WORKSPACE/stage/${{ matrix.site }}"
           python3 -m http.server 8899 --directory "$STAGE" >/tmp/http.log 2>&1 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
@@ -191,7 +191,7 @@ jobs:
         with:
           name: static-${{ matrix.site }}
           path: |
-            .stage/${{ matrix.site }}
+            stage/${{ matrix.site }}
             qa-results/*.json
           if-no-files-found: ignore
           retention-days: 7
@@ -238,7 +238,7 @@ jobs:
         run: |
           set -euo pipefail
           npx --yes wrangler@${{ env.WRANGLER_VERSION }} pages deploy \
-            "$GITHUB_WORKSPACE/.stage/${{ matrix.site }}" \
+            "$GITHUB_WORKSPACE/stage/${{ matrix.site }}" \
             --project-name="${{ matrix.project }}" \
             --branch=master \
             --commit-dirty=true

@@ -30,6 +30,15 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import tls from "node:tls";
+import dns from "node:dns";
+
+// 本机 IPv6 只有半连通（真实踩坑：www.* 偶发 UND_ERR_CONNECT_TIMEOUT、10s 才超时）。
+// 强制解析优先 IPv4，可显著降低连接类误报；如部署环境 IPv6 正常也无副作用。
+try {
+  dns.setDefaultResultOrder("ipv4first");
+} catch {
+  /* 老版本 Node 不支持则忽略 */
+}
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const HARBOR_ROOT = path.resolve(HERE, "..");
@@ -180,8 +189,9 @@ function classifyError(e) {
  * 单次 HTTP 请求（带网络错误重试）。
  * @returns {{ok:boolean,status:number,ms:number,finalUrl:string,location:string,contentType:string,body:string,attempts:number,error:string}}
  */
-async function request(url, { method = "GET", timeout = timeoutMs, retries: r = retries, redirect = "follow", readBody = true } = {}) {
+async function request(url, { method = "GET", timeout = timeoutMs, retries: r = retries, redirect = "follow", readBody = true, headers = {} } = {}) {
   let last = null;
+  let totalMs = 0; // 含重试的总耗时：报告里的「用了多久」必须真实，否则会漏掉被重试吸收的抖动
   for (let attempt = 0; attempt <= r; attempt += 1) {
     const started = Date.now();
     try {
@@ -189,7 +199,7 @@ async function request(url, { method = "GET", timeout = timeoutMs, retries: r = 
         method,
         redirect,
         signal: AbortSignal.timeout(timeout),
-        headers: { "user-agent": defaults.userAgent, accept: "text/html,application/json,*/*" },
+        headers: { "user-agent": defaults.userAgent, accept: "text/html,application/json,*/*", ...headers },
       });
       let body = "";
       if (readBody && method !== "HEAD") {
@@ -199,10 +209,12 @@ async function request(url, { method = "GET", timeout = timeoutMs, retries: r = 
           body = "";
         }
       }
+      const lastMs = Date.now() - started;
       return {
         ok: true,
         status: res.status,
-        ms: Date.now() - started,
+        ms: totalMs + lastMs,
+        lastMs,
         finalUrl: res.url || url,
         location: res.headers.get("location") || "",
         contentType: (res.headers.get("content-type") || "").toLowerCase(),
@@ -211,10 +223,13 @@ async function request(url, { method = "GET", timeout = timeoutMs, retries: r = 
         error: "",
       };
     } catch (e) {
+      const lastMs = Date.now() - started;
+      totalMs += lastMs;
       last = {
         ok: false,
         status: 0,
-        ms: Date.now() - started,
+        ms: totalMs,
+        lastMs,
         finalUrl: url,
         location: "",
         contentType: "",
@@ -222,10 +237,40 @@ async function request(url, { method = "GET", timeout = timeoutMs, retries: r = 
         attempts: attempt + 1,
         error: classifyError(e),
       };
-      if (attempt < r) await sleep(400 * (attempt + 1)); // 抗抖动：给 Cloudflare / 本机 resolver 一次机会
+      if (attempt < r) {
+        const backoff = 500 * (attempt + 1); // 抗抖动：给 Cloudflare / 本机 resolver 一次机会
+        await sleep(backoff);
+        totalMs += backoff; // 退避时间也计入总耗时
+      }
     }
   }
   return last;
+}
+
+const retryNote = (r) => (r && r.attempts > 1 ? `・重试${r.attempts - 1}次后成功` : "");
+
+/**
+ * 本机 DNS 失败时的第三方佐证（Cloudflare DoH，只读 GET）。
+ * 真实事故：本机 resolver 偶发 ENOTFOUND，但站点其实 200。只用它给「本机 DNS 失败」定性，
+ * 不拿它当站点可用性判据：resolves=本机抖动（degraded），nxdomain=域名真没了（fail）。
+ */
+async function dnsSecondOpinion(domain) {
+  const r = await request(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=A`, {
+    timeout: 5000,
+    retries: 0,
+    readBody: true,
+    headers: { accept: "application/dns-json" },
+  });
+  if (!r.ok || r.status !== 200) return { verdict: "unknown", detail: `DoH 不可用（${r.error || r.status}）` };
+  try {
+    const data = JSON.parse(r.body);
+    const answers = (data.Answer || []).filter((a) => a.type === 1 && a.data).map((a) => a.data);
+    if (data.Status === 0 && answers.length) return { verdict: "resolves", detail: answers.slice(0, 2).join(", ") };
+    if (data.Status === 3) return { verdict: "nxdomain", detail: "NXDOMAIN" };
+    return { verdict: "unknown", detail: `DoH Status=${data.Status}` };
+  } catch {
+    return { verdict: "unknown", detail: "DoH 响应不可解析" };
+  }
 }
 
 function sslProbe(host, timeout) {
@@ -383,21 +428,38 @@ function gradeStatus(check, ctx, r, spec = {}) {
 
 /* ---------------------------- 页面检查 ---------------------------- */
 
-async function runPageCheck(ctx, spec) {
+async function runPageCheck(ctx, spec, prefetched) {
   const url = ctx.base + spec.path;
   const check = newCheck("page", spec.id || spec.path, url, spec.method || "GET");
   if (ctx.aborted) return skipCheck(check, ctx, ctx.abortReason);
-  const r = await request(url, { method: check.method, readBody: true });
+  // prefetched：首页响应只发一次，检查与「静态资源抽样」共用，避免重复请求偶发挂 10s
+  const r = prefetched || (await request(url, { method: check.method, readBody: true }));
   check.status = r.status;
   check.ms = r.ms;
   check.attempts = r.attempts;
   if (!r.ok) {
-    const c = networkFailure(check, ctx, r, spec);
-    if (spec.id === "home") ctx.abort(c.grade);
+    let c = networkFailure(check, ctx, r, spec);
+    // 首页是整站可用性的唯一入口：失败前先做本机 DNS 二次确认，避免把「本机 resolver 抖动」误判成站点事故
+    if (spec.id === "home") {
+      if (r.error === "dns") {
+        const opinion = await dnsSecondOpinion(ctx.site.domain);
+        check.evidence = { dnsSecondOpinion: opinion };
+        if (opinion.verdict === "resolves") {
+          c = finish(
+            check,
+            "degraded",
+            `本机 DNS 解析失败（重试 ${r.attempts - 1} 次），但公共 DNS 可解析 ${ctx.site.domain} → 判定本机网络抖动，非站点故障`
+          );
+        } else if (opinion.verdict === "nxdomain") {
+          c = finish(check, failGrade(ctx), `DNS NXDOMAIN：${ctx.site.domain} 在公共 DNS 中无记录（域名过期/被删）`);
+        }
+      }
+      ctx.abort(`首页不可达（${c.grade}），跳过其余检查以免空转`);
+    }
     return c;
   }
   if (r.status >= 500 && !(spec.degradedStatuses || []).includes(r.status)) {
-    if (spec.id === "home") ctx.abort(failGrade(ctx));
+    if (spec.id === "home") ctx.abort(`首页 HTTP ${r.status}，跳过其余检查`);
     return finish(check, failGrade(ctx), `HTTP ${r.status} 服务端错误`);
   }
   const verdict = gradeStatus(check, ctx, r, spec);
@@ -418,10 +480,10 @@ async function runPageCheck(ctx, spec) {
     return finish(check, "warn", `响应体 ${body.length}B < 期望 ${spec.minBytes}B（疑似空页/降级页，HTTP ${r.status}）`);
   }
   const maxMs = spec.maxMs || defaults.slowMs;
-  if (maxMs && r.ms > maxMs) {
-    return finish(check, "warn", `响应 ${r.ms}ms > 阈值 ${maxMs}ms（HTTP ${r.status}・${body.length}B）`);
+  if (maxMs && r.lastMs > maxMs) {
+    return finish(check, "warn", `响应 ${r.lastMs}ms > 阈值 ${maxMs}ms（HTTP ${r.status}・${body.length}B${retryNote(r)}）`);
   }
-  return finish(check, "pass", `HTTP ${r.status}・${body.length}B・${r.ms}ms`);
+  return finish(check, "pass", `HTTP ${r.status}・${body.length}B・${r.ms}ms${retryNote(r)}`);
 }
 
 /* ---------------------------- API 检查 ---------------------------- */
@@ -452,9 +514,9 @@ async function runApiCheck(ctx, spec) {
     const missing = fields.filter((f) => !(f in parsed));
     if (missing.length) return finish(check, "warn", `JSON 缺少字段：${missing.join(", ")}（HTTP ${r.status}）`);
     const statusValue = parsed.status || parsed.ok || "";
-    return finish(check, "pass", `HTTP ${r.status}・JSON ok${statusValue ? `・status=${statusValue}` : ""}・${r.ms}ms`);
+    return finish(check, "pass", `HTTP ${r.status}・JSON ok${statusValue ? `・status=${statusValue}` : ""}・${r.ms}ms${retryNote(r)}`);
   }
-  return finish(check, "pass", `HTTP ${r.status}・${r.ms}ms`);
+  return finish(check, "pass", `HTTP ${r.status}・${r.ms}ms${retryNote(r)}`);
 }
 
 /* -------------------------- 静态资源抽样 -------------------------- */
@@ -527,7 +589,7 @@ async function runSitemapCheck(ctx, spec = {}) {
   if (locs.length < minUrls) {
     return finish(check, "warn", `仅 ${locs.length} 个 URL < 期望下限 ${minUrls}（疑似内容缺失或 sitemap 生成异常）`);
   }
-  return finish(check, "pass", `${locs.length} 个 URL（下限 ${minUrls}）・${r.ms}ms`);
+  return finish(check, "pass", `${locs.length} 个 URL（下限 ${minUrls}）・${r.ms}ms${retryNote(r)}`);
 }
 
 /* ----------------------------- robots ----------------------------- */
@@ -547,7 +609,7 @@ async function runRobotsCheck(ctx, spec = {}) {
   if (spec.requireSitemap !== false && !hasSitemap) {
     return finish(check, "warn", "200 但缺少 Sitemap: 行（sitemap 可能不会被发现）");
   }
-  return finish(check, "pass", hasSitemap ? "200・含 Sitemap 行" : "200");
+  return finish(check, "pass", `${hasSitemap ? "200・含 Sitemap 行" : "200"}・${r.ms}ms${retryNote(r)}`);
 }
 
 /* ---------------------------- www 归一 ---------------------------- */
@@ -557,9 +619,10 @@ async function runWwwCheck(ctx, spec = {}) {
   const url = `https://www.${apex}/`;
   const check = newCheck("www", "www 归一", url, "GET");
   if (ctx.aborted) return skipCheck(check, ctx, ctx.abortReason);
-  const r = await request(url, { redirect: "manual", readBody: false, retries: 0 });
+  const r = await request(url, { redirect: "manual", readBody: false });
   check.status = r.status;
   check.ms = r.ms;
+  check.attempts = r.attempts;
   if (!r.ok) {
     const msg = `www.${apex} 不可达：${r.error}（主域不受影响；已知缺口，不阻断）`;
     return finish(check, spec.required ? failGrade(ctx) : "warn", msg);
@@ -681,13 +744,10 @@ async function runSite(site) {
     cache: new Map(),
     aborted: false,
     abortReason: "",
-    abort(grade) {
+    abort(reason) {
       if (this.aborted) return;
-      // 只有「硬失败」才短路；PAUSED 站的 degraded 不短路
-      if (grade === "fail") {
-        this.aborted = true;
-        this.abortReason = "首页硬失败（DNS/超时/5xx），跳过其余检查以免空转";
-      }
+      this.aborted = true;
+      this.abortReason = reason || "前置检查失败";
     },
   };
   const checks = [];
@@ -696,12 +756,11 @@ async function runSite(site) {
     return c;
   };
 
-  // 1) 首页
+  // 1) 首页（只请求一次；响应缓存给静态资源抽样复用）
   const homeSpec = { id: "home", path: ctx.homePath, ...(site.home || {}) };
-  const home = add(await runPageCheck(ctx, homeSpec));
-  if (home.status && home.status >= 200 && home.status < 300) {
-    ctx.cache.set("home", await request(ctx.base + ctx.homePath, { readBody: true, retries: 0 }));
-  }
+  const homeResponse = await request(ctx.base + homeSpec.path, { readBody: true });
+  if (homeResponse.ok) ctx.cache.set("home", homeResponse);
+  const home = add(await runPageCheck(ctx, homeSpec, homeResponse));
 
   // 2) 关键页
   for (const page of site.keyPages || []) {
@@ -861,6 +920,10 @@ async function main() {
       for (const f of baselineDiff.fixed.slice(0, 20)) console.log(`  [FIXED] ${f.site} ${f.id}: ${f.from} → ${f.to}`);
       console.log("");
     }
+  }
+
+  // 汇总行：--quiet 时也保留（CI 里一行够看）
+  if (!opts.json) {
     console.log(
       `合计：${totals.sites} 站 / ${totals.checks} 项检查 · pass ${totals.pass} · warn ${totals.warn} · degraded ${totals.degraded} · fail ${totals.fail}` +
         (totals.skipped ? ` · skipped ${totals.skipped}` : "")

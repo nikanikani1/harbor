@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "description": "Harbor 10 站回归测试目标配置。给 worker/regression.mjs 读取；只做只读 GET/HEAD 断言，不提交表单、不触发支付。",
+  "meta": {
+    "generatedAt": "2026-11-29T01:45:00+08:00",
+    "basis": "2026-11-29 凌晨对 10 站真实探测后写成：路径、内容标记、sitemap 条数、www 归一状态均来自实测，非臆测。",
+    "conventions": {
+      "slug": "与 harbor/data/seed.json 的 site.slug 对齐；--site 也接受域名与 aliases",
+      "expect": "期望 HTTP 状态码数组，默认 [200]；页面检查会自动跟随 3xx",
+      "mustContain": "必须存在的关键 UI/结构标记，缺失=fail（只用于结构稳定项，如 <form>、<textarea>、type=file）",
+      "containsAny": "任一内容标记命中即可，全部不命中=warn（文案可变，不阻断发版）",
+      "grade": "pass / warn / degraded / fail / skipped；站点状态取最差项；fail>0 退出码 1",
+      "degradedStatuses": "API 允许降级的状态码（如 404 表示应用未实现该端点，健康探测不应阻断发版）",
+      "minUrls": "sitemap 的 <loc> 数量下限；低于下限只告警（内容增减正常，明显减少才是异常）"
+    }
+  },
+  "defaults": {
+    "timeoutMs": 10000,
+    "retries": 2,
+    "concurrency": 3,
+    "slowMs": 3000,
+    "sslMinDays": 14,
+    "assetMax": 3,
+    "userAgent": "HarborRegression/1.0 (read-only GET/HEAD; private site regression suite)"
+  },
+  "sites": [
+    {
+      "slug": "encodekit",
+      "name": "EncodeKit",
+      "domain": "base64kit.com",
+      "archetype": "TOOL",
+      "expectedStatus": "LIVE",
+      "aliases": ["base64kit", "base64"],
+      "notes": "Cloudflare Pages 静态站。注意：/api/version 与 /api/health 返回的是首页 HTML（SPA 回退，非真实 API），故不做 API 断言；/pricing 也是首页回退页，故不列为关键页。",
+      "home": {
+        "path": "/",
+        "containsAny": ["Encode & Decode", "EncodeKit"],
+        "minBytes": 8000,
+        "maxMs": 3000
+      },
+      "keyPages": [
+        { "path": "/base64-decode/", "mustContain": ["<textarea"], "containsAny": ["Base64 Decode"], "maxMs": 3000 },
+        { "path": "/base64-encoder/", "mustContain": ["<textarea"], "containsAny": ["Base64 Encode"], "maxMs": 3000 },
+        { "path": "/url-encode/", "mustContain": ["<textarea"], "containsAny": ["URL Encode"], "maxMs": 3000 },
+        { "path": "/about/", "containsAny": ["EncodeKit"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "sitemap": { "minUrls": 6 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 }
+    },
+    {
+      "slug": "xmlformatter",
+      "name": "XMLFormatter",
+      "domain": "prettyxml.com",
+      "archetype": "TOOL",
+      "expectedStatus": "LIVE",
+      "aliases": ["prettyxml", "xml"],
+      "notes": "Cloudflare Pages 静态站。/api/* 同样是首页 HTML 回退；www.prettyxml.com 当前连接超时（已知治理缺口），www 检查只 warn 不阻断。",
+      "home": {
+        "path": "/",
+        "containsAny": ["XML Tools", "XML Formatter"],
+        "minBytes": 8000,
+        "maxMs": 3000
+      },
+      "keyPages": [
+        { "path": "/xml-formatter/", "mustContain": ["<textarea"], "containsAny": ["XML Formatter"], "maxMs": 3000 },
+        { "path": "/xml-validator/", "mustContain": ["<textarea"], "containsAny": ["XML Validator"], "maxMs": 3000 },
+        { "path": "/xml-minifier/", "mustContain": ["<textarea"], "containsAny": ["XML Minifier"], "maxMs": 3000 },
+        { "path": "/about/", "containsAny": ["XML"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "sitemap": { "minUrls": 6 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 }
+    },
+    {
+      "slug": "stemextractor",
+      "name": "StemExtractor",
+      "domain": "stemextractor.com",
+      "archetype": "PAID_TOOL",
+      "expectedStatus": "LIVE",
+      "aliases": ["stem", "stemsplit"],
+      "notes": "Cloudflare Workers（OpenNext）。/api/version 与 /api/health 返回 JSON 且带 r2 检查；www 未 301（已知缺口），只 warn。",
+      "home": {
+        "path": "/",
+        "mustContain": [{ "re": "type=[\"']file" }, "<button"],
+        "containsAny": ["Vocal", "Stem"],
+        "minBytes": 20000,
+        "maxMs": 4000
+      },
+      "keyPages": [
+        { "path": "/pricing", "containsAny": ["$2.90", "Pricing"], "maxMs": 4000 },
+        { "path": "/ai-vocal-remover", "mustContain": [{ "re": "type=[\"']file" }], "containsAny": ["Vocal Remover"], "maxMs": 4000 },
+        { "path": "/how-it-works", "containsAny": ["How Our AI Vocal Remover Works", "Vocal"], "optional": true },
+        { "path": "/orders", "containsAny": ["orders"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "apis": [
+        { "path": "/api/version", "expect": [200], "jsonFields": ["service", "status"], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true },
+        { "path": "/api/health", "expect": [200], "jsonFields": ["status"], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true }
+      ],
+      "sitemap": { "minUrls": 12 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 }
+    },
+    {
+      "slug": "headshotsnap",
+      "name": "HeadshotSnap",
+      "domain": "headshotsnap.com",
+      "archetype": "PAID_TOOL",
+      "expectedStatus": "LIVE",
+      "aliases": ["headshot", "portraitlab"],
+      "notes": "Cloudflare Workers（OpenNext）。/api/version 与 /api/health 均为 200 JSON；首页偶发连接超时（本机网络抖动），靠重试吸收。",
+      "home": {
+        "path": "/",
+        "containsAny": ["Headshot", "PortraitLab"],
+        "minBytes": 30000,
+        "maxMs": 4000
+      },
+      "keyPages": [
+        { "path": "/pricing", "containsAny": ["$9", "Pricing"], "maxMs": 4000 },
+        { "path": "/orders", "containsAny": ["order"], "optional": true },
+        { "path": "/terms", "containsAny": ["Terms"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "apis": [
+        { "path": "/api/version", "expect": [200], "jsonFields": ["service", "status"], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true },
+        { "path": "/api/health", "expect": [200], "jsonFields": ["status"], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true }
+      ],
+      "sitemap": { "minUrls": 10 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 }
+    },
+    {
+      "slug": "huemirror",
+      "name": "HueMirror",
+      "domain": "gethuemirror.com",
+      "archetype": "PAID_TOOL",
+      "expectedStatus": "LIVE",
+      "aliases": ["humirror", "haircolor"],
+      "notes": "Cloudflare Workers（OpenNext）。应用未实现 /api/health、/api/version（404），配置为 allowed degraded；核心断言放在首页上传控件与 pricing。",
+      "home": {
+        "path": "/",
+        "mustContain": [{ "re": "type=[\"']file" }, "<button"],
+        "containsAny": ["Hair", "HueMirror"],
+        "minBytes": 20000,
+        "maxMs": 4000
+      },
+      "keyPages": [
+        { "path": "/pricing", "containsAny": ["$4.90", "Pricing"], "maxMs": 4000 },
+        { "path": "/styles/copper", "containsAny": ["Copper"], "optional": true },
+        { "path": "/orders", "containsAny": ["order"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "apis": [
+        { "path": "/api/version", "expect": [200], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true },
+        { "path": "/api/health", "expect": [200], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true }
+      ],
+      "sitemap": { "minUrls": 6 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 }
+    },
+    {
+      "slug": "yardcanvas",
+      "name": "YardCanvas",
+      "domain": "getyardcanvas.com",
+      "archetype": "PAID_TOOL",
+      "expectedStatus": "LIVE",
+      "aliases": ["yard", "landscape"],
+      "notes": "与 HueMirror 同一份代码、SITE=landscape 构建；同样未实现 /api/*（404），标记 degraded。",
+      "home": {
+        "path": "/",
+        "mustContain": [{ "re": "type=[\"']file" }, "<button"],
+        "containsAny": ["Landscape", "YardCanvas"],
+        "minBytes": 20000,
+        "maxMs": 4000
+      },
+      "keyPages": [
+        { "path": "/pricing", "containsAny": ["$9", "Pricing"], "maxMs": 4000 },
+        { "path": "/styles/cottage", "containsAny": ["Cottage"], "optional": true },
+        { "path": "/orders", "containsAny": ["order"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "apis": [
+        { "path": "/api/version", "expect": [200], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true },
+        { "path": "/api/health", "expect": [200], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true }
+      ],
+      "sitemap": { "minUrls": 6 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 }
+    },
+    {
+      "slug": "yuezi",
+      "name": "YueziHK",
+      "domain": "yuezi.hk",
+      "archetype": "LEADGEN",
+      "expectedStatus": "LIVE",
+      "aliases": ["yuezi.hk", "月子"],
+      "notes": "Cloudflare Pages 客资站（繁体中文 / zh-HK）。表单用 FormSubmit，邮箱走 Cloudflare email-protection；GA4=G-YHS3BYD360（consent 后加载）。本机到该站的 sitemap/robots 偶发超时，网络类失败只 warn。",
+      "home": {
+        "path": "/",
+        "mustContain": ["<form"],
+        "containsAny": ["月子中心"],
+        "minBytes": 8000,
+        "maxMs": 4000
+      },
+      "keyPages": [
+        { "path": "/contact/", "mustContain": ["<form", "<textarea"], "containsAny": ["聯絡", "查詢"], "maxMs": 4000 },
+        { "path": "/causeway-bay/", "containsAny": ["銅鑼灣", "Causeway Bay", "月子中心"], "maxMs": 4000 },
+        { "path": "/price/", "containsAny": ["收費", "價錢", "月子中心"], "optional": true },
+        { "path": "/privacy/", "containsAny": ["私隱"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "sitemap": { "minUrls": 25 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 },
+      "analytics": { "paths": ["/"], "expectGa4": ["G-YHS3BYD360"], "markers": ["consent"] },
+      "privacy": { "path": "/contact/", "allowEmails": ["hello@yuezi.hk"] }
+    },
+    {
+      "slug": "fitout",
+      "name": "FitoutHK",
+      "domain": "fitout.hk",
+      "archetype": "LEADGEN",
+      "expectedStatus": "LIVE",
+      "aliases": ["fitout.hk", "装修", "裝修"],
+      "notes": "Cloudflare Pages 客资站（繁体中文 / zh-HK）。表单 FormSubmit + email-protection；GA4=G-DZ0VTX1C47。地区页 /kwun-tong/ 为稳定内容页。",
+      "home": {
+        "path": "/",
+        "mustContain": ["<form"],
+        "containsAny": ["裝修公司"],
+        "minBytes": 15000,
+        "maxMs": 4000
+      },
+      "keyPages": [
+        { "path": "/contact/", "mustContain": ["<form", "<textarea"], "containsAny": ["聯絡", "查詢"], "maxMs": 4000 },
+        { "path": "/price/", "containsAny": ["報價", "裝修"], "maxMs": 4000 },
+        { "path": "/kwun-tong/", "containsAny": ["觀塘"], "maxMs": 4000 },
+        { "path": "/faq/", "containsAny": ["常見問題"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "sitemap": { "minUrls": 40 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 },
+      "analytics": { "paths": ["/"], "expectGa4": ["G-DZ0VTX1C47"], "markers": ["consent"] },
+      "privacy": { "path": "/contact/", "allowEmails": ["hello@fitout.hk"] }
+    },
+    {
+      "slug": "tidytcontracts",
+      "name": "TidyContracts",
+      "domain": "tidycontracts.com",
+      "archetype": "PAID_TOOL",
+      "expectedStatus": "PAUSED",
+      "aliases": ["tidycontracts", "tidy", "contract-site"],
+      "notes": "站点状态 PAUSED（文档标记暂停维护）：fail 一律降级为 degraded，不阻断发版。/ 会 308 到 /en；/api/version 有 JSON、/api/health 404（标记 degraded）。",
+      "home": {
+        "path": "/en",
+        "mustContain": ["<button"],
+        "containsAny": ["TidyContracts", "contract"],
+        "minBytes": 15000,
+        "maxMs": 4000
+      },
+      "keyPages": [
+        { "path": "/en/pricing", "containsAny": ["Pricing"], "maxMs": 4000 },
+        { "path": "/en/review", "mustContain": [{ "re": "type=[\"']file" }], "containsAny": ["contract"], "maxMs": 4000 },
+        { "path": "/en/guides", "containsAny": ["Contract guides", "guides"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "apis": [
+        { "path": "/api/version", "expect": [200], "jsonFields": ["service", "commit"], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true },
+        { "path": "/api/health", "expect": [200], "degradedStatuses": [404, 500, 502, 503], "allowDegraded": true }
+      ],
+      "sitemap": { "minUrls": 45 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 }
+    },
+    {
+      "slug": "movescope",
+      "name": "MoveScope",
+      "domain": "moverscope.com",
+      "archetype": "CONTENT",
+      "expectedStatus": "LIVE",
+      "aliases": ["movers", "moverscope", "moverscope.com"],
+      "notes": "Cloudflare Pages（Next 静态导出，turbopack chunk）。2,832 页程序化内容站，之前没有任何巡检。www 未 301（已知缺口），只 warn。",
+      "home": {
+        "path": "/",
+        "containsAny": ["Licensed US movers", "movers"],
+        "minBytes": 20000,
+        "maxMs": 5000
+      },
+      "keyPages": [
+        { "path": "/movers/", "containsAny": ["Licensed movers"], "maxMs": 4000 },
+        { "path": "/cost/", "containsAny": ["Moving cost"], "maxMs": 4000 },
+        { "path": "/movers/ca/los-angeles/", "containsAny": ["Los Angeles"], "maxMs": 4000 },
+        { "path": "/methodology/", "containsAny": ["Methodology"], "optional": true }
+      ],
+      "assets": { "kinds": ["js", "css"], "max": 3 },
+      "sitemap": { "minUrls": 2500 },
+      "robots": { "requireSitemap": true },
+      "www": {},
+      "ssl": { "minDays": 14 }
+    }
+  ]
+}

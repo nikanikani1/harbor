@@ -130,7 +130,7 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ matrix.site_url }}
         run: |
           set -euo pipefail
-          OUT="$GITHUB_WORKSPACE/.dry/${{ matrix.app }}"
+          OUT="$GITHUB_WORKSPACE/dryrun/${{ matrix.app }}"
           npx wrangler deploy --dry-run --outdir "$OUT"
           test -f "$OUT/worker.js" || { echo "::error::dry-run 未产出 worker.js"; exit 1; }
           size=$(du -sh "$OUT" | cut -f1)
@@ -146,7 +146,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dryrun-${{ matrix.app }}
-          path: .dry/${{ matrix.app }}/worker.js
+          path: dryrun/${{ matrix.app }}/worker.js
           if-no-files-found: ignore
           retention-days: 3
 

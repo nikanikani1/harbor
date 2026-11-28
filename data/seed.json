@@ -684,6 +684,18 @@
       "maxRetries": 0,
       "notifyPolicy": "never",
       "params": "{\"disabledReason\":\"自 2026-11-08 起禁用\"}"
+    },
+    {
+      "key": "regression_scan",
+      "name": "全站回归测试",
+      "kind": "regression",
+      "schedule": "30 9 * * *",
+      "enabled": false,
+      "visibility": "shared",
+      "timeoutSec": 600,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{}"
     }
   ],
   "buyers": [
@@ -1679,59 +1691,69 @@
   "monitorChannels": [
     {
       "key": "system",
-      "name": "Harbor · 系统异常巡检",
-      "purpose": "站点宕机、巡检失败、任务失败、证书/域名异常",
+      "name": "系统异常巡检通知群",
+      "purpose": "站点巡检失败、5xx/超时、Tunnel/Worker 掉线、部署失败回滚（P0/P1）",
       "webhookRef": "FEISHU_WEBHOOK",
       "webhookMask": "cda6e9",
       "severityMin": "warning",
       "enabled": true,
-      "notes": "用户指定的系统异常群，已真实发过测试"
+      "notes": "已建群 + 机器人（G1），Harbor 现行通道"
     },
     {
-      "key": "deploy",
-      "name": "Harbor · 部署与回归",
-      "purpose": "部署成功/失败、回归测试结果、回滚",
-      "webhookRef": "FEISHU_WEBHOOK_DEPLOY",
+      "key": "link",
+      "name": "每日外链报告",
+      "purpose": "外链投放日报、审核队列积压（P2/P3）",
+      "webhookRef": "FEISHU_WEBHOOK_LINK",
       "webhookMask": null,
       "severityMin": "info",
       "enabled": false,
-      "notes": "需建群 + 机器人"
+      "notes": "G2 机器人已在发卡，webhook 未登记到本机配置"
     },
     {
       "key": "seo",
-      "name": "Harbor · SEO 与收录",
-      "purpose": "周复盘、收录变化、排名/点击异常",
+      "name": "SEO 与收录日报",
+      "purpose": "GSC 收录巡检、SEO 7 日卡、sitemap/robots 变更（P2）",
       "webhookRef": "FEISHU_WEBHOOK_SEO",
       "webhookMask": null,
       "severityMin": "info",
       "enabled": false,
-      "notes": "需建群 + 机器人"
+      "notes": "待新建群 + 机器人"
     },
     {
       "key": "lead",
-      "name": "Harbor · 客资与商业",
-      "purpose": "新客资、5 分钟 SLA 超时、买家反馈",
-      "webhookRef": "FEISHU_WEBHOOK_LEAD",
-      "webhookMask": null,
+      "name": "客资与商业线索",
+      "purpose": "表单/邮箱客资、5 分钟 SLA 超时、外联邮件、Waffo 订单/退款异常（P1）",
+      "webhookRef": "file:sites/_ops/patrol/.feishu-webhook",
+      "webhookMask": "901c25",
       "severityMin": "warning",
+      "enabled": true,
+      "notes": "G3 原「香港客资站邮箱巡检」改名；客资/外联专用，勿与系统告警混用"
+    },
+    {
+      "key": "task",
+      "name": "AI 任务运行",
+      "purpose": "dsh/paid-tools monitor 等 AI 任务完成/失败、批处理队列异常（P2）",
+      "webhookRef": "FEISHU_WEBHOOK_TASK",
+      "webhookMask": null,
+      "severityMin": "info",
       "enabled": false,
-      "notes": "需建群 + 机器人"
+      "notes": "由「dsh 任务完成通知群」改名或沿用；webhook 待登记"
     },
     {
       "key": "report",
-      "name": "Harbor · 日报周报",
-      "purpose": "每日摘要、周报、组合健康分",
+      "name": "运营日报周报",
+      "purpose": "每日运营总览、每周复盘汇总（P3）",
       "webhookRef": "FEISHU_WEBHOOK_REPORT",
       "webhookMask": null,
       "severityMin": "info",
       "enabled": false,
-      "notes": "需建群 + 机器人"
+      "notes": "待新建群 + 机器人"
     }
   ],
   "monitorRules": [
     {
       "key": "uptime.site_health",
-      "name": "站点可用性巡检失败",
+      "name": "站点可用性巡检失败（6 项）",
       "category": "uptime",
       "site": null,
       "severity": "critical",
@@ -1741,26 +1763,37 @@
       "notes": ""
     },
     {
+      "key": "deploy.failure",
+      "name": "部署/发布失败或回滚",
+      "category": "deploy",
+      "site": null,
+      "severity": "critical",
+      "channel": "system",
+      "condition": "部署失败、健康检查不通过、回滚",
+      "enabled": true,
+      "notes": "暂并入系统故障群（发布频率低）"
+    },
+    {
+      "key": "deploy.regression",
+      "name": "部署后回归失败",
+      "category": "function",
+      "site": null,
+      "severity": "critical",
+      "channel": "system",
+      "condition": "regression fail > 0",
+      "enabled": true,
+      "notes": "回归脚本 worker/regression.mjs 接入后启用"
+    },
+    {
       "key": "task.failure",
       "name": "定时任务失败/STALE",
       "category": "task",
       "site": null,
       "severity": "warning",
-      "channel": "system",
+      "channel": "task",
       "condition": "TaskRun 失败或超过 2 个周期未成功",
       "enabled": true,
       "notes": ""
-    },
-    {
-      "key": "deploy.regression",
-      "name": "部署后回归失败",
-      "category": "deploy",
-      "site": null,
-      "severity": "critical",
-      "channel": "deploy",
-      "condition": "regression fail > 0",
-      "enabled": true,
-      "notes": "接入回归脚本后启用"
     },
     {
       "key": "seo.weekly",
@@ -1783,6 +1816,17 @@
       "condition": "slaDueAt 超时",
       "enabled": true,
       "notes": "接入 IMAP 后启用"
+    },
+    {
+      "key": "content.link_daily",
+      "name": "外链投放日报/审核积压",
+      "category": "content",
+      "site": null,
+      "severity": "info",
+      "channel": "link",
+      "condition": "每日 22:00 汇总",
+      "enabled": true,
+      "notes": ""
     },
     {
       "key": "report.daily",
