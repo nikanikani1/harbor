@@ -111,6 +111,10 @@ async function execute(task) {
   const startedAt = new Date();
   const self = runner.selfRecorded !== false;
   let ownRunId = null;
+  await prisma.task.update({
+    where: { id: task.id },
+    data: { progress: 10, progressNote: `${new Date().toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai" })} 执行中` },
+  });
   if (!self) {
     const ownRun = await prisma.taskRun.create({
       data: { taskId: task.id, status: "RUNNING", trigger: "MANUAL", startedAt },
@@ -119,6 +123,13 @@ async function execute(task) {
   }
   const { code, output } = await runScript(runner.file, runner.args);
   const nextRunAt = nextRunFromCron(task.schedule);
+  await prisma.task.update({
+    where: { id: task.id },
+    data: {
+      progress: 100,
+      progressNote: code === 0 ? "上次成功" : `上次失败 (exit ${code})`,
+    },
+  });
 
   if (!self && ownRunId) {
     const tail = output.trim().split("\n").slice(-3).join(" ").slice(0, 900);

@@ -30,7 +30,7 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
   });
   if (!site) notFound();
 
-  const [credentials, tasks] = await Promise.all([
+  const [credentials, tasks, latestMetric, topQueries] = await Promise.all([
     prisma.credential.findMany({
       where: { OR: [{ siteId: site.id }, { siteId: null }] },
       orderBy: [{ service: "asc" }, { label: "asc" }],
@@ -38,6 +38,15 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
     prisma.task.findMany({
       where: { OR: [{ siteId: site.id }, { visibility: "shared" }] },
       orderBy: { key: "asc" },
+    }),
+    prisma.siteMetricDaily.findFirst({
+      where: { siteId: site.id },
+      orderBy: { date: "desc" },
+    }),
+    prisma.gscQueryDaily.findMany({
+      where: { siteId: site.id },
+      orderBy: [{ impressions: "desc" }],
+      take: 5,
     }),
   ]);
 
@@ -259,6 +268,38 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
           </table>
         </Section>
       </div>
+
+      <Section title="GSC 近 7 天" sub="真实 GSC 数据（浏览器会话拉取，快照日）" meta={latestMetric ? `${fmtDate(latestMetric.date)} · ${latestMetric.source}` : "尚未同步"}>
+        {!latestMetric ? (
+          <div className="empty">
+            还没有 GSC 数据。运行 <span className="code">ego-browser nodejs &lt; tools/gsc-pull-harbor.mjs</span> 后执行
+            <span className="code">node worker/gsc-ingest.mjs</span>。
+          </div>
+        ) : (
+          <>
+            <div className="grid-2" style={{ marginBottom: 10 }}>
+              <div className="kv"><span className="k">曝光</span><span className="v">{latestMetric.impressions?.toLocaleString() ?? "—"}</span></div>
+              <div className="kv"><span className="k">点击</span><span className="v">{latestMetric.clicks?.toLocaleString() ?? "—"}</span></div>
+              <div className="kv"><span className="k">点击率</span><span className="v">{latestMetric.ctr != null ? `${latestMetric.ctr}%` : "—"}</span></div>
+              <div className="kv"><span className="k">平均排名</span><span className="v">{latestMetric.avgPosition ?? "—"}</span></div>
+            </div>
+            {topQueries.length > 0 ? (
+              <table className="ledger">
+                <thead><tr><th>查询</th><th className="num">点击</th><th className="num">曝光</th></tr></thead>
+                <tbody>
+                  {topQueries.map((q) => (
+                    <tr key={q.id}>
+                      <td className="tiny">{q.query}</td>
+                      <td className="num">{q.clicks}</td>
+                      <td className="num">{q.impressions}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : null}
+          </>
+        )}
+      </Section>
 
       <Section title="技术栈" sub="分层次；换栈保留历史" meta={`${site.techStacks.length} 项`}>
         <table className="ledger">
