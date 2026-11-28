@@ -6,7 +6,10 @@
       "repoPath": "D:\\ai-workspace\\sites",
       "buildCmd": "python _build/build.py",
       "hosting": "cloudflare-pages",
-      "notes": "一套静态站代码承载 4 站：encode-decode、xml-formatter、hk-yuezi、hk-renovation"
+      "notes": "4 站共用一套静态代码；无 git remote（治理项：需异地备份）",
+      "remoteUrl": null,
+      "branch": "master",
+      "deployMethod": "wrangler-pages-manual"
     },
     {
       "slug": "paid-tools",
@@ -14,7 +17,10 @@
       "repoPath": "D:\\ai-workspace\\paid-tools",
       "buildCmd": "pnpm --filter <app> build",
       "hosting": "render",
-      "notes": "apps/voice=StemExtractor，apps/headshot=HeadshotSnap，apps/photo-studio 用 SITE=haircolor|landscape 构建 HueMirror / YardCanvas"
+      "notes": "apps/voice=StemExtractor，apps/headshot=HeadshotSnap，apps/photo-studio 用 SITE=haircolor|landscape 构建 HueMirror / YardCanvas",
+      "remoteUrl": "git@github.com:nikanikani1/paid-tools.git",
+      "branch": "main",
+      "deployMethod": "render-git"
     },
     {
       "slug": "contract-site",
@@ -22,7 +28,10 @@
       "repoPath": "D:\\ai-workspace\\contract-site",
       "buildCmd": "next build",
       "hosting": "render",
-      "notes": "TidyContracts；文档标记已暂停维护/优化"
+      "notes": "remote 实际指向 station-sites（命名不一致，治理项）",
+      "remoteUrl": "git@github.com:nikanikani1/station-sites.git",
+      "branch": "main",
+      "deployMethod": "render-git"
     },
     {
       "slug": "movers",
@@ -30,7 +39,10 @@
       "repoPath": "D:\\ai-workspace\\movers",
       "buildCmd": "python scripts/scaffold_web.py",
       "hosting": "待确认",
-      "notes": "MoveScope；FMCSA 数据，120 城 2,832 页"
+      "notes": "无 git remote（治理项：需异地备份）",
+      "remoteUrl": null,
+      "branch": "master",
+      "deployMethod": "manual-unknown"
     }
   ],
   "sites": [
@@ -49,7 +61,10 @@
       "launchDate": "2026-11-11",
       "businessGoal": "月子中心客资转介：按条或按成交返点；8 周无有效客资则砍",
       "notes": "10 家月子中心买家清单；2/3 真实客资曾被 Gmail 判为垃圾邮件。",
-      "aliases": ["月子中心", "yuezi.hk"]
+      "aliases": [
+        "月子中心",
+        "yuezi.hk"
+      ]
     },
     {
       "slug": "fitout",
@@ -66,7 +81,10 @@
       "launchDate": "2026-11-11",
       "businessGoal": "装修公司客资转介；先跑通月子中心再复制",
       "notes": "42 条 sitemap 版本 11-12 后未重提；lead 台账真实客资 1 条。",
-      "aliases": ["装修", "fitout.hk"]
+      "aliases": [
+        "装修",
+        "fitout.hk"
+      ]
     },
     {
       "slug": "encodekit",
@@ -83,7 +101,10 @@
       "launchDate": null,
       "businessGoal": "免费工具站，AdSense/订阅",
       "notes": "analytics_storage=denied，GA 读数天然偏低。",
-      "aliases": ["base64", "base64kit.com"]
+      "aliases": [
+        "base64",
+        "base64kit.com"
+      ]
     },
     {
       "slug": "xmlformatter",
@@ -100,7 +121,10 @@
       "launchDate": null,
       "businessGoal": "免费工具站，AdSense/订阅",
       "notes": "gsc-history.json 里 base64kit/prettyxml 两段疑似串记，需重采。",
-      "aliases": ["xml", "prettyxml.com"]
+      "aliases": [
+        "xml",
+        "prettyxml.com"
+      ]
     },
     {
       "slug": "tidytcontracts",
@@ -117,7 +141,10 @@
       "launchDate": null,
       "businessGoal": "AI 合同风险检查订阅；文档已标记暂停维护",
       "notes": "4 个计划任务 11-11 起全部禁用；真实卡支付从未验证。",
-      "aliases": ["contract-site", "tidycontracts.com"]
+      "aliases": [
+        "contract-site",
+        "tidycontracts.com"
+      ]
     },
     {
       "slug": "headshotsnap",
@@ -134,7 +161,10 @@
       "launchDate": "2026-11-14",
       "businessGoal": "AI 证件照按次付费（$9/5 张）",
       "notes": "别名 PortraitLab；真实卡支付未验证。",
-      "aliases": ["PortraitLab", "apps/headshot"]
+      "aliases": [
+        "PortraitLab",
+        "apps/headshot"
+      ]
     },
     {
       "slug": "stemextractor",
@@ -151,7 +181,10 @@
       "launchDate": "2026-11-14",
       "businessGoal": "AI 人声分离按次付费（$2.90 试用）",
       "notes": "别名 StemSplit.ai；真实卡支付未验证。",
-      "aliases": ["StemSplit.ai", "apps/voice"]
+      "aliases": [
+        "StemSplit.ai",
+        "apps/voice"
+      ]
     },
     {
       "slug": "huemirror",
@@ -168,7 +201,10 @@
       "launchDate": "2026-11-21",
       "businessGoal": "AI 发色试色按次付费（$4.90/4 looks）",
       "notes": "与 YardCanvas 同一份代码，SITE=haircolor 构建。",
-      "aliases": ["photo-studio", "SITE=haircolor"]
+      "aliases": [
+        "photo-studio",
+        "SITE=haircolor"
+      ]
     },
     {
       "slug": "yardcanvas",
@@ -185,7 +221,10 @@
       "launchDate": "2026-11-21",
       "businessGoal": "AI 庭院景观设计按次付费（$9/4 concepts）",
       "notes": "与 HueMirror 同一份代码，SITE=landscape 构建。",
-      "aliases": ["photo-studio", "SITE=landscape"]
+      "aliases": [
+        "photo-studio",
+        "SITE=landscape"
+      ]
     },
     {
       "slug": "movescope",
@@ -202,77 +241,569 @@
       "launchDate": "2026-11-24",
       "businessGoal": "程序化内容站，广告/联盟",
       "notes": "120 城 / 2,832 页；GSC 已验证、sitemap 已提交，但没有任何巡检。",
-      "aliases": ["movers", "moverscope.com"]
+      "aliases": [
+        "movers",
+        "moverscope.com"
+      ]
     }
   ],
   "domains": [
-    { "site": "yuezi", "fqdn": "yuezi.hk", "registrar": "Dynadot", "registeredAt": "2026-11-12", "expiresAt": "2027-11-12", "autoRenew": false, "transferLock": false, "nameservers": "corey.ns.cloudflare.com, tegan.ns.cloudflare.com" },
-    { "site": "fitout", "fqdn": "fitout.hk", "registrar": "Dynadot", "registeredAt": "2026-11-12", "expiresAt": "2027-11-12", "autoRenew": false, "transferLock": false, "nameservers": "corey.ns.cloudflare.com, tegan.ns.cloudflare.com" },
-    { "site": "encodekit", "fqdn": "base64kit.com", "registrar": "未登记", "expiresAt": null },
-    { "site": "xmlformatter", "fqdn": "prettyxml.com", "registrar": "未登记", "expiresAt": null },
-    { "site": "tidytcontracts", "fqdn": "tidycontracts.com", "registrar": "未登记", "expiresAt": null },
-    { "site": "headshotsnap", "fqdn": "headshotsnap.com", "registrar": "Dynadot", "expiresAt": null },
-    { "site": "stemextractor", "fqdn": "stemextractor.com", "registrar": "Dynadot", "expiresAt": null },
-    { "site": "huemirror", "fqdn": "gethuemirror.com", "registrar": "未登记", "expiresAt": null },
-    { "site": "yardcanvas", "fqdn": "getyardcanvas.com", "registrar": "未登记", "expiresAt": null },
-    { "site": "movescope", "fqdn": "moverscope.com", "registrar": "未登记", "expiresAt": null }
+    {
+      "site": "yuezi",
+      "fqdn": "yuezi.hk",
+      "registrar": "Dynadot",
+      "registeredAt": "2026-11-12",
+      "expiresAt": "2027-11-12",
+      "autoRenew": false,
+      "transferLock": false,
+      "nameservers": "corey.ns.cloudflare.com, tegan.ns.cloudflare.com",
+      "cfZoneId": "3bcb4f57bbdcfc5d791bd78c336f153b",
+      "cfAccount": "current",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "fitout",
+      "fqdn": "fitout.hk",
+      "registrar": "Dynadot",
+      "registeredAt": "2026-11-12",
+      "expiresAt": "2027-11-12",
+      "autoRenew": false,
+      "transferLock": false,
+      "nameservers": "corey.ns.cloudflare.com, tegan.ns.cloudflare.com",
+      "cfZoneId": "2a0f3e51c795ac59ae5664f58a3b51c6",
+      "cfAccount": "current",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "encodekit",
+      "fqdn": "base64kit.com",
+      "registrar": "未登记",
+      "expiresAt": "2027-11-09",
+      "cfZoneId": "c7adb49b3e5a1c8bca6c47d3e7b7e763",
+      "cfAccount": "other",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "xmlformatter",
+      "fqdn": "prettyxml.com",
+      "registrar": "未登记",
+      "expiresAt": "2027-11-09",
+      "cfZoneId": "8270715605bfc762803e7f88c17e40a5",
+      "cfAccount": "other",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "tidytcontracts",
+      "fqdn": "tidycontracts.com",
+      "registrar": "未登记",
+      "expiresAt": "2027-10-31",
+      "cfZoneId": "ad14c9aebcc4c97d11ef9491ddf17715",
+      "cfAccount": "current",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "headshotsnap",
+      "fqdn": "headshotsnap.com",
+      "registrar": "Dynadot",
+      "expiresAt": "2027-11-12",
+      "cfZoneId": "e25d007d1b79ad525a410008be71214f",
+      "cfAccount": "current",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "stemextractor",
+      "fqdn": "stemextractor.com",
+      "registrar": "Dynadot",
+      "expiresAt": "2027-11-12",
+      "cfZoneId": "5cae28750ff0d99312ab31cd36881c91",
+      "cfAccount": "current",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "huemirror",
+      "fqdn": "gethuemirror.com",
+      "registrar": "未登记",
+      "expiresAt": "2027-11-21",
+      "cfZoneId": "7236d6242fa12d8115594efaea62b63e",
+      "cfAccount": "current",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "yardcanvas",
+      "fqdn": "getyardcanvas.com",
+      "registrar": "未登记",
+      "expiresAt": "2027-11-21",
+      "cfZoneId": "2a534138f522af0b1b61a0ec0f82fdca",
+      "cfAccount": "current",
+      "dnsProvider": "cloudflare"
+    },
+    {
+      "site": "movescope",
+      "fqdn": "moverscope.com",
+      "registrar": "未登记",
+      "expiresAt": "2027-11-24",
+      "cfZoneId": "35131a9a066d8a0ccbdb6642613b1765",
+      "cfAccount": "current",
+      "dnsProvider": "cloudflare"
+    }
   ],
   "properties": [
-    { "site": "yuezi", "kind": "GSC", "externalId": "sc-domain:yuezi.hk", "status": "active", "notes": "网域资源已验证；sitemap 31 条" },
-    { "site": "yuezi", "kind": "GA4", "externalId": "G-YHS3BYD360", "status": "active", "notes": "Cookie 同意后加载" },
-    { "site": "yuezi", "kind": "FORMSUBMIT", "externalId": "hello@yuezi.hk", "status": "active", "notes": "转发到 Gmail" },
-    { "site": "yuezi", "kind": "EMAIL_ROUTING", "externalId": "hello@yuezi.hk", "status": "active", "notes": "Cloudflare Email Routing" },
-    { "site": "fitout", "kind": "GSC", "externalId": "sc-domain:fitout.hk", "status": "active", "notes": "网域资源已验证；sitemap 47 条" },
-    { "site": "fitout", "kind": "GA4", "externalId": "G-DZ0VTX1C47", "status": "active", "notes": "Cookie 同意后加载" },
-    { "site": "fitout", "kind": "FORMSUBMIT", "externalId": "hello@fitout.hk", "status": "active", "notes": "转发到 Gmail" },
-    { "site": "fitout", "kind": "EMAIL_ROUTING", "externalId": "hello@fitout.hk", "status": "active", "notes": "Cloudflare Email Routing" },
-    { "site": "encodekit", "kind": "GSC", "externalId": "sc-domain:base64kit.com", "status": "active", "notes": "需重采 gsc-history" },
-    { "site": "encodekit", "kind": "GA4", "externalId": "G-1E6ZFD7LVR", "status": "degraded", "notes": "analytics_storage=denied，读数偏低" },
-    { "site": "xmlformatter", "kind": "GSC", "externalId": "sc-domain:prettyxml.com", "status": "active", "notes": "需重采 gsc-history" },
-    { "site": "xmlformatter", "kind": "GA4", "externalId": "G-JFXRN0REMJ", "status": "degraded", "notes": "analytics_storage=denied，读数偏低" },
-    { "site": "tidytcontracts", "kind": "GSC", "externalId": "sc-domain:tidycontracts.com", "status": "active", "notes": "" },
-    { "site": "tidytcontracts", "kind": "GA4", "externalId": null, "status": "missing", "notes": "未找到 GA4 ID" },
-    { "site": "tidytcontracts", "kind": "WAFFO", "externalId": "prod_xxx", "status": "pending", "notes": "真实卡支付未验证" },
-    { "site": "headshotsnap", "kind": "GSC", "externalId": "sc-domain:headshotsnap.com", "status": "active", "notes": "sitemap 已提交" },
-    { "site": "headshotsnap", "kind": "GA4", "externalId": null, "status": "missing", "notes": "未找到 GA4 ID" },
-    { "site": "headshotsnap", "kind": "WAFFO", "externalId": "prod_xxx", "status": "pending", "notes": "真实卡支付未验证" },
-    { "site": "stemextractor", "kind": "GSC", "externalId": "sc-domain:stemextractor.com", "status": "active", "notes": "sitemap 曾 pending" },
-    { "site": "stemextractor", "kind": "GA4", "externalId": null, "status": "missing", "notes": "未找到 GA4 ID" },
-    { "site": "stemextractor", "kind": "WAFFO", "externalId": "prod_xxx", "status": "pending", "notes": "真实卡支付未验证" },
-    { "site": "huemirror", "kind": "GSC", "externalId": "sc-domain:gethuemirror.com", "status": "active", "notes": "" },
-    { "site": "huemirror", "kind": "GA4", "externalId": null, "status": "missing", "notes": "未找到 GA4 ID" },
-    { "site": "huemirror", "kind": "WAFFO", "externalId": "prod_xxx", "status": "pending", "notes": "真实卡支付未验证" },
-    { "site": "yardcanvas", "kind": "GSC", "externalId": "sc-domain:getyardcanvas.com", "status": "active", "notes": "" },
-    { "site": "yardcanvas", "kind": "GA4", "externalId": null, "status": "missing", "notes": "未找到 GA4 ID" },
-    { "site": "yardcanvas", "kind": "WAFFO", "externalId": "prod_xxx", "status": "pending", "notes": "真实卡支付未验证" },
-    { "site": "movescope", "kind": "GSC", "externalId": "sc-domain:moverscope.com", "status": "active", "notes": "sitemap 已提交（2,832 页）" },
-    { "site": "movescope", "kind": "GA4", "externalId": null, "status": "missing", "notes": "未找到 GA4 ID" }
+    {
+      "site": "yuezi",
+      "kind": "GSC",
+      "externalId": "sc-domain:yuezi.hk",
+      "status": "active",
+      "notes": "网域资源已验证；sitemap 31 条"
+    },
+    {
+      "site": "yuezi",
+      "kind": "GA4",
+      "externalId": "G-YHS3BYD360",
+      "status": "active",
+      "notes": "Cookie 同意后加载"
+    },
+    {
+      "site": "yuezi",
+      "kind": "FORMSUBMIT",
+      "externalId": "hello@yuezi.hk",
+      "status": "active",
+      "notes": "转发到 Gmail"
+    },
+    {
+      "site": "yuezi",
+      "kind": "EMAIL_ROUTING",
+      "externalId": "hello@yuezi.hk",
+      "status": "active",
+      "notes": "Cloudflare Email Routing"
+    },
+    {
+      "site": "fitout",
+      "kind": "GSC",
+      "externalId": "sc-domain:fitout.hk",
+      "status": "active",
+      "notes": "网域资源已验证；sitemap 47 条"
+    },
+    {
+      "site": "fitout",
+      "kind": "GA4",
+      "externalId": "G-DZ0VTX1C47",
+      "status": "active",
+      "notes": "Cookie 同意后加载"
+    },
+    {
+      "site": "fitout",
+      "kind": "FORMSUBMIT",
+      "externalId": "hello@fitout.hk",
+      "status": "active",
+      "notes": "转发到 Gmail"
+    },
+    {
+      "site": "fitout",
+      "kind": "EMAIL_ROUTING",
+      "externalId": "hello@fitout.hk",
+      "status": "active",
+      "notes": "Cloudflare Email Routing"
+    },
+    {
+      "site": "encodekit",
+      "kind": "GSC",
+      "externalId": "sc-domain:base64kit.com",
+      "status": "active",
+      "notes": "需重采 gsc-history"
+    },
+    {
+      "site": "encodekit",
+      "kind": "GA4",
+      "externalId": "G-1E6ZFD7LVR",
+      "status": "degraded",
+      "notes": "analytics_storage=denied，读数偏低"
+    },
+    {
+      "site": "xmlformatter",
+      "kind": "GSC",
+      "externalId": "sc-domain:prettyxml.com",
+      "status": "active",
+      "notes": "需重采 gsc-history"
+    },
+    {
+      "site": "xmlformatter",
+      "kind": "GA4",
+      "externalId": "G-JFXRN0REMJ",
+      "status": "degraded",
+      "notes": "analytics_storage=denied，读数偏低"
+    },
+    {
+      "site": "tidytcontracts",
+      "kind": "GSC",
+      "externalId": "sc-domain:tidycontracts.com",
+      "status": "active",
+      "notes": ""
+    },
+    {
+      "site": "tidytcontracts",
+      "kind": "GA4",
+      "externalId": null,
+      "status": "missing",
+      "notes": "未找到 GA4 ID"
+    },
+    {
+      "site": "tidytcontracts",
+      "kind": "WAFFO",
+      "externalId": "prod_xxx",
+      "status": "pending",
+      "notes": "真实卡支付未验证"
+    },
+    {
+      "site": "headshotsnap",
+      "kind": "GSC",
+      "externalId": "sc-domain:headshotsnap.com",
+      "status": "active",
+      "notes": "sitemap 已提交"
+    },
+    {
+      "site": "headshotsnap",
+      "kind": "GA4",
+      "externalId": null,
+      "status": "missing",
+      "notes": "未找到 GA4 ID"
+    },
+    {
+      "site": "headshotsnap",
+      "kind": "WAFFO",
+      "externalId": "prod_xxx",
+      "status": "pending",
+      "notes": "真实卡支付未验证"
+    },
+    {
+      "site": "stemextractor",
+      "kind": "GSC",
+      "externalId": "sc-domain:stemextractor.com",
+      "status": "active",
+      "notes": "sitemap 曾 pending"
+    },
+    {
+      "site": "stemextractor",
+      "kind": "GA4",
+      "externalId": null,
+      "status": "missing",
+      "notes": "未找到 GA4 ID"
+    },
+    {
+      "site": "stemextractor",
+      "kind": "WAFFO",
+      "externalId": "prod_xxx",
+      "status": "pending",
+      "notes": "真实卡支付未验证"
+    },
+    {
+      "site": "huemirror",
+      "kind": "GSC",
+      "externalId": "sc-domain:gethuemirror.com",
+      "status": "active",
+      "notes": ""
+    },
+    {
+      "site": "huemirror",
+      "kind": "GA4",
+      "externalId": null,
+      "status": "missing",
+      "notes": "未找到 GA4 ID"
+    },
+    {
+      "site": "huemirror",
+      "kind": "WAFFO",
+      "externalId": "prod_xxx",
+      "status": "pending",
+      "notes": "真实卡支付未验证"
+    },
+    {
+      "site": "yardcanvas",
+      "kind": "GSC",
+      "externalId": "sc-domain:getyardcanvas.com",
+      "status": "active",
+      "notes": ""
+    },
+    {
+      "site": "yardcanvas",
+      "kind": "GA4",
+      "externalId": null,
+      "status": "missing",
+      "notes": "未找到 GA4 ID"
+    },
+    {
+      "site": "yardcanvas",
+      "kind": "WAFFO",
+      "externalId": "prod_xxx",
+      "status": "pending",
+      "notes": "真实卡支付未验证"
+    },
+    {
+      "site": "movescope",
+      "kind": "GSC",
+      "externalId": "sc-domain:moverscope.com",
+      "status": "active",
+      "notes": "sitemap 已提交（2,832 页）"
+    },
+    {
+      "site": "movescope",
+      "kind": "GA4",
+      "externalId": null,
+      "status": "missing",
+      "notes": "未找到 GA4 ID"
+    }
   ],
   "tasks": [
-    { "key": "site_health", "name": "全站健康巡检", "kind": "http_check", "schedule": "0 8 * * *", "enabled": true, "timeoutSec": 300, "maxRetries": 1, "notifyPolicy": "on_failure", "params": "{}" },
-    { "key": "gsc_sync", "name": "GSC 数据同步", "kind": "gsc_pull", "schedule": "0 9 * * *", "enabled": false, "timeoutSec": 600, "maxRetries": 2, "notifyPolicy": "on_failure", "params": "{\"windowDays\":[7,28]}" },
-    { "key": "lead_ingest", "name": "客资邮件接入", "kind": "imap_ingest", "schedule": "*/5 * * * *", "enabled": false, "timeoutSec": 120, "maxRetries": 2, "notifyPolicy": "always", "params": "{}" },
-    { "key": "backlink_verify", "name": "外链复核", "kind": "backlink_verify", "schedule": "0 22 * * *", "enabled": false, "timeoutSec": 900, "maxRetries": 1, "notifyPolicy": "on_failure", "params": "{}" },
-    { "key": "weekly_review", "name": "周复盘数据包", "kind": "review_pack", "schedule": "0 12 * * 3", "enabled": false, "timeoutSec": 900, "maxRetries": 1, "notifyPolicy": "always", "params": "{}" },
-    { "key": "weekly_report", "name": "周报生成", "kind": "report", "schedule": "0 21 * * 0", "enabled": false, "timeoutSec": 300, "maxRetries": 1, "notifyPolicy": "always", "params": "{}" },
-    { "key": "domain_expiry", "name": "域名与证书到期", "kind": "domain_check", "schedule": "30 7 * * *", "enabled": false, "timeoutSec": 120, "maxRetries": 1, "notifyPolicy": "on_failure", "params": "{}" },
-    { "key": "psi_weekly", "name": "PSI / CWV", "kind": "psi", "schedule": "0 9 * * 1", "enabled": false, "timeoutSec": 900, "maxRetries": 1, "notifyPolicy": "on_failure", "params": "{}" },
-    { "key": "tidyt_daily_report", "name": "TidyContracts Daily Report", "kind": "report", "schedule": "0 9 * * *", "enabled": false, "timeoutSec": 300, "maxRetries": 1, "notifyPolicy": "on_failure", "params": "{\"disabledReason\":\"自 2026-11-11 起禁用，17 天无人发现\"}" },
-    { "key": "tidyt_gsc_index", "name": "TidyContracts GSC Index Audit", "kind": "gsc_pull", "schedule": "0 10 * * *", "enabled": false, "timeoutSec": 900, "maxRetries": 1, "notifyPolicy": "on_failure", "params": "{\"disabledReason\":\"自 2026-11-11 起禁用\"}" },
-    { "key": "tidyt_seo_review", "name": "TidyContracts SEO Review", "kind": "review_pack", "schedule": "30 10 * * *", "enabled": false, "timeoutSec": 900, "maxRetries": 1, "notifyPolicy": "on_failure", "params": "{\"disabledReason\":\"自 2026-11-11 起禁用\"}" },
-    { "key": "tidyt_keepalive", "name": "TidyContractsKeepalive", "kind": "http_check", "schedule": "*/2 * * * *", "enabled": false, "timeoutSec": 60, "maxRetries": 0, "notifyPolicy": "never", "params": "{\"disabledReason\":\"自 2026-11-08 起禁用\"}" }
+    {
+      "key": "site_health",
+      "name": "全站健康巡检",
+      "kind": "http_check",
+      "schedule": "0 8 * * *",
+      "enabled": true,
+      "timeoutSec": 300,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{}"
+    },
+    {
+      "key": "gsc_sync",
+      "name": "GSC 数据同步",
+      "kind": "gsc_pull",
+      "schedule": "0 9 * * *",
+      "enabled": false,
+      "timeoutSec": 600,
+      "maxRetries": 2,
+      "notifyPolicy": "on_failure",
+      "params": "{\"windowDays\":[7,28]}"
+    },
+    {
+      "key": "lead_ingest",
+      "name": "客资邮件接入",
+      "kind": "imap_ingest",
+      "schedule": "*/5 * * * *",
+      "enabled": false,
+      "timeoutSec": 120,
+      "maxRetries": 2,
+      "notifyPolicy": "always",
+      "params": "{}"
+    },
+    {
+      "key": "backlink_verify",
+      "name": "外链复核",
+      "kind": "backlink_verify",
+      "schedule": "0 22 * * *",
+      "enabled": false,
+      "timeoutSec": 900,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{}"
+    },
+    {
+      "key": "weekly_review",
+      "name": "周复盘数据包",
+      "kind": "review_pack",
+      "schedule": "0 12 * * 3",
+      "enabled": false,
+      "timeoutSec": 900,
+      "maxRetries": 1,
+      "notifyPolicy": "always",
+      "params": "{}"
+    },
+    {
+      "key": "weekly_report",
+      "name": "周报生成",
+      "kind": "report",
+      "schedule": "0 21 * * 0",
+      "enabled": false,
+      "timeoutSec": 300,
+      "maxRetries": 1,
+      "notifyPolicy": "always",
+      "params": "{}"
+    },
+    {
+      "key": "domain_expiry",
+      "name": "域名与证书到期",
+      "kind": "domain_check",
+      "schedule": "30 7 * * *",
+      "enabled": false,
+      "timeoutSec": 120,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{}"
+    },
+    {
+      "key": "psi_weekly",
+      "name": "PSI / CWV",
+      "kind": "psi",
+      "schedule": "0 9 * * 1",
+      "enabled": false,
+      "timeoutSec": 900,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{}"
+    },
+    {
+      "key": "tidyt_daily_report",
+      "name": "TidyContracts Daily Report",
+      "kind": "report",
+      "schedule": "0 9 * * *",
+      "enabled": false,
+      "timeoutSec": 300,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{\"disabledReason\":\"自 2026-11-11 起禁用，17 天无人发现\"}"
+    },
+    {
+      "key": "tidyt_gsc_index",
+      "name": "TidyContracts GSC Index Audit",
+      "kind": "gsc_pull",
+      "schedule": "0 10 * * *",
+      "enabled": false,
+      "timeoutSec": 900,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{\"disabledReason\":\"自 2026-11-11 起禁用\"}"
+    },
+    {
+      "key": "tidyt_seo_review",
+      "name": "TidyContracts SEO Review",
+      "kind": "review_pack",
+      "schedule": "30 10 * * *",
+      "enabled": false,
+      "timeoutSec": 900,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{\"disabledReason\":\"自 2026-11-11 起禁用\"}"
+    },
+    {
+      "key": "tidyt_keepalive",
+      "name": "TidyContractsKeepalive",
+      "kind": "http_check",
+      "schedule": "*/2 * * * *",
+      "enabled": false,
+      "timeoutSec": 60,
+      "maxRetries": 0,
+      "notifyPolicy": "never",
+      "params": "{\"disabledReason\":\"自 2026-11-08 起禁用\"}"
+    }
   ],
   "buyers": [
-    { "slug": "regal-riverside", "name": "麗豪酒店準媽媽住宿計劃", "type": "酒店純住宿", "districts": "沙田", "website": "https://www.regalhotel.com", "email": null, "minBudget": "不限", "exclusivity": "non_exclusive", "status": "prospect", "priority": "A", "notes": "麥先生指定此計劃" },
-    { "slug": "momsy", "name": "Momsy Hong Kong", "type": "產後護理/上門陪月/紮肚", "districts": "佐敦", "website": "https://www.momsy.hk/contact", "email": "info@momsy.hk", "whatsapp": "6615 5532", "priceModel": "per_lead", "price": "待談", "exclusivity": "non_exclusive", "status": "contacted", "priority": "A", "notes": "11-28 已发合作方案" },
-    { "slug": "lady-hera", "name": "Lady Hera 希拉月子中心", "type": "全包月子中心", "districts": "銅鑼灣", "website": "https://www.ladyhera.com.hk", "email": "info@ladyhera.com.hk", "exclusivity": "non_exclusive", "status": "contacted", "priority": "A", "notes": "11-28 已发方案；预算 <8 万需确认入门房型" },
-    { "slug": "tin-yan", "name": "天恩月子中心", "type": "全包月子中心", "districts": "尖沙咀/中環/黃竹坑", "website": "https://www.tinyanco.com.hk", "email": "info@tinyanco.com.hk", "exclusivity": "non_exclusive", "status": "contacted", "priority": "B", "notes": "高端；先问入门房型" },
-    { "slug": "baby-love", "name": "愛寶貝月子中心", "type": "全包月子中心", "districts": "中環/尖沙咀", "website": "https://www.babylove.com.hk", "email": "info@babylove.com.hk", "exclusivity": "non_exclusive", "status": "contacted", "priority": "B", "notes": "11-28 已发方案" },
-    { "slug": "saint-bella", "name": "聖貝拉 Saint Bella", "type": "高端月子中心", "districts": "尖沙咀", "website": "https://www.humansahealth.com", "exclusivity": "non_exclusive", "status": "prospect", "priority": "C", "notes": "预算 26 万+，不匹配现客资" },
-    { "slug": "baby-inn", "name": "Baby Inn 產後護理中心", "type": "全包服務式住宅", "districts": "上環", "exclusivity": "non_exclusive", "status": "prospect", "priority": "C", "notes": "先查官网/电话" },
-    { "slug": "yixin", "name": "悅子母嬰護理中心", "type": "樓上月子中心", "districts": "九龍塘", "exclusivity": "non_exclusive", "status": "prospect", "priority": "C", "notes": "先查联络方式" },
-    { "slug": "twah", "name": "荃灣港安醫院月子服務", "type": "醫院月子服務", "districts": "荃灣", "website": "https://www.twah.org.hk", "exclusivity": "non_exclusive", "status": "prospect", "priority": "C", "notes": "医院体系，流程较长" },
-    { "slug": "alva-cuhk", "name": "ALVA HOTEL × 中大醫院", "type": "酒店+醫療套餐", "districts": "沙田", "website": "https://www.alva.com.hk", "exclusivity": "non_exclusive", "status": "contacted", "priority": "C", "notes": "11-28 已发方案" }
+    {
+      "slug": "regal-riverside",
+      "name": "麗豪酒店準媽媽住宿計劃",
+      "type": "酒店純住宿",
+      "districts": "沙田",
+      "website": "https://www.regalhotel.com",
+      "email": null,
+      "minBudget": "不限",
+      "exclusivity": "non_exclusive",
+      "status": "prospect",
+      "priority": "A",
+      "notes": "麥先生指定此計劃"
+    },
+    {
+      "slug": "momsy",
+      "name": "Momsy Hong Kong",
+      "type": "產後護理/上門陪月/紮肚",
+      "districts": "佐敦",
+      "website": "https://www.momsy.hk/contact",
+      "email": "info@momsy.hk",
+      "whatsapp": "6615 5532",
+      "priceModel": "per_lead",
+      "price": "待談",
+      "exclusivity": "non_exclusive",
+      "status": "contacted",
+      "priority": "A",
+      "notes": "11-28 已发合作方案"
+    },
+    {
+      "slug": "lady-hera",
+      "name": "Lady Hera 希拉月子中心",
+      "type": "全包月子中心",
+      "districts": "銅鑼灣",
+      "website": "https://www.ladyhera.com.hk",
+      "email": "info@ladyhera.com.hk",
+      "exclusivity": "non_exclusive",
+      "status": "contacted",
+      "priority": "A",
+      "notes": "11-28 已发方案；预算 <8 万需确认入门房型"
+    },
+    {
+      "slug": "tin-yan",
+      "name": "天恩月子中心",
+      "type": "全包月子中心",
+      "districts": "尖沙咀/中環/黃竹坑",
+      "website": "https://www.tinyanco.com.hk",
+      "email": "info@tinyanco.com.hk",
+      "exclusivity": "non_exclusive",
+      "status": "contacted",
+      "priority": "B",
+      "notes": "高端；先问入门房型"
+    },
+    {
+      "slug": "baby-love",
+      "name": "愛寶貝月子中心",
+      "type": "全包月子中心",
+      "districts": "中環/尖沙咀",
+      "website": "https://www.babylove.com.hk",
+      "email": "info@babylove.com.hk",
+      "exclusivity": "non_exclusive",
+      "status": "contacted",
+      "priority": "B",
+      "notes": "11-28 已发方案"
+    },
+    {
+      "slug": "saint-bella",
+      "name": "聖貝拉 Saint Bella",
+      "type": "高端月子中心",
+      "districts": "尖沙咀",
+      "website": "https://www.humansahealth.com",
+      "exclusivity": "non_exclusive",
+      "status": "prospect",
+      "priority": "C",
+      "notes": "预算 26 万+，不匹配现客资"
+    },
+    {
+      "slug": "baby-inn",
+      "name": "Baby Inn 產後護理中心",
+      "type": "全包服務式住宅",
+      "districts": "上環",
+      "exclusivity": "non_exclusive",
+      "status": "prospect",
+      "priority": "C",
+      "notes": "先查官网/电话"
+    },
+    {
+      "slug": "yixin",
+      "name": "悅子母嬰護理中心",
+      "type": "樓上月子中心",
+      "districts": "九龍塘",
+      "exclusivity": "non_exclusive",
+      "status": "prospect",
+      "priority": "C",
+      "notes": "先查联络方式"
+    },
+    {
+      "slug": "twah",
+      "name": "荃灣港安醫院月子服務",
+      "type": "醫院月子服務",
+      "districts": "荃灣",
+      "website": "https://www.twah.org.hk",
+      "exclusivity": "non_exclusive",
+      "status": "prospect",
+      "priority": "C",
+      "notes": "医院体系，流程较长"
+    },
+    {
+      "slug": "alva-cuhk",
+      "name": "ALVA HOTEL × 中大醫院",
+      "type": "酒店+醫療套餐",
+      "districts": "沙田",
+      "website": "https://www.alva.com.hk",
+      "exclusivity": "non_exclusive",
+      "status": "contacted",
+      "priority": "C",
+      "notes": "11-28 已发方案"
+    }
   ],
   "leads": [
     {

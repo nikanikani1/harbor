@@ -87,6 +87,9 @@ model Codebase {
   slug     String  @unique   // paid-tools / sites-static / contract-site / movers
   name     String
   repoPath String  @unique
+  remoteUrl String?          // git remote；空 = 无异地备份
+  branch   String?
+  deployMethod String?       // render-git / wrangler-pages / manual / ci
   buildCmd String?
   hosting  String?
   notes    String?           // 「一份代码多站」时的构建变量说明
@@ -115,6 +118,8 @@ model Domain {
   transferLock  Boolean   @default(false)
   nameservers   String?
   cfZoneId      String?
+  cfAccount     String?   // current / other / none（Cloudflare 账号归属）
+  dnsProvider   String?   // cloudflare / dynadot / other
   sslExpiresAt  DateTime?
   status        String    @default("active")   // active / expired / parked
   notes         String?

@@ -65,13 +65,20 @@ MoveScope      moverscope.com     5/6  www 归一超时
 ## 外网访问（2026-11-28 已收敛为固定域名）
 
 - **固定地址：`https://harbor.moverscope.com`**（免费：用的是现有 `moverscope.com` 的一个子域，不额外买域名）
-- 认证：Basic Auth，用户名 `ht`，密码见 `.env` 的 `HARBOR_PASS`
+- 认证：Basic Auth，用户名 `nikawang`，密码见 `.env` 的 `HARBOR_PASS`
 - 链路：`Cloudflare named tunnel（harbor）→ tools/auth-proxy.mjs:4401 → next start 127.0.0.1:4400`
 - Cloudflare 侧：tunnel `harbor`（remote config，ingress 指向本机 4401）+ CNAME `harbor.moverscope.com → <tunnel-id>.cfargotunnel.com`（proxied）
 - token 与凭据都只在 `.env`（已 gitignore）：`CLOUDFLARE_API_TOKEN`（Tunnel/Access 管理）、`CLOUDFLARE_DNS_TOKEN`（仅 moverscope.com 的 DNS:Edit）、`CLOUDFLARE_TUNNEL_TOKEN`（named tunnel 运行凭据）
 - 一键启动：`scripts\start-public.cmd`；tunnel 日志：`logs\tunnel.log`
 - 已脱离终端：web / 代理 / tunnel 用 `wscript` 启动；登录启动项 `HarborPublic` / `HarborWorker`
 - 下一步可升级为 **Cloudflare Access（一次性邮箱验证码或 Google IdP）+ 去掉 Basic Auth**，需要先启用 Zero Trust 并建 Access 应用。
+
+## 治理
+
+- `/governance` 页面：10 站 → 4 套代码仓库 → 10 个域名的完整映射，自动列出「无 remote / 其他 CF 账号 / 缺到期日 / 未开自动续费」等缺口。
+- 规则与现状快照见 [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md)。
+- 2 个无 remote 的仓库（`sites`、`movers`）已做本地 bundle 备份到 `D:\ai-workspace\_backups\`，长期应推 GitHub。
+- 10 个域名全部已在 Cloudflare 后面；其中 `base64kit.com`、`prettyxml.com` 的 zone 在另一个 Cloudflare 账号（moved），需要合并时按 GOVERNANCE §3 操作。
 
 ## 本机常驻
 

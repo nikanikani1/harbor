@@ -16,6 +16,9 @@ async function main() {
     const payload = {
       name: c.name,
       repoPath: c.repoPath,
+      remoteUrl: c.remoteUrl ?? null,
+      branch: c.branch ?? null,
+      deployMethod: c.deployMethod ?? null,
       buildCmd: c.buildCmd ?? null,
       hosting: c.hosting ?? null,
       notes: c.notes ?? null,
@@ -69,6 +72,9 @@ async function main() {
       autoRenew: Boolean(d.autoRenew),
       transferLock: Boolean(d.transferLock),
       nameservers: d.nameservers ?? null,
+      cfZoneId: d.cfZoneId ?? null,
+      cfAccount: d.cfAccount ?? null,
+      dnsProvider: d.dnsProvider ?? null,
     };
     await prisma.domain.upsert({
       where: { fqdn: d.fqdn },

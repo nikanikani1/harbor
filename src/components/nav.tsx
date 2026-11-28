@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const items = [
   { href: "/", label: "驾驶舱" },
   { href: "/sites", label: "站点" },
+  { href: "/governance", label: "治理" },
   { href: "/tasks", label: "任务" },
 ];
 
