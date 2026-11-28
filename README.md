@@ -106,10 +106,12 @@ MoveScope      moverscope.com     5/6  www 归一超时
 
 ## 本机常驻
 
-- **`HarborWorker` 跑在本机，不在云端**：它是 `worker/daemon.mjs`，登录时由 `HarborWorker` 启动，每 30 秒心跳写 `Runner`，每天 08:00 跑全站巡检，失败推飞书。之所以放本机，是因为巡检要本机网络、后续还要用浏览器登录态 / git / wrangler / DPAPI 密钥；云端只需要 Tunnel 入口。
+- **`HarborWorker` 跑在本机，不在云端**：它是 `worker/daemon.mjs`，登录时由 `HarborWorker` 启动，每 30 秒心跳写 `Runner`，每天 08:00 跑全站巡检、09:30 跑全站回归，失败推飞书。之所以放本机，是因为巡检要本机网络、后续还要用浏览器登录态 / git / wrangler / DPAPI 密钥；云端只需要 Tunnel 入口。
+- **CI verify 已落地**：`sites-static`、`paid-tools`、`movers`、`contract-site` 的 GitHub Actions verify 全部绿（不部署）；分支保护受 GitHub Free 私有仓限制暂不生效，见 `docs/CI-ROLLOUT.md` §8。
+- **PII 已修**：yuezi.hk / fitout.hk 的 FormSubmit 端点改为匿名别名，`hello@` 邮箱已激活并实测投递成功（ChangeLog + 回归已记录）。
+- **Render 已清空**：TidyContracts 的 Render 服务已删除（CF Worker route 接管），`render-keepalive` 已改为打 CF 域名并删除空转 keepalive。
 - 注册 / 卸载：`scripts\install-worker.cmd` / `scripts\uninstall-worker.cmd`
-- 手动发飞书：`node worker/notify.mjs "消息"`（当前已切到「系统异常巡检」群）
-- 系统异常巡检通知 webhook 已写入 `.env` 的 `FEISHU_WEBHOOK`
+- 手动发飞书：`node worker/notify.mjs "消息"`（当前系统群 webhook 在 `.env` 的 `FEISHU_WEBHOOK`）
 
 ## DNS 排查结论（2026-11-28）
 
