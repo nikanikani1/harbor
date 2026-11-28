@@ -1,5 +1,9 @@
 # 10 站回归测试报告（部署后自检基线）
 
+> 注（2026-11-29 02:15）：正文为 02:01 那次运行；随后修复 DNS 误报复跑出**最终基线**
+> `docs/regression-baseline-2026-11-29.json`（02:11，101 pass / 4 warn / 5 degraded / **0 fail**，退出码 0）。
+> 两次差异只在边缘检查的重试/计时，最终基线以 JSON 为准；报告结构与本轮发现仍然有效。
+
 > 生成时间：**2026/11/29 02:01:34**（Asia/Shanghai）・耗时 **43.8s**・Node v24.21.0・并发 3・单请求超时 10000ms・重试 2
 > 被测：**10 个站 / 110 项检查**；脚本 [harbor/worker/regression.mjs](../worker/regression.mjs)；配置 [harbor/data/regression-targets.json](../data/regression-targets.json)
 > 性质：**只读巡检**——全程只发 GET（必要时可 HEAD），不提交表单、不触发支付、不发邮件、不写数据库。
