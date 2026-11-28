@@ -298,6 +298,7 @@ model ReviewAction {
   deployedAt    DateTime?
   verifiedAt    DateTime?
   resultJson    String?            // 验证结果：排名/曝光变化
+  changeLogId   String?            // 执行时关联的 ChangeLog
   taskId        String?            // 若派给 AI/脚本执行
 }
 

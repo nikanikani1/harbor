@@ -69,6 +69,7 @@ MoveScope      moverscope.com     5/6  www 归一超时
   `POST /api/changes`（header `x-harbor-token`，token 在 `.env` 的 `HARBOR_CHANGE_TOKEN`）。
 - **站点详情新增**：站点档案（最初想法 / 受众 / 营收路径 / 退出）、技术栈分层、变更时间线、复盘效果（改动→基线→之后→结论）、账号与密钥引用（只存 env/vault 引用，不落明文）、公用/私有任务与进度。
 - **复盘页 `/reviews`**：ReviewEffect 列表（曝光/点击/客资/收入）+ 复盘周期；**资产页 `/assets`**：账号密钥引用、额度快照、域名到期与自动续费。
+- **周复盘动作闭环**：`worker/review-pack.mjs` 每周三生成周期与建议；`node tools/review-action.mjs list|approve|execute|verify|drop` 管理状态机（PROPOSED→APPROVED→EXECUTED→VERIFIED），execute 自动写 ChangeLog，verify 自动写 ReviewEffect。
 - **监控 `/monitoring`**：6 个渠道 + 8 条「监控项 → 渠道」映射，按飞书盘点方案落地（系统故障 G1 / 外链 G2 / 客资 G3 / AI 任务 G4 / SEO 与日报待建）。
 - **回归已进任务引擎**：`regression_scan` 每日 09:30 由 daemon 执行，结果写 `TaskRun`；最新基线 101 pass / 4 warn / 5 degraded / 0 fail。
 - **GSC 真实数据**：`ego-browser nodejs < tools/gsc-pull-harbor.mjs` 拉 10 站近 7 天搜索效果 → `node worker/gsc-ingest.mjs` 写入 `SiteMetricDaily` / `GscQueryDaily`；站点详情与 `/reviews` 自动展示（当前 8/10 站有数据，HueMirror/YardCanvas 的 GSC 资源当前账号无权限）。
