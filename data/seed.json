@@ -568,12 +568,13 @@
       "key": "gsc_sync",
       "name": "GSC 数据同步",
       "kind": "gsc_pull",
-      "schedule": "0 9 * * *",
-      "enabled": false,
-      "timeoutSec": 600,
+      "schedule": "0 10 * * *",
+      "enabled": true,
+      "timeoutSec": 900,
       "maxRetries": 2,
       "notifyPolicy": "on_failure",
-      "params": "{\"windowDays\":[7,28]}"
+      "params": "{\"note\":\"ego-browser 拉 GSC 近7天 → 入库\"}",
+      "visibility": "shared"
     },
     {
       "key": "lead_ingest",
@@ -696,6 +697,18 @@
       "maxRetries": 1,
       "notifyPolicy": "on_failure",
       "params": "{\"note\":\"部署后/每日 09:30 跑，只读 GET\"}"
+    },
+    {
+      "key": "standards_check",
+      "name": "仓库标准检查（warn-only）",
+      "kind": "standards_check",
+      "schedule": "0 11 * * *",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 120,
+      "maxRetries": 0,
+      "notifyPolicy": "never",
+      "params": "{}"
     }
   ],
   "buyers": [

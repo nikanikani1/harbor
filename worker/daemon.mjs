@@ -23,6 +23,8 @@ const HEARTBEAT_MS = 30000;
 const RUNNERS = {
   http_check: { file: "worker/check.mjs", args: [], selfRecorded: true },
   regression: { file: "worker/regression.mjs", args: ["--json"], selfRecorded: false },
+  gsc_pull: { file: "worker/gsc-task.mjs", args: [], selfRecorded: false },
+  standards_check: { file: "worker/standards-check.mjs", args: [], selfRecorded: false },
 };
 
 let running = false;

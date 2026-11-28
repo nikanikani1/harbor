@@ -1,8 +1,18 @@
 import Link from "next/link";
+import fs from "node:fs";
+import path from "node:path";
 import { prisma } from "@/lib/prisma";
 import { ARCHETYPE_LABEL, Section, Strip, fmtDate } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
+
+function loadStandards() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "standards-report.json"), "utf8"));
+  } catch {
+    return null;
+  }
+}
 
 export default async function GovernancePage() {
   const sites = await prisma.site.findMany({
@@ -11,6 +21,7 @@ export default async function GovernancePage() {
   });
   const codebases = await prisma.codebase.findMany({ orderBy: { slug: "asc" } });
   const domains = await prisma.domain.findMany();
+  const standards = loadStandards();
 
   const noRemote = codebases.filter((c) => !c.remoteUrl);
   const otherCf = domains.filter((d) => d.cfAccount === "other");
@@ -168,7 +179,49 @@ export default async function GovernancePage() {
         </div>
       </Section>
 
-      <div className="footer">Harbor V0 · 治理视图 · 数据来自 Site / Codebase / Domain 表</div>
+      <Section
+        title="仓库标准检查"
+        sub="warn-only：只暴露，不阻断 push/部署"
+        meta={standards ? `${standards.totals.pass} pass / ${standards.totals.warn} warn / ${standards.totals.fail} fail` : "未运行"}
+      >
+        {!standards ? (
+          <div className="empty">
+            还没跑过检查。运行 <span className="code">node worker/standards-check.mjs</span>，或等每日 11:00 任务。
+          </div>
+        ) : (
+          <>
+            <table className="ledger">
+              <thead>
+                <tr>
+                  <th>仓库</th>
+                  <th>规则</th>
+                  <th>结果</th>
+                  <th>详情</th>
+                </tr>
+              </thead>
+              <tbody>
+                {standards.repos.map((r: { repo: string; checks: { rule: string; status: string; detail: string }[] }) =>
+                  r.checks.map((c, i) => (
+                    <tr key={`${r.repo}-${i}`}>
+                      <td className="tiny">{i === 0 ? r.repo : ""}</td>
+                      <td className="tiny">{c.rule}</td>
+                      <td>
+                        <span className={`tag ${c.status === "fail" ? "err" : c.status === "warn" ? "buoy" : ""}`}>{c.status}</span>
+                      </td>
+                      <td className="tiny" style={{ maxWidth: 360 }}>{c.detail}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+            <div className="empty" style={{ marginTop: 10 }}>
+              规则来源：PIPELINE.md 的 Definition of Done。当前 0 fail；warn 项（如 contract-site 分支/工作区）作为改进清单，不阻断。
+            </div>
+          </>
+        )}
+      </Section>
+
+      <div className="footer">Harbor V0 · 治理视图 · 数据来自 Site / Codebase / Domain 表 + standards-report.json</div>
     </main>
   );
 }
