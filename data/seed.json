@@ -974,7 +974,7 @@
       "currentStage": "暂停维护，仅保留外链曝光；Worker route 已接管"
     },
     {
-      "site": "movers",
+      "site": "movescope",
       "idea": "美国搬家牌照数据（FMCSA）程序化目录，吃 city+movers 长尾",
       "audience": "美国搬家用户",
       "problem": "搬家公司资质与投诉信息分散",
@@ -1292,7 +1292,7 @@
       "notes": null
     },
     {
-      "site": "movers",
+      "site": "movescope",
       "layer": "framework",
       "name": "Next.js 静态导出",
       "version": "16.4.6",
@@ -1301,7 +1301,7 @@
       "notes": null
     },
     {
-      "site": "movers",
+      "site": "movescope",
       "layer": "hosting",
       "name": "Cloudflare Pages",
       "version": null,
@@ -1310,7 +1310,7 @@
       "notes": "Git 集成 2026-11-29"
     },
     {
-      "site": "movers",
+      "site": "movescope",
       "layer": "data",
       "name": "FMCSA 公开数据",
       "version": null,
@@ -1464,7 +1464,7 @@
       "tags": "ci,pages"
     },
     {
-      "site": "movers",
+      "site": "movescope",
       "type": "config",
       "title": "www.moverscope.com → apex 301",
       "why": "www 返回 200 重复内容",
