@@ -23,7 +23,7 @@ const VERDICT_TONE: Record<string, string> = {
 export default async function ReviewsPage({ searchParams }: { searchParams: Promise<{ site?: string }> }) {
   const sp = await searchParams;
   const site = sp.site;
-  const [effects, cycles, sites] = await Promise.all([
+  const [effects, cycles, sites, metrics] = await Promise.all([
     prisma.reviewEffect.findMany({
       where: site ? { site: { slug: site } } : {},
       include: { site: true },
@@ -36,7 +36,16 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
       take: 20,
     }),
     prisma.site.findMany({ orderBy: { slug: "asc" } }),
+    prisma.siteMetricDaily.findMany({
+      include: { site: true },
+      orderBy: { date: "desc" },
+      take: 40,
+    }),
   ]);
+  const latestMetrics = new Map<string, (typeof metrics)[number]>();
+  for (const m of metrics) {
+    if (!latestMetrics.has(m.siteId)) latestMetrics.set(m.siteId, m);
+  }
 
   return (
     <main className="container">
@@ -104,6 +113,38 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
                 <td className="tiny" style={{ maxWidth: 320 }}>{e.note ?? ""}</td>
               </tr>
             ))}
+          </tbody>
+        </table>
+      </Section>
+
+      <Section title="GSC 快照（每站最近一次）" sub="真实 GSC 近 7 天：曝光 / 点击 / 点击率 / 均排" meta={`${latestMetrics.size} 站`}>
+        <table className="ledger">
+          <thead>
+            <tr>
+              <th>站点</th>
+              <th>快照日</th>
+              <th className="num">曝光</th>
+              <th className="num">点击</th>
+              <th className="num">点击率</th>
+              <th className="num">均排</th>
+              <th>来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sites.map((s) => {
+              const m = latestMetrics.get(s.id);
+              return (
+                <tr key={s.id}>
+                  <td className="tiny">{s.name}</td>
+                  <td className="tiny">{m ? fmtDate(m.date) : "—"}</td>
+                  <td className="num">{m?.impressions?.toLocaleString() ?? "—"}</td>
+                  <td className="num">{m?.clicks?.toLocaleString() ?? "—"}</td>
+                  <td className="num">{m?.ctr != null ? `${m.ctr}%` : "—"}</td>
+                  <td className="num">{m?.avgPosition ?? "—"}</td>
+                  <td className="tiny">{m?.source ?? "未同步"}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </Section>
