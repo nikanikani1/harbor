@@ -21,7 +21,8 @@ const prisma = new PrismaClient();
 const TICK_MS = 20000;
 const HEARTBEAT_MS = 30000;
 const RUNNERS = {
-  http_check: { file: "worker/check.mjs", args: [] },
+  http_check: { file: "worker/check.mjs", args: [], selfRecorded: true },
+  regression: { file: "worker/regression.mjs", args: ["--json"], selfRecorded: false },
 };
 
 let running = false;
@@ -108,8 +109,30 @@ async function execute(task) {
 
   log(`[run] ${task.key} (${task.kind})`);
   const startedAt = new Date();
-  const { code } = await runScript(runner.file, runner.args);
+  const self = runner.selfRecorded !== false;
+  let ownRunId = null;
+  if (!self) {
+    const ownRun = await prisma.taskRun.create({
+      data: { taskId: task.id, status: "RUNNING", trigger: "MANUAL", startedAt },
+    });
+    ownRunId = ownRun.id;
+  }
+  const { code, output } = await runScript(runner.file, runner.args);
   const nextRunAt = nextRunFromCron(task.schedule);
+
+  if (!self && ownRunId) {
+    const tail = output.trim().split("\n").slice(-3).join(" ").slice(0, 900);
+    await prisma.taskRun.update({
+      where: { id: ownRunId },
+      data: {
+        status: code === 0 ? "SUCCESS" : "FAILED",
+        finishedAt: new Date(),
+        durationMs: Date.now() - startedAt.getTime(),
+        exitCode: code,
+        summary: tail,
+      },
+    });
+  }
 
   const latestRun = await prisma.taskRun.findFirst({
     where: { taskId: task.id },

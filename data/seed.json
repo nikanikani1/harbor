@@ -690,12 +690,12 @@
       "name": "全站回归测试",
       "kind": "regression",
       "schedule": "30 9 * * *",
-      "enabled": false,
+      "enabled": true,
       "visibility": "shared",
       "timeoutSec": 600,
       "maxRetries": 1,
       "notifyPolicy": "on_failure",
-      "params": "{}"
+      "params": "{\"note\":\"部署后/每日 09:30 跑，只读 GET\"}"
     }
   ],
   "buyers": [

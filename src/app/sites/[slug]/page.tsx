@@ -24,6 +24,7 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
       profile: true,
       techStacks: { orderBy: [{ layer: "asc" }, { name: "asc" }] },
       changes: { orderBy: { occurredAt: "desc" }, take: 15 },
+      reviewEffects: { orderBy: { observedAt: "desc" }, take: 10 },
       timeline: { orderBy: { at: "desc" }, take: 12 },
     },
   });
@@ -309,6 +310,41 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
               </li>
             ))}
           </ul>
+        )}
+      </Section>
+
+      <Section title="复盘效果" sub="改动 → 观察日 → 数据变化" meta={`${site.reviewEffects.length} 条`}>
+        {site.reviewEffects.length === 0 ? (
+          <div className="empty">还没有复盘效果记录；复盘页 /reviews 统一查看。</div>
+        ) : (
+          <table className="ledger">
+            <thead>
+              <tr>
+                <th>观察日</th>
+                <th>指标</th>
+                <th className="num">基线</th>
+                <th className="num">之后</th>
+                <th className="num">变化</th>
+                <th>结论</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              {site.reviewEffects.map((e) => (
+                <tr key={e.id}>
+                  <td className="tiny">{fmtDate(e.observedAt)}</td>
+                  <td>{e.metric}</td>
+                  <td className="num">{e.baseline?.toLocaleString() ?? "—"}</td>
+                  <td className="num">{e.after?.toLocaleString() ?? "—"}</td>
+                  <td className="num" style={{ color: (e.deltaPct ?? 0) >= 0 ? "var(--green)" : "var(--red)" }}>
+                    {e.deltaPct != null ? `${e.deltaPct > 0 ? "+" : ""}${e.deltaPct}%` : "—"}
+                  </td>
+                  <td className="tiny">{e.verdict}</td>
+                  <td className="tiny" style={{ maxWidth: 240 }}>{e.note ?? ""}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
       </Section>
 
