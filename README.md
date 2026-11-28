@@ -71,6 +71,7 @@ MoveScope      moverscope.com     5/6  www 归一超时
 - **复盘页 `/reviews`**：ReviewEffect 列表（曝光/点击/客资/收入）+ 复盘周期；**资产页 `/assets`**：账号密钥引用、额度快照、域名到期与自动续费。
 - **监控 `/monitoring`**：6 个渠道 + 8 条「监控项 → 渠道」映射，按飞书盘点方案落地（系统故障 G1 / 外链 G2 / 客资 G3 / AI 任务 G4 / SEO 与日报待建）。
 - **回归已进任务引擎**：`regression_scan` 每日 09:30 由 daemon 执行，结果写 `TaskRun`；最新基线 101 pass / 4 warn / 5 degraded / 0 fail。
+- **GSC 真实数据**：`ego-browser nodejs < tools/gsc-pull-harbor.mjs` 拉 10 站近 7 天搜索效果 → `node worker/gsc-ingest.mjs` 写入 `SiteMetricDaily` / `GscQueryDaily`；站点详情与 `/reviews` 自动展示（当前 8/10 站有数据，HueMirror/YardCanvas 的 GSC 资源当前账号无权限）。
 - **数据**：`ChangeLog`、`SiteProfile`、`TechStack`、`Credential`、`ApiUsageSnapshot`、`MonitorChannel`、`MonitorRule`、`ReviewEffect`、`DecisionLog`、`RegressionRun`；`Task` 增加 `visibility/progress`。
 - **CI 回写**：`POST /api/ci/regression` + `tools/ci-report.mjs`，部署/回归结果可自动写 `RegressionRun`、`ChangeLog`、失败自动开 `Alert`。
 - 规则：**没登记 ChangeLog 的改动视为没完成**；密钥只写引用与额度，不写明文；飞书 webhook 只认 `FEISHU_WEBHOOK`，不再多级 fallback（避免发错群）。
