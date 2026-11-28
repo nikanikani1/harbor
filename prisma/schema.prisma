@@ -502,6 +502,8 @@ model Alert {
   title     String
   body      String?
   status    String  @default("OPEN")
+  channel   String?      // 实际投递渠道 key（system/seo/lead/...）
+  notifiedAt DateTime?   // 已投递时间；null = 待路由
   createdAt DateTime     @default(now())
   ackedAt   DateTime?
   resolvedAt DateTime?

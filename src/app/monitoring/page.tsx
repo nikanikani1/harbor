@@ -1,12 +1,13 @@
 import { prisma } from "@/lib/prisma";
-import { Section, Strip } from "@/lib/ui";
+import { Section, Strip, fmtDate } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
 
 export default async function MonitoringPage() {
-  const [channels, rules] = await Promise.all([
+  const [channels, rules, alerts] = await Promise.all([
     prisma.monitorChannel.findMany({ orderBy: { key: "asc" } }),
     prisma.monitorRule.findMany({ orderBy: { category: "asc" } }),
+    prisma.alert.findMany({ orderBy: { createdAt: "desc" }, take: 12 }),
   ]);
   const byChannel = new Map(channels.map((c) => [c.id, c]));
 
@@ -116,7 +117,40 @@ export default async function MonitoringPage() {
         </table>
       </Section>
 
-      <div className="footer">Harbor V0.5 · MonitorChannel / MonitorRule · 待建渠道需在飞书建群并创建自定义机器人后填 env</div>
+      <Section title="最近告警投递" sub="Alert 是否已按规则送到对应群" meta={`${alerts.length} 条`}>
+        <table className="ledger">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>级别</th>
+              <th>告警</th>
+              <th>渠道</th>
+              <th>投递</th>
+            </tr>
+          </thead>
+          <tbody>
+            {alerts.length === 0 ? (
+              <tr><td colSpan={5} className="empty">还没有告警。</td></tr>
+            ) : alerts.map((a) => (
+              <tr key={a.id}>
+                <td className="st idle" style={{ fontSize: 10.5 }}>{fmtDate(a.createdAt, true)}</td>
+                <td><span className={`tag ${a.severity === "CRITICAL" ? "err" : a.severity === "WARNING" ? "buoy" : ""}`}>{a.severity}</span></td>
+                <td className="tiny">{a.title}</td>
+                <td className="tiny">{a.channel ?? "—"}</td>
+                <td>
+                  {a.notifiedAt ? (
+                    <span className="st ok"><i />已投递</span>
+                  ) : (
+                    <span className="st warn"><i />待路由</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Section>
+
+      <div className="footer">Harbor V0.5 · MonitorChannel / MonitorRule / Alert · 告警由 daemon 每 15 分钟按规则路由；未配置 webhook 的渠道回退到系统群</div>
     </main>
   );
 }

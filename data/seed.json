@@ -709,6 +709,18 @@
       "maxRetries": 0,
       "notifyPolicy": "never",
       "params": "{}"
+    },
+    {
+      "key": "alert_dispatch",
+      "name": "告警路由投递",
+      "kind": "alert_dispatch",
+      "schedule": "*/15 * * * *",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 120,
+      "maxRetries": 1,
+      "notifyPolicy": "never",
+      "params": "{}"
     }
   ],
   "buyers": [

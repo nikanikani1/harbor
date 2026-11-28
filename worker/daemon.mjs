@@ -25,6 +25,7 @@ const RUNNERS = {
   regression: { file: "worker/regression.mjs", args: ["--json"], selfRecorded: false },
   gsc_pull: { file: "worker/gsc-task.mjs", args: [], selfRecorded: false },
   standards_check: { file: "worker/standards-check.mjs", args: [], selfRecorded: false },
+  alert_dispatch: { file: "worker/alert-router.mjs", args: [], selfRecorded: false },
 };
 
 let running = false;
