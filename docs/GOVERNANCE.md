@@ -8,17 +8,19 @@
 - **不是「一个站一个仓库」**：10 个站来自 **4 套代码资产**。这本身没问题（同构站共代码更省维护），问题是「没有登记」和「没有备份」。
 - **10 个域名全部在当前 Cloudflare 账号且 active**：`base64kit.com` / `prettyxml.com` 之前是 `moved` 残留副本，已移除后重新添加并激活（NS 未变）。
 - **2 个仓库已补 GitHub remote**：`sites-static`、`movers`（私有仓库，已 push）。
-- **托管实际情况（更正）**：4 个静态站在 **Cloudflare Pages**；4 个 AI 站在 **Cloudflare Workers（custom domain）**；只有 TidyContracts 还在 Render（已暂停，`tidycontracts-cf` Worker 已存在但未绑域名）。
+- **5 个 Pages 项目已接 Git**：`sites-static` + `movers` 仓库 push 即自动构建部署（2026-11-29 接入，全部 build success）。
+- **托管实际情况**：4 个静态站 + MoveScope 在 **Cloudflare Pages（Git 集成）**；4 个 AI 站在 **Cloudflare Workers（custom domain）**；TidyContracts 也已由 **Worker route** 接管（Render 服务暂停/待清理）。
 - **Workers Paid $5 已生效**（账号内可见 Workers Paid Plan），4 个 AI 站就是跑在它上面。
+- **www 301 已统一**：`www.stemextractor.com`、`www.moverscope.com` 均 301 到主域。
 
 ## 2. 仓库 → 站点
 
 | 仓库 | 本地路径 | remote / 分支 | 承载站点 | 部署方式 | 备份 |
 |---|---|---|---|---|---|
-| `sites-static` | `D:\ai-workspace\sites` | `nikanikani1/sites-static` / master | EncodeKit、XMLFormatter、FitoutHK、YueziHK | Cloudflare Pages（wrangler 手工） | ✅ GitHub |
-| `paid-tools` | `D:\ai-workspace\paid-tools` | `nikanikani1/paid-tools` / main | HeadshotSnap、StemExtractor、HueMirror、YardCanvas | Cloudflare Workers（OpenNext，custom domain） | ✅ GitHub |
-| `contract-site` | `D:\ai-workspace\contract-site` | `nikanikani1/station-sites` / main | TidyContracts | Render（已暂停；`tidycontracts-cf` Worker 待切） | ✅ GitHub（命名不一致） |
-| `movers` | `D:\ai-workspace\movers` | `nikanikani1/movers` / master | MoveScope | Cloudflare Pages | ✅ GitHub |
+| `sites-static` | `D:\ai-workspace\sites` | `nikanikani1/sites-static` / master | EncodeKit、XMLFormatter、FitoutHK、YueziHK | Cloudflare Pages（Git 集成） | ✅ GitHub |
+| `paid-tools` | `D:\ai-workspace\paid-tools` | `nikanikani1/paid-tools` / main | HeadshotSnap、StemExtractor、HueMirror、YardCanvas | Cloudflare Workers（OpenNext） | ✅ GitHub |
+| `contract-site` | `D:\ai-workspace\contract-site` | `nikanikani1/station-sites` / main | TidyContracts | Cloudflare Workers（route） | ✅ GitHub（命名不一致） |
+| `movers` | `D:\ai-workspace\movers` | `nikanikani1/movers` / master | MoveScope | Cloudflare Pages（Git 集成） | ✅ GitHub |
 
 > 注意：`paid-tools/apps/photo-studio` 用 `SITE=haircolor|landscape` 一份代码构建出 HueMirror 和 YardCanvas；`sites` 里 hk-yuezi / hk-renovation 是两套静态站配置。
 
@@ -41,12 +43,11 @@
 
 ## 4. 已发现的治理缺口（按优先级，2026-11-29 更新）
 
-- **P0 域名自动续费未开启**：10 个域名都是 `autoRenew=false`；到期前忘续费 = 站点归零，建议在 Dynadot 全部开启 + 到期前 60 天提醒。
-- **P1 部署不统一**：4 个静态站手工 `wrangler pages deploy`；Workers 站靠平台部署；没有统一 CI 与 `Deployment` 回滚入口（表已预留）。
-- **P1 TidyContracts 仍在 Render**：`tidycontracts-cf` Worker 已建，域名未绑；站点暂停中，恢复时切。
+- **P1 域名自动续费未开启**（用户决定暂不处理）：10 个域名都是 `autoRenew=false`；到期前忘续费 = 站点归零。
+- **P1 Render 残留服务**：TidyContracts 已由 Worker route 接管，Render 服务应清理（需登录 Render 后台确认，避免继续计费）。
 - **P1 仓库命名不一致**：`contract-site` → `station-sites`；建议改名或加 README 说明。
-- **P2 废弃项目混在根目录**：`priceread`、`pricing-watch-app` 不属于 10 站，应归档；`render-keepalive` 仍服务 TidyContracts 保活。
-- **P2 www 归一缺失**：`stemextractor.com`、`moverscope.com` 的 www 没有 301 到 apex。
+- **P2 废弃项目混在根目录**：`priceread`、`pricing-watch-app` 不属于 10 站，应归档；`render-keepalive` 已无保活需求，可归档。
+- **P2 部署记录**：已补 10 条 `Deployment` 记录；后续应在每次部署时自动写入（V1）。
 
 ## 5. 治理规则（从今天起执行）
 
@@ -60,15 +61,16 @@
 
 ## 6. 下一步（按顺序）
 
-1. 给 `sites-static`、`movers` 接 Cloudflare Pages 的 Git 集成/CI（现在 push 不会自动部署）。
-2. TidyContracts 恢复时把 `tidycontracts.com` 绑到 `tidycontracts-cf` Worker，删 Render 服务。
-3. 10 个域名全部开启 auto-renew + 到期前 60 天提醒；补 www 301。
-4. 建立部署记录：每次部署写 `Deployment`（commit、站点、结果、回滚目标）。
-5. `priceread`、`pricing-watch-app` 移到 `_archive/`；`contract-site` 仓库改名或补说明。
+1. ~~给 `sites-static`、`movers` 接 Cloudflare Pages 的 Git 集成~~ ✅ 2026-11-29 完成（5 个项目全部 build success）。
+2. ~~TidyContracts 切 Worker~~ ✅ 已由 Worker route 接管；剩下清理 Render 服务（需 Render 后台）。
+3. ~~www 301~~ ✅ 两个域名已 301。
+4. 域名 auto-renew（用户决定暂缓）+ 到期前 60 天提醒。
+5. 归档 `priceread`、`pricing-watch-app`、`render-keepalive`；`contract-site` 仓库改名或补说明。
+6. 部署记录自动化：每次部署写 `Deployment`（V1）。
 
 ## 7. 「都接 CF」的现状口径（2026-11-29）
 
 - **DNS/代理：10/10 在 Cloudflare 当前账号**，全部 active。
-- **托管：9/10 在 Cloudflare**——4 个静态站 + MoveScope 在 Pages，4 个 AI 站在 Workers（custom domain + Workers Paid）；只有 TidyContracts 仍在 Render（已暂停）。
-- **CI：0 个仓库接入 Cloudflare Git 集成**；静态站靠手工 `wrangler pages deploy`，Workers 站靠平台构建。
-- 因此「都接 CF」还差：**TidyContracts 切 Worker + 静态站接 CI/部署记录**。
+- **托管：10/10 在 Cloudflare**——4 个静态站 + MoveScope 在 Pages（Git 集成），4 个 AI 站在 Workers，TidyContracts 走 Worker route。
+- **CI：5/5 Pages 项目已接 GitHub**，push 即构建部署；Workers 由平台构建。
+- 只剩**清理性工作**：Render 残留服务、自动续费（暂缓）、废弃项目归档。

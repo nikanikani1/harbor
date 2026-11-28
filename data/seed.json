@@ -9,7 +9,7 @@
       "notes": "4 站共用一套静态代码；无 git remote（治理项：需异地备份）",
       "remoteUrl": "git@github.com:nikanikani1/sites-static.git",
       "branch": "master",
-      "deployMethod": "wrangler-pages-manual"
+      "deployMethod": "pages-git"
     },
     {
       "slug": "paid-tools",
@@ -20,7 +20,7 @@
       "notes": "apps/voice=StemExtractor，apps/headshot=HeadshotSnap，apps/photo-studio 用 SITE=haircolor|landscape 构建 HueMirror / YardCanvas",
       "remoteUrl": "git@github.com:nikanikani1/paid-tools.git",
       "branch": "main",
-      "deployMethod": "render-git"
+      "deployMethod": "cloudflare-workers-opennext"
     },
     {
       "slug": "contract-site",
@@ -31,7 +31,7 @@
       "notes": "remote 实际指向 station-sites（命名不一致，治理项）",
       "remoteUrl": "git@github.com:nikanikani1/station-sites.git",
       "branch": "main",
-      "deployMethod": "render-git"
+      "deployMethod": "cloudflare-workers-route"
     },
     {
       "slug": "movers",
@@ -42,7 +42,7 @@
       "notes": "无 git remote（治理项：需异地备份）",
       "remoteUrl": "git@github.com:nikanikani1/movers.git",
       "branch": "master",
-      "deployMethod": "wrangler-pages-manual"
+      "deployMethod": "pages-git"
     }
   ],
   "sites": [
@@ -135,7 +135,7 @@
       "primaryDomain": "tidycontracts.com",
       "codebase": "contract-site",
       "repoPath": "D:\\ai-workspace\\contract-site",
-      "hosting": "render",
+      "hosting": "cloudflare-workers",
       "language": "en",
       "monetization": "waffo",
       "launchDate": null,
@@ -155,7 +155,7 @@
       "primaryDomain": "headshotsnap.com",
       "codebase": "paid-tools",
       "repoPath": "D:\\ai-workspace\\paid-tools\\apps\\headshot",
-      "hosting": "render",
+      "hosting": "cloudflare-workers",
       "language": "en",
       "monetization": "waffo",
       "launchDate": "2026-11-14",
@@ -175,7 +175,7 @@
       "primaryDomain": "stemextractor.com",
       "codebase": "paid-tools",
       "repoPath": "D:\\ai-workspace\\paid-tools\\apps\\voice",
-      "hosting": "render",
+      "hosting": "cloudflare-workers",
       "language": "en",
       "monetization": "waffo",
       "launchDate": "2026-11-14",
@@ -195,7 +195,7 @@
       "primaryDomain": "gethuemirror.com",
       "codebase": "paid-tools",
       "repoPath": "D:\\ai-workspace\\paid-tools\\apps\\photo-studio",
-      "hosting": "render",
+      "hosting": "cloudflare-workers",
       "language": "en",
       "monetization": "waffo",
       "launchDate": "2026-11-21",
@@ -215,7 +215,7 @@
       "primaryDomain": "getyardcanvas.com",
       "codebase": "paid-tools",
       "repoPath": "D:\\ai-workspace\\paid-tools\\apps\\photo-studio",
-      "hosting": "render",
+      "hosting": "cloudflare-workers",
       "language": "en",
       "monetization": "waffo",
       "launchDate": "2026-11-21",
@@ -235,7 +235,7 @@
       "primaryDomain": "moverscope.com",
       "codebase": "movers",
       "repoPath": "D:\\ai-workspace\\movers",
-      "hosting": "待确认",
+      "hosting": "cloudflare-pages",
       "language": "en",
       "monetization": "affiliate_pending",
       "launchDate": "2026-11-24",
