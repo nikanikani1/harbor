@@ -149,22 +149,21 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
         </table>
       </Section>
 
-      <Section title="复盘周期" sub="每周三数据包 → 诊断 → 最多 3 个改动" meta={`${cycles.length} 个`}>
+      <Section title="复盘周期" sub="每周三自动生成：数据包 → 诊断 → 最多 2 个动作" meta={`${cycles.length} 个`}>
         {cycles.length === 0 ? (
-          <div className="empty">
-            还没有 ReviewCycle 记录（种子数据只有效果，未导入历史周次）。下一步接 GSC API 后自动生成周三周期。
-          </div>
+          <div className="empty">还没有 ReviewCycle；运行 <span className="code">node worker/review-pack.mjs</span> 或等周三 12:00。</div>
         ) : (
           <table className="ledger">
-            <thead><tr><th>周</th><th>站点</th><th>状态</th><th>行动</th><th>决策</th></tr></thead>
+            <thead><tr><th>周</th><th>站点</th><th>诊断</th><th>本周决策</th><th className="num">动作</th><th>验证日</th></tr></thead>
             <tbody>
               {cycles.map((c) => (
                 <tr key={c.id}>
                   <td className="tiny">{fmtDate(c.weekStart)}</td>
                   <td className="tiny">{c.site?.name}</td>
-                  <td className="tiny">{c.status}</td>
+                  <td className="tiny" style={{ maxWidth: 240 }}>{c.diagnosis ?? "—"}</td>
+                  <td className="tiny" style={{ maxWidth: 300 }}>{c.decision ?? "—"}</td>
                   <td className="num">{c.actions.length}</td>
-                  <td className="tiny">{c.decision ?? "—"}</td>
+                  <td className="tiny">{c.nextCheckAt ? fmtDate(c.nextCheckAt) : "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -172,7 +171,27 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
         )}
       </Section>
 
-      <div className="footer">Harbor V0.5 · ReviewEffect / ReviewCycle · 数据来源：GSC 周报与人工回填；GSC API 接入后自动同步</div>
+      <Section title="本周动作（AI 建议，待执行）" sub="PROPOSED：先批准再改站；改完登记 ChangeLog" meta={`${cycles.reduce((n, c) => n + c.actions.length, 0)} 条`}>
+        <table className="ledger">
+          <thead><tr><th>站点</th><th>动作</th><th>类型</th><th>假设 / 验证指标</th><th>验证日</th><th>状态</th></tr></thead>
+          <tbody>
+            {cycles.flatMap((c) =>
+              c.actions.map((a) => (
+                <tr key={a.id}>
+                  <td className="tiny">{c.site?.name}</td>
+                  <td className="tiny">{a.title}</td>
+                  <td className="tiny">{a.kind}</td>
+                  <td className="tiny" style={{ maxWidth: 320 }}>{a.hypothesis ?? ""}{a.expectedMetric ? ` · ${a.expectedMetric}` : ""}</td>
+                  <td className="tiny">{a.verifyOn ? fmtDate(a.verifyOn) : "—"}</td>
+                  <td><span className="tag">{a.status}</span></td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </Section>
+
+      <div className="footer">Harbor V0.5 · ReviewEffect / ReviewCycle / ReviewAction · 周期由 daemon 每周三 12:00 生成；动作需人工批准</div>
     </main>
   );
 }

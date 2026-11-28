@@ -603,11 +603,12 @@
       "name": "周复盘数据包",
       "kind": "review_pack",
       "schedule": "0 12 * * 3",
-      "enabled": false,
-      "timeoutSec": 900,
+      "enabled": true,
+      "timeoutSec": 180,
       "maxRetries": 1,
       "notifyPolicy": "always",
-      "params": "{}"
+      "params": "{\"note\":\"周三 12:00 生成 ReviewCycle + 最多2条动作\"}",
+      "visibility": "shared"
     },
     {
       "key": "weekly_report",

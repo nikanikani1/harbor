@@ -30,7 +30,7 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
   });
   if (!site) notFound();
 
-  const [credentials, tasks, latestMetric, topQueries] = await Promise.all([
+  const [credentials, tasks, latestMetric, topQueries, deployments] = await Promise.all([
     prisma.credential.findMany({
       where: { OR: [{ siteId: site.id }, { siteId: null }] },
       orderBy: [{ service: "asc" }, { label: "asc" }],
@@ -47,6 +47,11 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
       where: { siteId: site.id },
       orderBy: [{ impressions: "desc" }],
       take: 5,
+    }),
+    prisma.deployment.findMany({
+      where: { siteId: site.id },
+      orderBy: { deployedAt: "desc" },
+      take: 8,
     }),
   ]);
 
@@ -351,6 +356,26 @@ export default async function SiteDetailPage({ params }: { params: Promise<{ slu
               </li>
             ))}
           </ul>
+        )}
+      </Section>
+
+      <Section title="部署记录" sub="最近 8 次；commit 可回滚" meta={`${deployments.length} 条`}>
+        {deployments.length === 0 ? (
+          <div className="empty">还没有部署记录。</div>
+        ) : (
+          <table className="ledger">
+            <thead><tr><th>时间</th><th>Commit</th><th>状态</th><th>说明</th></tr></thead>
+            <tbody>
+              {deployments.map((d) => (
+                <tr key={d.id}>
+                  <td className="st idle" style={{ fontSize: 10.5 }}>{fmtDate(d.deployedAt, true)}</td>
+                  <td className="st idle" style={{ fontSize: 10.5 }}>{d.commit?.slice(0, 10) ?? "—"}</td>
+                  <td><span className={`tag ${d.status === "success" ? "" : "err"}`}>{d.status}</span></td>
+                  <td className="tiny" style={{ maxWidth: 360 }}>{d.note ?? ""}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
       </Section>
 
