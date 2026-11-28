@@ -217,6 +217,8 @@
 
 ## 4. 非 pass 项：原因与判断
 
+> ✅ **2026-11-29 已修复**：yuezi.hk / fitout.hk 的 FormSubmit 端点已从明文个人 Gmail 改为匿名别名（`d39e6915…` / `c9f7f516…`），并激活 `hello@yuezi.hk` / `hello@fitout.hk`；实测客资投递成功（Gmail 收到 New submission），复跑两站回归 **12/12 pass**。变更已登记 ChangeLog（commit `2435a69`）。
+
 ### 4.1 degraded（5 项，配置白名单内，不阻断）
 
 | 站 | 检查项 | 现象 | 判断 |
