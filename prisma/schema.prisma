@@ -828,3 +828,28 @@ model RegressionRun {
   summary    String?
   reportPath String?
 }
+
+// 仓库标准（V2 M0：warn-only 门禁的规则定义）
+model RepoStandard {
+  id       String   @id @default(cuid())
+  key      String   @unique
+  name     String
+  rule     String
+  severity String   @default("warn") // info / warn / fail
+  enabled  Boolean  @default(true)
+  notes    String?
+}
+
+// 标准检查历史（每次运行每个仓库每条规则一行）
+model StandardCheck {
+  id          String   @id @default(cuid())
+  repo        String
+  standardKey String
+  status      String   // pass / warn / fail
+  detail      String?
+  mode        String   @default("warn-only")
+  checkedAt   DateTime @default(now())
+
+  @@index([repo, checkedAt])
+  @@index([standardKey, checkedAt])
+}

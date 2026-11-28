@@ -1,18 +1,8 @@
 import Link from "next/link";
-import fs from "node:fs";
-import path from "node:path";
 import { prisma } from "@/lib/prisma";
 import { ARCHETYPE_LABEL, Section, Strip, fmtDate } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
-
-function loadStandards() {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "standards-report.json"), "utf8"));
-  } catch {
-    return null;
-  }
-}
 
 export default async function GovernancePage() {
   const sites = await prisma.site.findMany({
@@ -21,7 +11,26 @@ export default async function GovernancePage() {
   });
   const codebases = await prisma.codebase.findMany({ orderBy: { slug: "asc" } });
   const domains = await prisma.domain.findMany();
-  const standards = loadStandards();
+  const [standardChecks, repoStandards] = await Promise.all([
+    prisma.standardCheck.findMany({ orderBy: { checkedAt: "desc" }, take: 300 }),
+    prisma.repoStandard.findMany({ where: { enabled: true } }),
+  ]);
+  const latestChecks = new Map<string, (typeof standardChecks)[number]>();
+  for (const c of standardChecks) {
+    const k = `${c.repo}|${c.standardKey}`;
+    if (!latestChecks.has(k)) latestChecks.set(k, c);
+  }
+  const stdRows = [...latestChecks.values()];
+  const stdTotals = stdRows.reduce(
+    (a, c) => {
+      a[c.status] = (a[c.status] ?? 0) + 1;
+      return a;
+    },
+    { pass: 0, warn: 0, fail: 0 } as Record<string, number>
+  );
+  const stdAt = standardChecks[0]?.checkedAt ?? null;
+  const stdName = new Map(repoStandards.map((s) => [s.key, s.name]));
+  const stdRepos = ["sites-static", "paid-tools", "contract-site", "movers"].filter((r) => stdRows.some((c) => c.repo === r));
 
   const noRemote = codebases.filter((c) => !c.remoteUrl);
   const otherCf = domains.filter((d) => d.cfAccount === "other");
@@ -181,10 +190,10 @@ export default async function GovernancePage() {
 
       <Section
         title="仓库标准检查"
-        sub="warn-only：只暴露，不阻断 push/部署"
-        meta={standards ? `${standards.totals.pass} pass / ${standards.totals.warn} warn / ${standards.totals.fail} fail` : "未运行"}
+        sub="warn-only：只暴露，不阻断 push/部署；每次运行写入 StandardCheck"
+        meta={stdRows.length ? `${stdTotals.pass} pass / ${stdTotals.warn} warn / ${stdTotals.fail} fail · ${stdAt ? fmtDate(stdAt, true) : ""}` : "未运行"}
       >
-        {!standards ? (
+        {stdRows.length === 0 ? (
           <div className="empty">
             还没跑过检查。运行 <span className="code">node worker/standards-check.mjs</span>，或等每日 11:00 任务。
           </div>
@@ -200,28 +209,30 @@ export default async function GovernancePage() {
                 </tr>
               </thead>
               <tbody>
-                {standards.repos.map((r: { repo: string; checks: { rule: string; status: string; detail: string }[] }) =>
-                  r.checks.map((c, i) => (
-                    <tr key={`${r.repo}-${i}`}>
-                      <td className="tiny">{i === 0 ? r.repo : ""}</td>
-                      <td className="tiny">{c.rule}</td>
-                      <td>
-                        <span className={`tag ${c.status === "fail" ? "err" : c.status === "warn" ? "buoy" : ""}`}>{c.status}</span>
-                      </td>
-                      <td className="tiny" style={{ maxWidth: 360 }}>{c.detail}</td>
-                    </tr>
-                  ))
+                {stdRepos.map((repo) =>
+                  stdRows
+                    .filter((c) => c.repo === repo)
+                    .map((c, i) => (
+                      <tr key={c.id}>
+                        <td className="tiny">{i === 0 ? repo : ""}</td>
+                        <td className="tiny">{stdName.get(c.standardKey) ?? c.standardKey}</td>
+                        <td>
+                          <span className={`tag ${c.status === "fail" ? "err" : c.status === "warn" ? "buoy" : ""}`}>{c.status}</span>
+                        </td>
+                        <td className="tiny" style={{ maxWidth: 360 }}>{c.detail ?? ""}</td>
+                      </tr>
+                    ))
                 )}
               </tbody>
             </table>
             <div className="empty" style={{ marginTop: 10 }}>
-              规则来源：PIPELINE.md 的 Definition of Done。当前 0 fail；warn 项（如 contract-site 分支/工作区）作为改进清单，不阻断。
+              规则来源：PIPELINE.md 的 Definition of Done。当前 {stdTotals.fail} fail；warn 项作为改进清单，不阻断。
             </div>
           </>
         )}
       </Section>
 
-      <div className="footer">Harbor V0 · 治理视图 · 数据来自 Site / Codebase / Domain 表 + standards-report.json</div>
+      <div className="footer">Harbor V0 · 治理视图 · 数据来自 Site / Codebase / Domain / RepoStandard / StandardCheck</div>
     </main>
   );
 }

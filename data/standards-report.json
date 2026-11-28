@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T19:51:08.334Z",
+  "at": "2026-11-28T20:10:40.076Z",
   "mode": "warn-only",
   "repos": [
     {
@@ -7,37 +7,37 @@
       "path": "D:/ai-workspace/sites",
       "checks": [
         {
-          "rule": "每个代码资产有 GitHub remote",
+          "key": "remote",
           "status": "pass",
           "detail": "git@github.com:nikanikani1/sites-static.git"
         },
         {
-          "rule": "默认分支为 master",
+          "key": "branch",
           "status": "pass",
           "detail": "当前 master"
         },
         {
-          "rule": "有 CI workflow（verify-only）",
+          "key": "ci",
           "status": "pass",
           "detail": "1 个"
         },
         {
-          "rule": ".env / .env.local 未被提交",
+          "key": "env",
           "status": "pass",
           "detail": "未跟踪"
         },
         {
-          "rule": "脚本不硬编码本机绝对路径",
+          "key": "paths",
           "status": "warn",
           "detail": "46 处"
         },
         {
-          "rule": "近 30 天有提交",
+          "key": "commit",
           "status": "pass",
           "detail": "2026-11-29（-1 天前）"
         },
         {
-          "rule": "工作区干净（改完已提交）",
+          "key": "clean",
           "status": "pass",
           "detail": "clean"
         }
@@ -48,37 +48,37 @@
       "path": "D:/ai-workspace/paid-tools",
       "checks": [
         {
-          "rule": "每个代码资产有 GitHub remote",
+          "key": "remote",
           "status": "pass",
           "detail": "git@github.com:nikanikani1/paid-tools.git"
         },
         {
-          "rule": "默认分支为 main",
+          "key": "branch",
           "status": "pass",
           "detail": "当前 main"
         },
         {
-          "rule": "有 CI workflow（verify-only）",
+          "key": "ci",
           "status": "pass",
           "detail": "2 个"
         },
         {
-          "rule": ".env / .env.local 未被提交",
+          "key": "env",
           "status": "pass",
           "detail": "未跟踪"
         },
         {
-          "rule": "脚本不硬编码本机绝对路径",
+          "key": "paths",
           "status": "warn",
           "detail": "2 处"
         },
         {
-          "rule": "近 30 天有提交",
+          "key": "commit",
           "status": "pass",
           "detail": "2026-11-29（-1 天前）"
         },
         {
-          "rule": "工作区干净（改完已提交）",
+          "key": "clean",
           "status": "pass",
           "detail": "clean"
         }
@@ -89,37 +89,37 @@
       "path": "D:/ai-workspace/contract-site",
       "checks": [
         {
-          "rule": "每个代码资产有 GitHub remote",
+          "key": "remote",
           "status": "pass",
           "detail": "git@github.com:nikanikani1/station-sites.git"
         },
         {
-          "rule": "默认分支为 main",
+          "key": "branch",
           "status": "pass",
           "detail": "当前 main"
         },
         {
-          "rule": "有 CI workflow（verify-only）",
+          "key": "ci",
           "status": "pass",
           "detail": "1 个"
         },
         {
-          "rule": ".env / .env.local 未被提交",
+          "key": "env",
           "status": "pass",
           "detail": "未跟踪"
         },
         {
-          "rule": "脚本不硬编码本机绝对路径",
+          "key": "paths",
           "status": "warn",
           "detail": "2 处"
         },
         {
-          "rule": "近 30 天有提交",
+          "key": "commit",
           "status": "pass",
           "detail": "2026-11-29（-1 天前）"
         },
         {
-          "rule": "工作区干净（改完已提交）",
+          "key": "clean",
           "status": "pass",
           "detail": "clean"
         }
@@ -130,37 +130,37 @@
       "path": "D:/ai-workspace/movers",
       "checks": [
         {
-          "rule": "每个代码资产有 GitHub remote",
+          "key": "remote",
           "status": "pass",
           "detail": "git@github.com:nikanikani1/movers.git"
         },
         {
-          "rule": "默认分支为 master",
+          "key": "branch",
           "status": "pass",
           "detail": "当前 master"
         },
         {
-          "rule": "有 CI workflow（verify-only）",
+          "key": "ci",
           "status": "pass",
           "detail": "1 个"
         },
         {
-          "rule": ".env / .env.local 未被提交",
+          "key": "env",
           "status": "pass",
           "detail": "未跟踪"
         },
         {
-          "rule": "脚本不硬编码本机绝对路径",
+          "key": "paths",
           "status": "warn",
           "detail": "1 处"
         },
         {
-          "rule": "近 30 天有提交",
+          "key": "commit",
           "status": "pass",
           "detail": "2026-11-29（-1 天前）"
         },
         {
-          "rule": "工作区干净（改完已提交）",
+          "key": "clean",
           "status": "warn",
           "detail": "21 个未提交"
         }
