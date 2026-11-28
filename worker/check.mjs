@@ -78,19 +78,52 @@ function sslInfo(host) {
   });
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function resolveDomain(domain) {
+  let last = null;
+  for (let i = 0; i < 3; i += 1) {
+    try {
+      const list = await dns.lookup(domain, { all: true });
+      if (list.length) return { ok: true, detail: list.map((a) => `${a.address}`).join(", ") };
+    } catch (e) {
+      last = e;
+    }
+    await sleep(700);
+  }
+  try {
+    const list = await dns.resolve4(domain);
+    if (list.length) return { ok: true, detail: `${list.join(", ")} (resolve4 fallback)` };
+  } catch (e) {
+    last = e;
+  }
+  return { ok: false, detail: last?.code || String(last) };
+}
+
 async function checkSite(site) {
   const domain = site.primaryDomain || site.domains?.[0]?.fqdn;
   if (!domain) return { site, domain: null, checks: [], error: "no domain" };
   const checks = [];
 
-  try {
-    const addr = await dns.lookup(domain);
-    checks.push({ target: "dns", url: domain, ok: true, statusCode: null, latencyMs: 0, detail: `${addr.address} (${addr.family})` });
-  } catch (e) {
-    checks.push({ target: "dns", url: domain, ok: false, statusCode: null, latencyMs: 0, detail: e.code || String(e) });
-  }
+  const dnsResult = await resolveDomain(domain);
+  checks.push({
+    target: "dns",
+    url: domain,
+    ok: dnsResult.ok,
+    statusCode: null,
+    latencyMs: 0,
+    detail: dnsResult.detail,
+  });
 
   const home = await httpGet(`https://${domain}/`);
+
+  // 本机 resolver 抖动时（真实事故：stemextractor 第一次误报 ENOTFOUND，但站点其实 200），
+  // 不让 DNS 检查单独报红：home 正常则把 DNS 降级为通过并注明。
+  const dnsCheck = checks.find((c) => c.target === "dns");
+  if (dnsCheck && !dnsCheck.ok && home.status >= 200 && home.status < 400) {
+    dnsCheck.ok = true;
+    dnsCheck.detail = `${dnsCheck.detail}（本机 resolver 抖动；站点实测 ${home.status}，已降级为通过）`;
+  }
   checks.push({
     target: "home",
     url: `https://${domain}/`,

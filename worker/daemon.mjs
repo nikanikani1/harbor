@@ -1,0 +1,179 @@
+/**
+ * Harbor 常驻 worker：调度 + 心跳 + 失败通知。
+ * - 每 30s 心跳写入 Runner 表
+ * - 每 20s 检查 Task.nextRunAt，到点执行对应 runner
+ * - 任务失败 → 飞书通知
+ * 用法：node worker/daemon.mjs
+ */
+import { spawn } from "node:child_process";
+import path from "node:path";
+import { PrismaClient } from "@prisma/client";
+import { sendFeishu } from "./notify.mjs";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+try {
+  process.loadEnvFile(path.join(ROOT, ".env"));
+} catch {
+  /* 可选 */
+}
+
+const prisma = new PrismaClient();
+const TICK_MS = 20000;
+const HEARTBEAT_MS = 30000;
+const RUNNERS = {
+  http_check: { file: "worker/check.mjs", args: [] },
+};
+
+let running = false;
+let stopping = false;
+
+function log(...args) {
+  console.log(new Date().toISOString(), ...args);
+}
+
+async function heartbeat() {
+  const name = process.env.RUNNER_NAME || "windows-main";
+  await prisma.runner.upsert({
+    where: { name },
+    update: { status: "online", lastHeartbeatAt: new Date(), host: process.env.COMPUTERNAME || null, version: "0.1.0", capabilities: "http,shell,git,deploy" },
+    create: { name, status: "online", lastHeartbeatAt: new Date(), host: process.env.COMPUTERNAME || null, version: "0.1.0", capabilities: "http,shell,git,deploy" },
+  });
+}
+
+function runScript(file, args = []) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [path.join(ROOT, file), ...args], {
+      cwd: ROOT,
+      env: process.env,
+      windowsHide: true,
+    });
+    let output = "";
+    child.stdout.on("data", (d) => {
+      const s = d.toString();
+      output += s;
+      process.stdout.write(s);
+    });
+    child.stderr.on("data", (d) => process.stdout.write(d.toString()));
+    child.on("close", (code) => resolve({ code, output }));
+    child.on("error", (e) => resolve({ code: -1, output: String(e) }));
+  });
+}
+
+function nextRunFromCron(cron) {
+  // 极简 cron：支持 * , */n , a-b , 数字；字段 minute hour dom month dow
+  const fields = cron.trim().split(/\s+/);
+  if (fields.length !== 5) return null;
+  const ranges = [
+    [0, 59],
+    [0, 23],
+    [1, 31],
+    [1, 12],
+    [0, 6],
+  ];
+  function match(field, value, [min, max]) {
+    for (const part of field.split(",")) {
+      if (part === "*") return true;
+      const step = part.match(/^\*\/(\d+)$/);
+      if (step) return (value - min) % Number(step[1]) === 0;
+      const range = part.match(/^(\d+)-(\d+)$/);
+      if (range) return value >= Number(range[1]) && value <= Number(range[2]);
+      if (/^\d+$/.test(part) && Number(part) === value) return true;
+    }
+    return false;
+  }
+  const start = new Date();
+  start.setSeconds(0, 0);
+  for (let i = 1; i <= 60 * 24 * 14; i += 1) {
+    const t = new Date(start.getTime() + i * 60000);
+    const values = [t.getMinutes(), t.getHours(), t.getDate(), t.getMonth() + 1, t.getDay()];
+    if (fields.every((f, idx) => match(f, values[idx], ranges[idx]))) return t;
+  }
+  return null;
+}
+
+async function dueTasks() {
+  const now = new Date();
+  return prisma.task.findMany({
+    where: { enabled: true, OR: [{ nextRunAt: null }, { nextRunAt: { lte: now } }] },
+  });
+}
+
+async function execute(task) {
+  const runner = RUNNERS[task.kind];
+  if (!runner) {
+    log(`[skip] ${task.key}: 暂无执行器（kind=${task.kind}）`);
+    await prisma.task.update({ where: { id: task.id }, data: { nextRunAt: nextRunFromCron(task.schedule) } });
+    return;
+  }
+
+  log(`[run] ${task.key} (${task.kind})`);
+  const startedAt = new Date();
+  const { code } = await runScript(runner.file, runner.args);
+  const nextRunAt = nextRunFromCron(task.schedule);
+
+  const latestRun = await prisma.taskRun.findFirst({
+    where: { taskId: task.id },
+    orderBy: { startedAt: "desc" },
+  });
+
+  await prisma.task.update({
+    where: { id: task.id },
+    data: { lastRunAt: startedAt, nextRunAt },
+  });
+
+  if (code !== 0) {
+    const text = [
+      `⚠️ Harbor 任务失败：${task.name}`,
+      `站点巡检发现异常（exit=${code}）`,
+      latestRun?.summary ? `摘要：${latestRun.summary}` : "",
+      `时间：${startedAt.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })}`,
+      "打开工作台查看告警：http://127.0.0.1:4400",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    await sendFeishu(text);
+  } else {
+    log(`[ok] ${task.key} ${latestRun?.summary ?? ""}`);
+  }
+}
+
+async function tick() {
+  if (running || stopping) return;
+  running = true;
+  try {
+    const tasks = await dueTasks();
+    for (const task of tasks) {
+      if (stopping) break;
+      await execute(task);
+    }
+  } catch (e) {
+    log("[error]", e.message);
+  } finally {
+    running = false;
+  }
+}
+
+async function main() {
+  log("Harbor worker daemon starting…");
+  await heartbeat();
+  setInterval(() => heartbeat().catch((e) => log("heartbeat error", e.message)), HEARTBEAT_MS);
+  setInterval(tick, TICK_MS);
+  await tick();
+  log("daemon ready; Ctrl+C to stop");
+}
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, async () => {
+    stopping = true;
+    log("stopping…");
+    await prisma.runner.updateMany({ where: { name: process.env.RUNNER_NAME || "windows-main" }, data: { status: "offline" } });
+    await prisma.$disconnect();
+    process.exit(0);
+  });
+}
+
+main().catch(async (e) => {
+  console.error(e);
+  await prisma.$disconnect();
+  process.exit(1);
+});

@@ -60,13 +60,34 @@ TidyContracts  tidycontracts.com  1/6  全部超时（服务疑似休眠/暂停�
 MoveScope      moverscope.com     5/6  www 归一超时
 ```
 
-这就是工作台的第一价值：**以前这 10 个站里只有 2 个有人看，现在 10 个都在看，而且第一次跑就抓到 2 个真问题。**
+> 注：StemExtractor 的 `DNS ENOTFOUND` 事后确认是本机 resolver 抖动（RDAP 域名正常、复测 200），巡检器已加 3 次重试 + resolve4 兜底；TidyContracts 是真超时（Render 休眠/暂停）。**第一次跑就抓到 1 个真问题 + 1 个误报并当场修掉误报**——这正是「有人看」和「没人看」的区别。
+
+## 外网访问（2026-11-28 已打通）
+
+- 当前地址：`https://sells-null-include-lectures.trycloudflare.com`
+- 认证：Basic Auth，用户名 `ht`，密码见 `.env` 的 `HARBOR_PASS`
+- 链路：`cloudflared（Cloudflare Tunnel） → tools/auth-proxy.mjs:4401 → next start 127.0.0.1:4400`
+- 一键启动：`scripts\start-public.cmd`（web + 代理 + tunnel，等待后打印 URL）
+- 已脱离终端：web / 代理 / tunnel 用 `wscript` 启动；worker 用登录启动项 `HarborWorker`
+- ⚠️ 这是 **quick tunnel**：URL 每次重启都会变、无 uptime 保证。正式方案是 **named tunnel + Cloudflare Access（Google SSO）**，需要一次 Cloudflare 授权或换一个带 `Tunnel:Edit` + `DNS:Edit` 的 API Token（现有 token 只有读权限，Access 也未启用）。
+
+## 本机常驻
+
+- `HarborWorker`：登录时自动启动 `worker/daemon.mjs`，每 30 秒心跳写 `Runner`，每天 08:00 跑全站巡检，失败推飞书。
+- 注册 / 卸载：`scripts\install-worker.cmd` / `scripts\uninstall-worker.cmd`
+- 手动发飞书：`node worker/notify.mjs "消息"`
+
+## DNS 排查结论（2026-11-28）
+
+- **StemExtractor 不是真的挂了**：RDAP 显示域名正常（Dynadot，2027-11-12 到期，NS 指向 Cloudflare），复测 HTTP 200；首次失败是本机 resolver 抖动。
+- **真实小问题**：`stemextractor.com` 与 `moverscope.com` 的 `www` 子域没有 301 到 apex（www 解析失败/超时）。要支持 www 访问，需要在 Cloudflare 补 DNS + Redirect Rule。
+- TidyContracts 整站超时，与「已暂停维护」一致，暂不处理。
 
 ## 已确认的产品决策（2026-11-28）
 
 | # | 决策 | 对实现的影响 |
 |---|---|---|
-| 1 | **需要外网访问** | 生产用 Neon Postgres + 云端 Web（Render / Cloudflare）+ 本机 Runner 轮询；登录放 Cloudflare Access，不自研账号体系 |
+| 1 | **需要外网访问** | 目标：Cloudflare 部署 + Neon + 本机 Runner；当前先用 Tunnel + Basic Auth 打通外网，后续切 named tunnel + Access |
 | 2 | 愿意做 GSC API OAuth | V1 用官方 API 替换 ego-browser 抓取（含 sitemap 提交 / URL Inspection） |
 | 3 | 客资可扩到 5–10 站 / 多买家 | `Buyer` 已有 capacity/regions/commission；`Settlement` 按周/月对账 |
 | 4 | 有卖站 / 接代运营计划 | `SiteReport`（portfolio / exit / agency）+ `Deployment` 审计纳入模型 |
@@ -74,7 +95,7 @@ MoveScope      moverscope.com     5/6  www 归一超时
 
 ## 下一步（V0 收尾 → V1）
 
-1. **Worker 常驻**：Windows 服务（NSSM）+ cron 解析 + 错过补跑；失败推飞书。
-2. **远程架构**：Neon Postgres + 云端 Web + 本机 Runner（心跳表已建 `Runner`）；Cloudflare Access 挡住登录。
-3. **补齐资产**：8 个域名到期、6 站 GA4、账号 2FA 状态。
-4. **V1 业务闭环**：GSC API → 周复盘工作台；客资 IMAP + 5 分钟 SLA；外链 CRM。
+1. **正式外网方案**：Cloudflare 授权一次 → named tunnel + 自定义域名 + Access；需要确认用哪个子域（如 `harbor.yuezi.hk`）或新开专用域名。
+2. **GSC OAuth**：你授权一次，V1 复盘就能用官方 API。
+3. **补齐资产**：8 个域名到期、6 站 GA4、账号 2FA。
+4. **V1 业务闭环**：周复盘工作台 → 外链 CRM → 客资 IMAP + 5 分钟 SLA。
