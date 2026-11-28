@@ -62,20 +62,23 @@ MoveScope      moverscope.com     5/6  www 归一超时
 
 > 注：StemExtractor 的 `DNS ENOTFOUND` 事后确认是本机 resolver 抖动（RDAP 域名正常、复测 200），巡检器已加 3 次重试 + resolve4 兜底；TidyContracts 是真超时（Render 休眠/暂停）。**第一次跑就抓到 1 个真问题 + 1 个误报并当场修掉误报**——这正是「有人看」和「没人看」的区别。
 
-## 外网访问（2026-11-28 已打通）
+## 外网访问（2026-11-28 已收敛为固定域名）
 
-- 当前地址：`https://sells-null-include-lectures.trycloudflare.com`
+- **固定地址：`https://harbor.moverscope.com`**（免费：用的是现有 `moverscope.com` 的一个子域，不额外买域名）
 - 认证：Basic Auth，用户名 `ht`，密码见 `.env` 的 `HARBOR_PASS`
-- 链路：`cloudflared（Cloudflare Tunnel） → tools/auth-proxy.mjs:4401 → next start 127.0.0.1:4400`
-- 一键启动：`scripts\start-public.cmd`（web + 代理 + tunnel，等待后打印 URL）
-- 已脱离终端：web / 代理 / tunnel 用 `wscript` 启动；worker 用登录启动项 `HarborWorker`
-- ⚠️ 这是 **quick tunnel**：URL 每次重启都会变、无 uptime 保证。正式方案是 **named tunnel + Cloudflare Access（Google SSO）**，需要一次 Cloudflare 授权或换一个带 `Tunnel:Edit` + `DNS:Edit` 的 API Token（现有 token 只有读权限，Access 也未启用）。
+- 链路：`Cloudflare named tunnel（harbor）→ tools/auth-proxy.mjs:4401 → next start 127.0.0.1:4400`
+- Cloudflare 侧：tunnel `harbor`（remote config，ingress 指向本机 4401）+ CNAME `harbor.moverscope.com → <tunnel-id>.cfargotunnel.com`（proxied）
+- token 与凭据都只在 `.env`（已 gitignore）：`CLOUDFLARE_API_TOKEN`（Tunnel/Access 管理）、`CLOUDFLARE_DNS_TOKEN`（仅 moverscope.com 的 DNS:Edit）、`CLOUDFLARE_TUNNEL_TOKEN`（named tunnel 运行凭据）
+- 一键启动：`scripts\start-public.cmd`；tunnel 日志：`logs\tunnel.log`
+- 已脱离终端：web / 代理 / tunnel 用 `wscript` 启动；登录启动项 `HarborPublic` / `HarborWorker`
+- 下一步可升级为 **Cloudflare Access（一次性邮箱验证码或 Google IdP）+ 去掉 Basic Auth**，需要先启用 Zero Trust 并建 Access 应用。
 
 ## 本机常驻
 
-- `HarborWorker`：登录时自动启动 `worker/daemon.mjs`，每 30 秒心跳写 `Runner`，每天 08:00 跑全站巡检，失败推飞书。
+- **`HarborWorker` 跑在本机，不在云端**：它是 `worker/daemon.mjs`，登录时由 `HarborWorker` 启动，每 30 秒心跳写 `Runner`，每天 08:00 跑全站巡检，失败推飞书。之所以放本机，是因为巡检要本机网络、后续还要用浏览器登录态 / git / wrangler / DPAPI 密钥；云端只需要 Tunnel 入口。
 - 注册 / 卸载：`scripts\install-worker.cmd` / `scripts\uninstall-worker.cmd`
-- 手动发飞书：`node worker/notify.mjs "消息"`
+- 手动发飞书：`node worker/notify.mjs "消息"`（当前已切到「系统异常巡检」群）
+- 系统异常巡检通知 webhook 已写入 `.env` 的 `FEISHU_WEBHOOK`
 
 ## DNS 排查结论（2026-11-28）
 
