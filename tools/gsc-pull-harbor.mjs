@@ -36,6 +36,7 @@ for (const s of sites) {
         return m ? m[1] : null;
       };
       const noData = /暂无数据|No data|没有数据/.test(t);
+      const processing = /正在处理数据|正在验证|processing/i.test(t);
       const queries = [];
       const rows = [...document.querySelectorAll("tr")];
       for (const tr of rows) {
@@ -50,6 +51,7 @@ for (const s of sites) {
       }
       return {
         noData,
+        processing,
         clicks: num("总点击次数"),
         impressions: num("总曝光次数"),
         ctr: num("平均点击率"),
@@ -58,7 +60,7 @@ for (const s of sites) {
       };
     });
     if (data.noData || data.clicks == null) {
-      entry.error = data.noData ? "no_data" : "parse_failed";
+      entry.error = data.processing ? "processing" : data.noData ? "no_data" : "parse_failed";
     } else {
       entry.totals = {
         clicks: parseInt(String(data.clicks).replace(/,/g, ""), 10),

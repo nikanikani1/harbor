@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T19:46:51.731Z",
+ "at": "2026-11-28T20:06:27.042Z",
  "sites": {
   "yuezi": {
    "domain": "yuezi.hk",
@@ -423,9 +423,35 @@
   },
   "yardcanvas": {
    "domain": "getyardcanvas.com",
-   "totals": null,
-   "queries": [],
-   "error": "parse_failed"
+   "totals": {
+    "clicks": 0,
+    "impressions": 10,
+    "ctr": 0,
+    "avgPosition": 28.2
+   },
+   "queries": [
+    {
+     "query": "japanese garden landscaping -site:youtube.com -site:reddit.com -site:x.com -site:twitter.com -site:facebook.com -site:instagram.com -site:tiktok.com -site:linkedin.com -site:pinterest.com -site:nytimes.com -site:wsj.com -site:yelp.com -site:rottentomatoes.com",
+     "clicks": 0,
+     "impressions": 3
+    },
+    {
+     "query": "yardai",
+     "clicks": 0,
+     "impressions": 3
+    },
+    {
+     "query": "japanese garden stones -site:youtube.com -site:reddit.com -site:x.com -site:twitter.com -site:facebook.com -site:instagram.com -site:tiktok.com -site:linkedin.com -site:pinterest.com -site:nytimes.com -site:wsj.com -site:yelp.com -site:rottentomatoes.com",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "japanese garden plants and trees -site:youtube.com -site:reddit.com -site:x.com -site:twitter.com -site:facebook.com -site:instagram.com -site:tiktok.com -site:linkedin.com -site:pinterest.com -site:nytimes.com -site:wsj.com -site:yelp.com -site:rottentomatoes.com",
+     "clicks": 0,
+     "impressions": 1
+    }
+   ],
+   "error": null
   },
   "movescope": {
    "domain": "moverscope.com",
