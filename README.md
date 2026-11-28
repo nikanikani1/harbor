@@ -78,7 +78,8 @@ MoveScope      moverscope.com     5/6  www 归一超时
 - `/governance` 页面：10 站 → 4 套代码仓库 → 10 个域名的完整映射，自动列出「无 remote / 其他 CF 账号 / 缺到期日 / 未开自动续费」等缺口。
 - 规则与现状快照见 [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md)。
 - 2 个无 remote 的仓库（`sites`、`movers`）已做本地 bundle 备份到 `D:\ai-workspace\_backups\`，长期应推 GitHub。
-- 10 个域名全部已在 Cloudflare 后面；其中 `base64kit.com`、`prettyxml.com` 的 zone 在另一个 Cloudflare 账号（moved），需要合并时按 GOVERNANCE §3 操作。
+- 10 个域名全部在当前 Cloudflare 账号且 active；4 个 AI 站跑在 **Workers Paid**（custom domain），4 个静态站 + MoveScope 在 **Pages**，只有 TidyContracts 还在 Render（已暂停，Worker 已建待切）。
+- 2 个无 remote 的仓库（`sites`、`movers`）已建私有 GitHub 仓库并 push；本地 bundle 备份也在 `D:\ai-workspace\_backups\`。
 
 ## 本机常驻
 

@@ -7,7 +7,7 @@
       "buildCmd": "python _build/build.py",
       "hosting": "cloudflare-pages",
       "notes": "4 站共用一套静态代码；无 git remote（治理项：需异地备份）",
-      "remoteUrl": null,
+      "remoteUrl": "git@github.com:nikanikani1/sites-static.git",
       "branch": "master",
       "deployMethod": "wrangler-pages-manual"
     },
@@ -40,9 +40,9 @@
       "buildCmd": "python scripts/scaffold_web.py",
       "hosting": "待确认",
       "notes": "无 git remote（治理项：需异地备份）",
-      "remoteUrl": null,
+      "remoteUrl": "git@github.com:nikanikani1/movers.git",
       "branch": "master",
-      "deployMethod": "manual-unknown"
+      "deployMethod": "wrangler-pages-manual"
     }
   ],
   "sites": [
@@ -280,7 +280,7 @@
       "registrar": "未登记",
       "expiresAt": "2027-11-09",
       "cfZoneId": "c7adb49b3e5a1c8bca6c47d3e7b7e763",
-      "cfAccount": "other",
+      "cfAccount": "current",
       "dnsProvider": "cloudflare"
     },
     {
@@ -289,7 +289,7 @@
       "registrar": "未登记",
       "expiresAt": "2027-11-09",
       "cfZoneId": "8270715605bfc762803e7f88c17e40a5",
-      "cfAccount": "other",
+      "cfAccount": "current",
       "dnsProvider": "cloudflare"
     },
     {
