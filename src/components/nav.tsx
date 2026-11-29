@@ -7,6 +7,8 @@ const items = [
   { href: "/", label: "驾驶舱" },
   { href: "/sites", label: "站点" },
   { href: "/changes", label: "变更" },
+  { href: "/backlinks", label: "外链" },
+  { href: "/keywords", label: "词库" },
   { href: "/reviews", label: "复盘" },
   { href: "/monitoring", label: "监控" },
   { href: "/governance", label: "治理" },

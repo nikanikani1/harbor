@@ -58,6 +58,7 @@ export default async function AssetsPage() {
               <th>引用位置</th>
               <th>额度 / 用量</th>
               <th>最近验证</th>
+              <th>到期</th>
               <th>状态</th>
             </tr>
           </thead>
@@ -73,6 +74,7 @@ export default async function AssetsPage() {
                     {c.quotaUnit ? `${c.quotaUsed ?? "?"} / ${c.quotaLimit ?? "?"} ${c.quotaUnit}` : u ? `${u.used} / ${u.limit ?? "?"} ${u.currency ?? ""}` : "—"}
                   </td>
                   <td className="tiny">{c.lastVerifiedAt ? fmtDate(c.lastVerifiedAt) : "—"}</td>
+                  <td className="tiny">{c.expiresAt ? fmtDate(c.expiresAt) : "—"}</td>
                   <td>
                     <span className={`tag ${c.status === "active" ? "" : "err"}`}>{c.status}</span>
                   </td>

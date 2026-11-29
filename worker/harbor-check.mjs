@@ -29,7 +29,7 @@ async function get(pathname, expect = 200) {
   }
 }
 
-for (const p of ["/", "/sites", "/sites/yuezi", "/changes", "/reviews", "/monitoring", "/governance", "/assets", "/tasks"]) {
+for (const p of ["/", "/sites", "/sites/yuezi", "/changes", "/backlinks", "/keywords", "/reviews", "/monitoring", "/governance", "/assets", "/tasks"]) {
   await get(p);
 }
 await get("/api/changes");

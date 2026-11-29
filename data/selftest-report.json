@@ -1,7 +1,7 @@
 {
-  "at": "2026-11-29T03:31:53.072Z",
+  "at": "2026-11-29T04:01:05.397Z",
   "base": "http://127.0.0.1:4400",
-  "passed": 20,
+  "passed": 22,
   "failed": 0,
   "checks": [
     {
@@ -21,6 +21,16 @@
     },
     {
       "name": "GET /changes",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /backlinks",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /keywords",
       "ok": true,
       "detail": "HTTP 200"
     },
@@ -92,17 +102,17 @@
     {
       "name": "变更台账可读",
       "ok": true,
-      "detail": "34 条"
+      "detail": "36 条"
     },
     {
       "name": "daemon 心跳 < 3 分钟",
       "ok": true,
-      "detail": "7s ago"
+      "detail": "26s ago"
     },
     {
       "name": "数据库备份 < 26 小时",
       "ok": true,
-      "detail": "dev-2026-11-29-11-07-56.db（0h 前）"
+      "detail": "dev-2026-11-29-11-07-56.db（1h 前）"
     }
   ]
 }

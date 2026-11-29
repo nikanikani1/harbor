@@ -85,6 +85,7 @@ model Site {
   reviewEffects ReviewEffect[]
   decisions     DecisionLog[]
   regressionRuns RegressionRun[]
+  keywordIdeas  KeywordIdea[]
 
   @@index([status, archetype])
 }
@@ -736,6 +737,7 @@ model Credential {
   quotaResetAt     DateTime?
   lastVerifiedAt   DateTime?
   rotateAt         DateTime?
+  expiresAt        DateTime?   // 账号/订阅到期（Semrush 等）
   notes            String?
 
   @@unique([service, label])
@@ -815,7 +817,28 @@ model DecisionLog {
   decidedAt DateTime @default(now())
 }
 
-// 回归测试运行记录（每次部署后跑）
+// 词库：下一站 / 新页面的素材池（不绑定已有站点；siteId 为空表示待分配）
+model KeywordIdea {
+  id        String   @id @default(cuid())
+  phrase    String   @unique
+  volume    Int?
+  kd        Int?
+  cpc       Float?
+  intent    String?  // informational / transactional / local / commercial
+  type      String   @default("uncategorized") // tool / local / blog / directory / ai / other
+  status    String   @default("IDEA") // IDEA / REVIEW / BUILDING / BUILT / DROPPED
+  siteId    String?
+  site      Site?    @relation(fields: [siteId], references: [id])
+  source    String?  // semrush-csv / semrush-web / gsc / manual
+  account   String?  // nikawang / nikawang2
+  cluster   String?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type, status])
+  @@index([intent])
+}
 model RegressionRun {
   id         String   @id @default(cuid())
   siteId     String?

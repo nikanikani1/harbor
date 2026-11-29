@@ -746,6 +746,18 @@
       "maxRetries": 1,
       "notifyPolicy": "on_failure",
       "params": "{}"
+    },
+    {
+      "key": "context_backup",
+      "name": "AI 上下文备份（skills/文档）",
+      "kind": "context_backup",
+      "schedule": "0 4 * * 0",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 300,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{}"
     }
   ],
   "buyers": [
