@@ -25,9 +25,10 @@ const KANBAN: { status: string; label: string }[] = [
   { status: "DROPPED", label: "已废除" },
 ];
 
-export default async function ReviewsPage({ searchParams }: { searchParams: Promise<{ site?: string }> }) {
+export default async function ReviewsPage({ searchParams }: { searchParams: Promise<{ site?: string; updated?: string }> }) {
   const sp = await searchParams;
   const site = sp.site;
+  const justUpdated = sp.updated === "1";
   const [effects, cycles, sites, metrics] = await Promise.all([
     prisma.reviewEffect.findMany({
       where: site ? { site: { slug: site } } : {},
@@ -68,6 +69,8 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
           <Link className="btn primary" href="/monitoring">监控渠道</Link>
         </div>
       </div>
+
+      {justUpdated ? <div className="alert warn" style={{ marginTop: 12 }}><div className="t">已更新</div><div className="d">动作状态已刷新；批准后会先进入「已批准」，15 分钟内由调度任务移到「待执行」。</div></div> : null}
 
       <div className="metric-cards reveal d2">
         <div className="mcard"><div className="lab">GSC 曝光 · 7d</div><div className="val">{totalImpr.toLocaleString()}</div></div>

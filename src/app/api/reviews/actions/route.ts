@@ -16,5 +16,5 @@ export async function POST(req: NextRequest) {
   });
   // 必须用相对 Location：应用在 Basic Auth 反向代理和 Tunnel 后面，
   // req.url 是内部 localhost:4400，绝对跳转会把人带到用户自己的 localhost。
-  return new NextResponse(null, { status: 303, headers: { Location: "/reviews" } });
+  return new NextResponse(null, { status: 303, headers: { Location: "/reviews?updated=1" } });
 }
