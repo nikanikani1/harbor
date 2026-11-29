@@ -1,7 +1,7 @@
 {
-  "at": "2026-11-29T04:16:42.075Z",
+  "at": "2026-11-29T06:31:50.513Z",
   "base": "http://127.0.0.1:4400",
-  "passed": 22,
+  "passed": 24,
   "failed": 0,
   "checks": [
     {
@@ -65,6 +65,16 @@
       "detail": "HTTP 200"
     },
     {
+      "name": "GET /api/health",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /api/alerts",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
       "name": "GET /api/ci/regression",
       "ok": true,
       "detail": "HTTP 200"
@@ -102,7 +112,7 @@
     {
       "name": "变更台账可读",
       "ok": true,
-      "detail": "37 条"
+      "detail": "42 条"
     },
     {
       "name": "daemon 心跳 < 3 分钟",
@@ -112,7 +122,7 @@
     {
       "name": "数据库备份 < 26 小时",
       "ok": true,
-      "detail": "dev-2026-11-29-11-07-56.db（1h 前）"
+      "detail": "dev-2026-11-29-14-27-35.db（0h 前）"
     }
   ]
 }

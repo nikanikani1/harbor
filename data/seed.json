@@ -782,6 +782,30 @@
       "maxRetries": 1,
       "notifyPolicy": "never",
       "params": "{}"
+    },
+    {
+      "key": "daily_audit",
+      "name": "每日对账（GSC 新鲜度+变更对账）",
+      "kind": "daily_audit",
+      "schedule": "0 6 * * *",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 180,
+      "maxRetries": 1,
+      "notifyPolicy": "never",
+      "params": "{}"
+    },
+    {
+      "key": "backup_verify",
+      "name": "备份完整性校验",
+      "kind": "backup_verify",
+      "schedule": "0 5 * * 0",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 120,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{}"
     }
   ],
   "buyers": [

@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-29T06:31:05.810Z",
+  "site": "yuezi",
+  "domain": "yuezi.hk",
+  "pass": 4,
+  "total": 6,
+  "results": [
+    {
+      "key": "acceptance.passed",
+      "ok": false,
+      "detail": "home 0 0B"
+    },
+    {
+      "key": "seo.gsc",
+      "ok": true,
+      "detail": "robots 200"
+    },
+    {
+      "key": "seo.gsc",
+      "ok": true,
+      "detail": "sitemap 200"
+    },
+    {
+      "key": "dns.configured",
+      "ok": true,
+      "detail": "www 301"
+    },
+    {
+      "key": "acceptance.passed",
+      "ok": false,
+      "detail": "security headers none"
+    },
+    {
+      "key": "acceptance.passed",
+      "ok": true,
+      "detail": "api/health 404"
+    }
+  ]
+}

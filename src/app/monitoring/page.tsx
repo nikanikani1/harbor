@@ -103,6 +103,8 @@ export default async function MonitoringPage() {
                   <div className="feed-title">{a.title}</div>
                   <div className="feed-meta">
                     {fmtDate(a.createdAt, true)} · {a.source} · 渠道 {a.channel ?? "—"} · {a.notifiedAt ? "已投递" : "待路由"}
+                    <form method="post" action="/api/alerts" style={{display:"inline",marginLeft:8}}><input type="hidden" name="id" value={a.id}/><input type="hidden" name="op" value="ack"/><button className="btn" type="submit">ack</button></form>
+                    <form method="post" action="/api/alerts" style={{display:"inline",marginLeft:4}}><input type="hidden" name="id" value={a.id}/><input type="hidden" name="op" value="resolve"/><button className="btn" type="submit">resolve</button></form>
                   </div>
                 </div>
               </li>

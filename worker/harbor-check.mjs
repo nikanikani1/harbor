@@ -33,6 +33,8 @@ for (const p of ["/", "/sites", "/sites/yuezi", "/changes", "/backlinks", "/keyw
   await get(p);
 }
 await get("/api/changes");
+await get("/api/health");
+await get("/api/alerts");
 await get("/api/ci/regression", 200);
 try {
   const res = await fetch(BASE + "/api/ci/regression", {

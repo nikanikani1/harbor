@@ -5,6 +5,7 @@
  * - 任务失败 → 飞书通知
  * 用法：node worker/daemon.mjs
  */
+import fs from "node:fs";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
@@ -32,13 +33,22 @@ const RUNNERS = {
   context_backup: { file: "worker/backup-context.mjs", args: [], selfRecorded: false },
   backlink_sync: { file: "worker/sync-backlinks.mjs", args: [], selfRecorded: false },
   review_dispatch: { file: "worker/review-dispatch.mjs", args: [], selfRecorded: false },
+  daily_audit: { file: "worker/daily-audit.mjs", args: [], selfRecorded: false },
+  backup_verify: { file: "worker/backup-verify.mjs", args: [], selfRecorded: false },
 };
 
 let running = false;
 let stopping = false;
 
 function log(...args) {
-  console.log(new Date().toISOString(), ...args);
+  const line = `${new Date().toISOString()} ${args.join(" ")}`;
+  console.log(line);
+  try {
+    const dir = path.join(ROOT, "logs");
+    fs.mkdirSync(dir, { recursive: true });
+    const day = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" });
+    fs.appendFileSync(path.join(dir, `daemon-${day}.log`), line + "\n");
+  } catch {}
 }
 
 async function heartbeat() {
@@ -50,7 +60,7 @@ async function heartbeat() {
   });
 }
 
-function runScript(file, args = []) {
+function runScript(file, args = [], timeoutMs = 600000) {
   return new Promise((resolve) => {
     const child = spawn(process.execPath, [path.join(ROOT, file), ...args], {
       cwd: ROOT,
@@ -58,14 +68,29 @@ function runScript(file, args = []) {
       windowsHide: true,
     });
     let output = "";
+    let settled = false;
+    const finish = (code) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve({ code, output });
+    };
+    const timer = setTimeout(() => {
+      output += `\n[timeout ${Math.round(timeoutMs / 1000)}s]`;
+      child.kill("SIGKILL");
+      finish(-2);
+    }, timeoutMs);
     child.stdout.on("data", (d) => {
       const s = d.toString();
       output += s;
       process.stdout.write(s);
     });
     child.stderr.on("data", (d) => process.stdout.write(d.toString()));
-    child.on("close", (code) => resolve({ code, output }));
-    child.on("error", (e) => resolve({ code: -1, output: String(e) }));
+    child.on("close", (code) => finish(code));
+    child.on("error", (e) => {
+      output += String(e);
+      finish(-1);
+    });
   });
 }
 
@@ -130,7 +155,17 @@ async function execute(task) {
     });
     ownRunId = ownRun.id;
   }
-  const { code, output } = await runScript(runner.file, runner.args);
+  const attempts = Math.max(1, (task.maxRetries ?? 1) + 1);
+  const timeoutMs = Math.max(30, task.timeoutSec ?? 300) * 1000;
+  let code = -1;
+  let output = "";
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    const r = await runScript(runner.file, runner.args, timeoutMs);
+    code = r.code;
+    output = r.output;
+    if (code === 0) break;
+    log(`[retry ${attempt}/${attempts - 1}] ${task.key} exit=${code}`);
+  }
   const nextRunAt = nextRunFromCron(task.schedule);
   await prisma.task.update({
     where: { id: task.id },
@@ -198,6 +233,22 @@ async function tick() {
 
 async function main() {
   log("Harbor worker daemon starting…");
+  const stale = await prisma.taskRun.updateMany({
+    where: { status: "RUNNING", startedAt: { lt: new Date(Date.now() - 30 * 60000) } },
+    data: { status: "FAILED", finishedAt: new Date(), summary: "stale RUNNING cleaned on daemon startup" },
+  });
+  if (stale.count) log(`cleaned ${stale.count} stale RUNNING task runs`);
+  try {
+    const dir = path.join(ROOT, "logs");
+    const cutoff = new Date(Date.now() - 8 * 86400000);
+    if (fs.existsSync(dir)) {
+      for (const f of fs.readdirSync(dir)) {
+        if (!/^daemon-\d{4}-\d{2}-\d{2}\.log$/.test(f)) continue;
+        const p = path.join(dir, f);
+        if (fs.statSync(p).mtime < cutoff) fs.unlinkSync(p);
+      }
+    }
+  } catch {}
   await heartbeat();
   setInterval(() => heartbeat().catch((e) => log("heartbeat error", e.message)), HEARTBEAT_MS);
   setInterval(tick, TICK_MS);

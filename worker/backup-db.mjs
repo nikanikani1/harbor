@@ -26,4 +26,15 @@ const files = fs
   .reverse();
 for (const old of files.slice(30)) fs.unlinkSync(path.join(DIR, old));
 
-console.log(JSON.stringify({ target, sizeMB: Math.round((size / 1024 / 1024) * 10) / 10, kept: Math.min(30, files.length) }));
+const offsite = path.join(process.env.USERPROFILE || 'C:/Users/ht', 'OneDrive', 'HarborBackups');
+let offsitePath = null;
+try {
+  if (fs.existsSync(path.dirname(offsite))) {
+    fs.mkdirSync(offsite, { recursive: true });
+    offsitePath = path.join(offsite, path.basename(target));
+    fs.copyFileSync(target, offsitePath);
+    const of = fs.readdirSync(offsite).filter((f) => /^dev-.*.db$/.test(f)).sort().reverse();
+    for (const old of of.slice(14)) fs.unlinkSync(path.join(offsite, old));
+  }
+} catch (e) { console.error('offsite copy failed', e.message); }
+console.log(JSON.stringify({ target, sizeMB: Math.round((size / 1024 / 1024) * 10) / 10, kept: Math.min(30, files.length), offsitePath }));
