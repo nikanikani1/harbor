@@ -137,3 +137,9 @@ MoveScope      moverscope.com     5/6  www 归一超时
 2. **GSC OAuth**：你授权一次，V1 复盘就能用官方 API。
 3. **补齐资产**：8 个域名到期、6 站 GA4、账号 2FA。
 4. **V1 业务闭环**：周复盘工作台 → 外链 CRM → 客资 IMAP + 5 分钟 SLA。
+
+## 数据存储与备份（本地）
+
+- 数据库：本地 SQLite `harbor/prisma/dev.db`（`DATABASE_URL="file:./dev.db"`），当前 44 张表；云端没有数据库，Cloudflare 只做 Tunnel 入口。
+- 自动备份：`worker/backup-db.mjs` 用 SQLite `VACUUM INTO` 生成一致快照，存到 `D:\ai-workspace\_backups\harbor-db\`，保留最近 30 份；daemon 任务 `db_backup` 每日 03:00 执行。
+- 关系图：`workbench-design/SCHEMA-MAP.html`（44 表 / 8 域，悬停高亮），生成脚本 `workbench-design/make-schema-map.mjs`。

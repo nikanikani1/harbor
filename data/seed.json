@@ -722,6 +722,18 @@
       "maxRetries": 1,
       "notifyPolicy": "never",
       "params": "{}"
+    },
+    {
+      "key": "db_backup",
+      "name": "数据库备份",
+      "kind": "db_backup",
+      "schedule": "0 3 * * *",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 120,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{\"keep\":30}"
     }
   ],
   "buyers": [

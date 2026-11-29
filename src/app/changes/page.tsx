@@ -1,33 +1,20 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Section, Strip, fmtDate } from "@/lib/ui";
+import { fmtDate } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
 
-const TYPE_LABEL: Record<string, string> = {
-  deploy: "部署",
-  content: "内容",
-  tech_stack: "技术栈",
-  secret: "密钥",
-  task: "任务",
-  config: "配置",
-  review: "复盘",
-  incident: "故障",
-  launch: "上线",
-  decision: "决策",
-};
-
-const TYPE_TONE: Record<string, string> = {
-  deploy: "info",
-  content: "",
-  tech_stack: "warn",
-  secret: "err",
-  task: "info",
-  config: "warn",
-  review: "",
-  incident: "err",
-  launch: "teal",
-  decision: "",
+const TYPE: Record<string, { label: string; tone: string }> = {
+  deploy: { label: "部署", tone: "info" },
+  content: { label: "内容", tone: "" },
+  tech_stack: { label: "技术栈", tone: "warn" },
+  secret: { label: "密钥", tone: "err" },
+  task: { label: "任务", tone: "info" },
+  config: { label: "配置", tone: "warn" },
+  review: { label: "复盘", tone: "" },
+  incident: { label: "故障", tone: "err" },
+  launch: { label: "上线", tone: "" },
+  decision: { label: "决策", tone: "" },
 };
 
 export default async function ChangesPage({ searchParams }: { searchParams: Promise<{ site?: string; type?: string }> }) {
@@ -39,103 +26,100 @@ export default async function ChangesPage({ searchParams }: { searchParams: Prom
       where: { ...(site ? { site: { slug: site } } : {}), ...(type ? { type } : {}) },
       include: { site: true },
       orderBy: { occurredAt: "desc" },
-      take: 100,
+      take: 120,
     }),
     prisma.site.findMany({ orderBy: { slug: "asc" } }),
     prisma.changeLog.count(),
   ]);
+  const thisWeek = await prisma.changeLog.count({
+    where: { occurredAt: { gte: new Date(Date.now() - 7 * 86400000) } },
+  });
+
+  const days: { key: string; label: string; items: typeof rows }[] = [];
+  for (const c of rows) {
+    const key = c.occurredAt.toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" });
+    const label = c.occurredAt.toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "short", timeZone: "Asia/Shanghai" });
+    const last = days[days.length - 1];
+    if (last?.key === key) last.items.push(c);
+    else days.push({ key, label, items: [c] });
+  }
 
   return (
     <main className="container">
-      <div className="page-head">
+      <div className="page-head reveal d1">
         <div>
-          <div className="kicker">变更台账 · 人与 AI 共享的改动记录</div>
-          <h1>每次改站，都要留一条记录</h1>
+          <div className="kicker">变更台账 · 人与 AI 的同一份事实</div>
+          <h1>每一次改动，都有来路</h1>
           <div className="page-sub">
-            改了哪、为什么改、改前/改后、谁改的（人还是 AI）、影响哪些功能。没有登记的改动视为没完成；AI 通过
-            <span className="code">tools/log-change.mjs</span> 写入。
+            为什么改、改前/改后、谁改的、影响了什么。没有登记的改动视为没完成；AI 通过 tools/log-change.mjs 写入。
           </div>
         </div>
         <div className="head-actions">
-          <Link className="btn" href="/monitoring">
-            监控渠道
-          </Link>
+          <Link className="btn" href="/monitoring">监控渠道</Link>
+          <Link className="btn primary" href="/reviews">复盘效果</Link>
         </div>
       </div>
 
-      <Strip
-        items={[
-          { num: total, small: "条", label: "变更记录" },
-          { num: rows.filter((r) => r.type === "deploy").length, small: "条", label: "本次部署类" },
-          { num: rows.filter((r) => r.operator?.startsWith("ai")).length, small: "条", label: "AI 操作" },
-          { num: rows.filter((r) => r.severity === "major").length, small: "条", label: "重大变更" },
-        ]}
-      />
+      <div className="metric-cards reveal d2">
+        <div className="mcard"><div className="lab">全部变更</div><div className="val">{total}<small>条</small></div></div>
+        <div className="mcard"><div className="lab">本周</div><div className="val">{thisWeek}<small>条</small></div></div>
+        <div className="mcard"><div className="lab">AI 操作</div><div className="val">{rows.filter((r) => r.operator?.startsWith("ai")).length}<small>条</small></div></div>
+        <div className="mcard"><div className="lab">重大变更</div><div className="val">{rows.filter((r) => r.severity === "major").length}<small>条</small></div></div>
+      </div>
 
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 4px", fontSize: 11 }}>
-        <Link className="tag" href="/changes">
-          全部
-        </Link>
+      <div className="filters reveal d2">
+        <Link className={`filter ${!type ? "on" : ""}`} href={`/changes${site ? `?site=${site}` : ""}`}>全部类型</Link>
+        {Object.entries(TYPE).map(([k, v]) => (
+          <Link key={k} className={`filter ${type === k ? "on" : ""}`} href={`/changes?${site ? `site=${site}&` : ""}type=${k}`}>{v.label}</Link>
+        ))}
+      </div>
+      <div className="filters reveal d2">
+        <Link className={`filter ${!site ? "on" : ""}`} href={`/changes${type ? `?type=${type}` : ""}`}>全部站点</Link>
         {sites.map((s) => (
-          <Link key={s.id} className={`tag ${site === s.slug ? "buoy" : ""}`} href={`/changes?site=${s.slug}`}>
-            {s.name}
-          </Link>
+          <Link key={s.id} className={`filter ${site === s.slug ? "on" : ""}`} href={`/changes?site=${s.slug}${type ? `&type=${type}` : ""}`}>{s.name}</Link>
         ))}
       </div>
 
-      <Section title="时间线" sub="按发生时间倒序" meta={`最多 100 条`}>
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>时间</th>
-              <th>站点</th>
-              <th>类型</th>
-              <th>变更</th>
-              <th>为什么</th>
-              <th>改前 → 改后</th>
-              <th>操作者</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="empty">
-                  还没有记录。
-                </td>
-              </tr>
-            ) : (
-              rows.map((c) => (
-                <tr key={c.id}>
-                  <td className="st idle" style={{ fontSize: 10.5 }}>
-                    {fmtDate(c.occurredAt, true)}
-                  </td>
-                  <td className="st idle" style={{ fontSize: 11 }}>
-                    {c.site?.name ?? "—"}
-                  </td>
-                  <td>
-                    <span className={`tag ${TYPE_TONE[c.type] ?? ""}`}>{TYPE_LABEL[c.type] ?? c.type}</span>
-                  </td>
-                  <td style={{ fontSize: 12 }}>
-                    <b>{c.title}</b>
-                    {c.impact ? <div className="tiny">影响：{c.impact}</div> : null}
-                  </td>
-                  <td className="tiny" style={{ maxWidth: 260 }}>
-                    {c.why ?? "—"}
-                  </td>
-                  <td className="tiny" style={{ maxWidth: 240 }}>
-                    {c.before ?? "—"} → {c.after ?? "—"}
-                  </td>
-                  <td className="st idle" style={{ fontSize: 10.5 }}>
-                    {c.operator}
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </Section>
+      <div className="tl reveal d3">
+        {rows.length === 0 ? (
+          <div className="empty">没有符合条件的记录。</div>
+        ) : (
+          days.map((d) => (
+            <div key={d.key}>
+              <div className="tl-day">{d.label} · {d.items.length} 条</div>
+              {d.items.map((c) => (
+                <div key={c.id} className={`tl-item ${c.severity === "major" ? "major" : ""}`}>
+                  <div className="tl-card">
+                    <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
+                      <div className="tl-title">{c.title}</div>
+                      <span className={`tag ${TYPE[c.type]?.tone ?? ""}`}>{TYPE[c.type]?.label ?? c.type}</span>
+                    </div>
+                    <div className="tl-meta">
+                      <span>{c.site?.name ?? "全站"}</span>
+                      <span>·</span>
+                      <span>{fmtDate(c.occurredAt, true)}</span>
+                      <span>·</span>
+                      <span>{c.operator}</span>
+                      {c.tags ? <span className="tag">{c.tags}</span> : null}
+                    </div>
+                    {c.why ? <div className="tl-why">{c.why}</div> : null}
+                    {(c.before || c.after) && (
+                      <div className="tl-ba">
+                        <span><b>改前</b> {c.before ?? "—"}</span>
+                        <span>→</span>
+                        <span><b>改后</b> {c.after ?? "—"}</span>
+                      </div>
+                    )}
+                    {c.impact ? <div className="tl-meta" style={{ marginTop: 6 }}>影响：{c.impact}</div> : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))
+        )}
+      </div>
 
-      <div className="footer">Harbor V0.5 · ChangeLog · POST /api/changes（需 x-harbor-token）· CLI tools/log-change.mjs</div>
+      <div className="footer">Harbor Control · ChangeLog · POST /api/changes · CLI tools/log-change.mjs</div>
     </main>
   );
 }

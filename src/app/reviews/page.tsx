@@ -1,27 +1,9 @@
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { Section, Strip, fmtDate } from "@/lib/ui";
+import { fmtDate } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
-
-async function setActionStatus(formData: FormData, status: "APPROVED" | "DROPPED") {
-  const id = String(formData.get("id") ?? "");
-  if (id) {
-    await prisma.reviewAction.update({ where: { id }, data: { status } });
-    revalidatePath("/reviews");
-  }
-}
-
-async function approveAction(formData: FormData) {
-  "use server";
-  await setActionStatus(formData, "APPROVED");
-}
-
-async function dropAction(formData: FormData) {
-  "use server";
-  await setActionStatus(formData, "DROPPED");
-}
 
 const METRIC_LABEL: Record<string, string> = {
   impressions: "曝光",
@@ -30,14 +12,32 @@ const METRIC_LABEL: Record<string, string> = {
   leads: "客资",
   revenue: "收入",
   conversion: "转化率",
+  ctr: "点击率",
 };
 
-const VERDICT_TONE: Record<string, string> = {
-  positive: "ok",
-  negative: "err",
-  neutral: "idle",
-  pending: "warn",
-};
+const KANBAN: { status: string; label: string }[] = [
+  { status: "PROPOSED", label: "建议" },
+  { status: "APPROVED", label: "已批准" },
+  { status: "EXECUTED", label: "已执行" },
+  { status: "VERIFIED", label: "已验证" },
+  { status: "DROPPED", label: "已废除" },
+];
+
+async function setActionStatus(formData: FormData, status: "APPROVED" | "DROPPED") {
+  const id = String(formData.get("id") ?? "");
+  if (id) {
+    await prisma.reviewAction.update({ where: { id }, data: { status } });
+    revalidatePath("/reviews");
+  }
+}
+async function approveAction(formData: FormData) {
+  "use server";
+  await setActionStatus(formData, "APPROVED");
+}
+async function dropAction(formData: FormData) {
+  "use server";
+  await setActionStatus(formData, "DROPPED");
+}
 
 export default async function ReviewsPage({ searchParams }: { searchParams: Promise<{ site?: string }> }) {
   const sp = await searchParams;
@@ -47,186 +47,130 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
       where: site ? { site: { slug: site } } : {},
       include: { site: true },
       orderBy: { observedAt: "desc" },
-      take: 100,
+      take: 30,
     }),
     prisma.reviewCycle.findMany({
       include: { site: true, actions: true },
       orderBy: { weekStart: "desc" },
-      take: 20,
+      take: 30,
     }),
     prisma.site.findMany({ orderBy: { slug: "asc" } }),
-    prisma.siteMetricDaily.findMany({
-      include: { site: true },
-      orderBy: { date: "desc" },
-      take: 40,
-    }),
+    prisma.siteMetricDaily.findMany({ include: { site: true }, orderBy: { date: "desc" }, take: 60 }),
   ]);
-  const latestMetrics = new Map<string, (typeof metrics)[number]>();
-  for (const m of metrics) {
-    if (!latestMetrics.has(m.siteId)) latestMetrics.set(m.siteId, m);
-  }
+
+  const latest = new Map<string, (typeof metrics)[number]>();
+  for (const m of metrics) if (!latest.has(m.siteId)) latest.set(m.siteId, m);
+  const maxImpr = Math.max(1, ...[...latest.values()].map((m) => m.impressions ?? 0));
+  const totalImpr = [...latest.values()].reduce((n, m) => n + (m.impressions ?? 0), 0);
+  const totalClicks = [...latest.values()].reduce((n, m) => n + (m.clicks ?? 0), 0);
+  const actions = cycles.flatMap((c) => c.actions.map((a) => ({ ...a, cycle: c, site: c.site })));
+  const pending = actions.filter((a) => a.status === "PROPOSED").length;
+  const verified = actions.filter((a) => a.status === "VERIFIED").length;
 
   return (
     <main className="container">
-      <div className="page-head">
+      <div className="page-head reveal d1">
         <div>
-          <div className="kicker">复盘 · 改动 → 数据 → 结论</div>
-          <h1>改了有没有用，用数据回答</h1>
+          <div className="kicker">复盘 · 数据 → 诊断 → 动作 → 效果</div>
+          <h1>改了有没有用，数据说了算</h1>
           <div className="page-sub">
-            每次内容/外链/技术改动都挂一条变更记录；复盘在观察日回填指标（GSC 曝光/点击/排名、客资、收入），形成「改动 → 效果」闭环。效果为负也要记录，不能只留成功的。
+            GSC 快照、周复盘周期、AI 建议动作与效果验证都在这一页。动作需要人批准，改完登记变更，两周后回填效果。
           </div>
         </div>
         <div className="head-actions">
-          <Link className="btn" href="/changes">
-            变更台账
-          </Link>
+          <Link className="btn" href="/changes">变更台账</Link>
+          <Link className="btn primary" href="/monitoring">监控渠道</Link>
         </div>
       </div>
 
-      <Strip
-        items={[
-          { num: effects.length, small: "条", label: "复盘效果" },
-          { num: effects.filter((e) => e.verdict === "positive").length, small: "条", label: "正向", tone: "" },
-          { num: effects.filter((e) => e.verdict === "negative").length, small: "条", label: "负向", tone: "err" },
-          { num: cycles.length, small: "个", label: "复盘周期" },
-        ]}
-      />
+      <div className="metric-cards reveal d2">
+        <div className="mcard"><div className="lab">GSC 曝光 · 7d</div><div className="val">{totalImpr.toLocaleString()}</div></div>
+        <div className="mcard"><div className="lab">GSC 点击 · 7d</div><div className="val">{totalClicks}</div></div>
+        <div className="mcard"><div className="lab">待批准动作</div><div className="val" style={{ color: pending ? "var(--signal)" : undefined }}>{pending}</div></div>
+        <div className="mcard"><div className="lab">已验证效果</div><div className="val">{verified}<small>/ {actions.length}</small></div></div>
+      </div>
 
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0 4px", fontSize: 11 }}>
-        <Link className="tag" href="/reviews">全部</Link>
+      <div className="filters reveal d2">
+        <Link className={`filter ${!site ? "on" : ""}`} href="/reviews">全部站点</Link>
         {sites.map((s) => (
-          <Link key={s.id} className={`tag ${site === s.slug ? "buoy" : ""}`} href={`/reviews?site=${s.slug}`}>
-            {s.name}
-          </Link>
+          <Link key={s.id} className={`filter ${site === s.slug ? "on" : ""}`} href={`/reviews?site=${s.slug}`}>{s.name}</Link>
         ))}
       </div>
 
-      <Section title="改动 → 效果" sub="观察日回填；两周内只判断方向" meta="最近 100 条">
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>观察日</th>
-              <th>站点</th>
-              <th>指标</th>
-              <th className="num">基线</th>
-              <th className="num">之后</th>
-              <th className="num">变化</th>
-              <th>结论</th>
-              <th>说明</th>
-            </tr>
-          </thead>
-          <tbody>
-            {effects.length === 0 ? (
-              <tr><td colSpan={8} className="empty">还没有复盘效果记录。</td></tr>
-            ) : effects.map((e) => (
-              <tr key={e.id}>
-                <td className="st idle" style={{ fontSize: 10.5 }}>{fmtDate(e.observedAt)}</td>
-                <td className="tiny">{e.site?.name ?? "—"}</td>
-                <td>{METRIC_LABEL[e.metric] ?? e.metric}</td>
-                <td className="num">{e.baseline?.toLocaleString() ?? "—"}</td>
-                <td className="num">{e.after?.toLocaleString() ?? "—"}</td>
-                <td className="num" style={{ color: (e.deltaPct ?? 0) >= 0 ? "var(--green)" : "var(--red)" }}>
-                  {e.deltaPct != null ? `${e.deltaPct > 0 ? "+" : ""}${e.deltaPct}%` : "—"}
-                </td>
-                <td><span className={`st ${VERDICT_TONE[e.verdict] ?? ""}`}><i />{e.verdict}</span></td>
-                <td className="tiny" style={{ maxWidth: 320 }}>{e.note ?? ""}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Section>
-
-      <Section title="GSC 快照（每站最近一次）" sub="真实 GSC 近 7 天：曝光 / 点击 / 点击率 / 均排" meta={`${latestMetrics.size} 站`}>
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>站点</th>
-              <th>快照日</th>
-              <th className="num">曝光</th>
-              <th className="num">点击</th>
-              <th className="num">点击率</th>
-              <th className="num">均排</th>
-              <th>来源</th>
-            </tr>
-          </thead>
-          <tbody>
+      <section className="section reveal d3">
+        <div className="section-head">
+          <h2>GSC 快照 <span className="sub">每站最近一次 · 条形按曝光相对宽度</span></h2>
+          <span className="section-meta">{latest.size}/{sites.length} 站有数据</span>
+        </div>
+        <div className="panel pad" style={{ marginTop: 10 }}>
+          <div className="gscbars">
             {sites.map((s) => {
-              const m = latestMetrics.get(s.id);
+              const m = latest.get(s.id);
               return (
-                <tr key={s.id}>
-                  <td className="tiny">{s.name}</td>
-                  <td className="tiny">{m ? fmtDate(m.date) : "—"}</td>
-                  <td className="num">{m?.impressions?.toLocaleString() ?? "—"}</td>
-                  <td className="num">{m?.clicks?.toLocaleString() ?? "—"}</td>
-                  <td className="num">{m?.ctr != null ? `${m.ctr}%` : "—"}</td>
-                  <td className="num">{m?.avgPosition ?? "—"}</td>
-                  <td className="tiny">{m?.source ?? "未同步"}</td>
-                </tr>
+                <div className="gscrow" key={s.id}>
+                  <span className="name">{s.name}</span>
+                  <div className="gsctrack"><span style={{ width: `${Math.max(2, ((m?.impressions ?? 0) / maxImpr) * 100)}%` }} /></div>
+                  <span className="num">{(m?.impressions ?? 0).toLocaleString()} 曝光</span>
+                  <span className="pos">{m?.clicks ?? 0} 点击</span>
+                </div>
               );
             })}
-          </tbody>
-        </table>
-      </Section>
+          </div>
+        </div>
+      </section>
 
-      <Section title="复盘周期" sub="每周三自动生成：数据包 → 诊断 → 最多 2 个动作" meta={`${cycles.length} 个`}>
-        {cycles.length === 0 ? (
-          <div className="empty">还没有 ReviewCycle；运行 <span className="code">node worker/review-pack.mjs</span> 或等周三 12:00。</div>
-        ) : (
-          <table className="ledger">
-            <thead><tr><th>周</th><th>站点</th><th>诊断</th><th>本周决策</th><th className="num">动作</th><th>验证日</th></tr></thead>
-            <tbody>
-              {cycles.map((c) => (
-                <tr key={c.id}>
-                  <td className="tiny">{fmtDate(c.weekStart)}</td>
-                  <td className="tiny">{c.site?.name}</td>
-                  <td className="tiny" style={{ maxWidth: 240 }}>{c.diagnosis ?? "—"}</td>
-                  <td className="tiny" style={{ maxWidth: 300 }}>{c.decision ?? "—"}</td>
-                  <td className="num">{c.actions.length}</td>
-                  <td className="tiny">{c.nextCheckAt ? fmtDate(c.nextCheckAt) : "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </Section>
-
-      <Section title="本周动作（AI 建议，待执行）" sub="PROPOSED：先批准再改站；改完登记 ChangeLog" meta={`${cycles.reduce((n, c) => n + c.actions.length, 0)} 条`}>
-        <table className="ledger">
-          <thead><tr><th>站点</th><th>动作</th><th>类型</th><th>假设 / 验证指标</th><th>验证日</th><th>状态</th><th>操作</th></tr></thead>
-          <tbody>
-            {cycles.flatMap((c) =>
-              c.actions.map((a) => (
-                <tr key={a.id}>
-                  <td className="tiny">{c.site?.name}</td>
-                  <td className="tiny">{a.title}</td>
-                  <td className="tiny">{a.kind}</td>
-                  <td className="tiny" style={{ maxWidth: 320 }}>{a.hypothesis ?? ""}{a.expectedMetric ? ` · ${a.expectedMetric}` : ""}</td>
-                  <td className="tiny">{a.verifyOn ? fmtDate(a.verifyOn) : "—"}</td>
-                  <td><span className={`tag ${a.status === "APPROVED" ? "" : a.status === "DROPPED" ? "err" : ""}`}>{a.status}</span></td>
-                  <td>
+      <section className="section reveal d3">
+        <div className="section-head">
+          <h2>动作看板 <span className="sub">批准 → 执行（写 ChangeLog）→ 两周后验证</span></h2>
+          <span className="section-meta">CLI: tools/review-action.mjs</span>
+        </div>
+        <div className="kanban">
+          {KANBAN.map((col) => {
+            const items = actions.filter((a) => a.status === col.status);
+            return (
+              <div className="kcol" key={col.status}>
+                <div className="kcol-head">{col.label}<span>{items.length}</span></div>
+                {items.map((a) => (
+                  <div className="acard" key={a.id}>
+                    <div className="t">{a.title}</div>
+                    <div className="m">{a.site?.name} · <span className="kind">{a.kind}</span>{a.expectedMetric ? ` · ${a.expectedMetric}` : ""}</div>
+                    {a.verifyOn ? <div className="m">验证 {fmtDate(a.verifyOn)}</div> : null}
                     {a.status === "PROPOSED" ? (
-                      <span style={{ display: "inline-flex", gap: 6 }}>
-                        <form action={approveAction}>
-                          <input type="hidden" name="id" value={a.id} />
-                          <button className="btn" type="submit">批准</button>
-                        </form>
-                        <form action={dropAction}>
-                          <input type="hidden" name="id" value={a.id} />
-                          <button className="btn" type="submit">废除</button>
-                        </form>
-                      </span>
-                    ) : (
-                      <span className="tiny">—</span>
-                    )}
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </Section>
+                      <div className="ops">
+                        <form action={approveAction}><input type="hidden" name="id" value={a.id} /><button className="btn" type="submit">批准</button></form>
+                        <form action={dropAction}><input type="hidden" name="id" value={a.id} /><button className="btn" type="submit">废除</button></form>
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+                {items.length === 0 ? <div className="empty" style={{ padding: "10px 0" }}>空</div> : null}
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
-      <div className="footer">Harbor V0.5 · ReviewEffect / ReviewCycle / ReviewAction · 周期由 daemon 每周三 12:00 生成；动作需人工批准</div>
+      <section className="section reveal d4">
+        <div className="section-head">
+          <h2>改动效果 <span className="sub">观察日回填；负向也保留</span></h2>
+          <span className="section-meta">{effects.length} 条</span>
+        </div>
+        <div className="effect-grid">
+          {effects.length === 0 ? <div className="empty">还没有效果记录。</div> : effects.map((e) => {
+            const up = (e.deltaPct ?? 0) >= 0;
+            return (
+              <div className="effect" key={e.id}>
+                <div className="site">{e.site?.name} · {fmtDate(e.observedAt)}</div>
+                <div className="metric">{METRIC_LABEL[e.metric] ?? e.metric} · {e.verdict}</div>
+                <div className={`delta ${up ? "up" : "down"}`}>{up ? "+" : ""}{e.deltaPct ?? 0}%</div>
+                <div className="note">{e.note ?? `${e.baseline ?? "—"} → ${e.after ?? "—"}`}</div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="footer">Harbor Control · ReviewCycle / ReviewAction / ReviewEffect · 周三 12:00 自动生成周期</div>
     </main>
   );
 }

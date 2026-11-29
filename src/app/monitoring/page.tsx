@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Section, Strip, fmtDate } from "@/lib/ui";
+import { fmtDate, timeAgo } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -7,150 +8,110 @@ export default async function MonitoringPage() {
   const [channels, rules, alerts] = await Promise.all([
     prisma.monitorChannel.findMany({ orderBy: { key: "asc" } }),
     prisma.monitorRule.findMany({ orderBy: { category: "asc" } }),
-    prisma.alert.findMany({ orderBy: { createdAt: "desc" }, take: 12 }),
+    prisma.alert.findMany({ orderBy: { createdAt: "desc" }, take: 14 }),
   ]);
   const byChannel = new Map(channels.map((c) => [c.id, c]));
+  const delivered = alerts.filter((a) => a.notifiedAt).length;
+  const pending = alerts.filter((a) => !a.notifiedAt).length;
 
   return (
     <main className="container">
-      <div className="page-head">
+      <div className="page-head reveal d1">
         <div>
-          <div className="kicker">监控 · 系统与功能</div>
-          <h1>告警分渠道，不混在一个群</h1>
+          <div className="kicker">监控 · 信号墙</div>
+          <h1>出事时，消息该到哪个群</h1>
           <div className="page-sub">
-            每个监控项只属于一个渠道；渠道 = 飞书群 + webhook 引用（只存 env 变量名，不存明文）。系统故障、部署回归、SEO、客资、日报各自独立。
+            6 个渠道、8 条规则。系统故障 / 外链 / SEO / 客资 / AI 任务 / 日报各自独立；每 15 分钟按规则路由，投递成功才标记已送达。
           </div>
+        </div>
+        <div className="head-actions">
+          <Link className="btn" href="/changes">变更台账</Link>
+          <Link className="btn primary" href="/governance">仓库治理</Link>
         </div>
       </div>
 
-      <Strip
-        items={[
-          { num: channels.length, small: "个", label: "告警渠道" },
-          { num: channels.filter((c) => c.enabled).length, small: "个", label: "已启用" },
-          { num: rules.length, small: "条", label: "监控规则" },
-          { num: rules.filter((r) => r.severity === "critical").length, small: "条", label: "严重级规则", tone: "err" },
-        ]}
-      />
+      <div className="metric-cards reveal d2">
+        <div className="mcard"><div className="lab">已启用渠道</div><div className="val">{channels.filter((c) => c.enabled).length}<small>/ {channels.length}</small></div></div>
+        <div className="mcard"><div className="lab">监控规则</div><div className="val">{rules.length}</div></div>
+        <div className="mcard"><div className="lab">已投递告警</div><div className="val">{delivered}</div></div>
+        <div className="mcard"><div className="lab">待路由</div><div className="val" style={{ color: pending ? "var(--signal)" : undefined }}>{pending}</div></div>
+      </div>
 
-      <Section title="渠道" sub="群 / webhook / 用途边界" meta="webhook 只显示末 6 位">
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>渠道</th>
-              <th>用途边界</th>
-              <th>webhook 引用</th>
-              <th>严重级别下限</th>
-              <th>规则数</th>
-              <th>状态</th>
-            </tr>
-          </thead>
-          <tbody>
-            {channels.map((c) => (
-              <tr key={c.id}>
-                <td>
-                  <div className="site-cell">
-                    <b>{c.name}</b>
-                    <span>{c.key}</span>
+      <section className="section reveal d3">
+        <div className="section-head">
+          <h2>渠道矩阵 <span className="sub">一个渠道 = 一个群 + 一个 webhook 引用</span></h2>
+          <span className="section-meta">webhook 只显示末 6 位</span>
+        </div>
+        <div className="chan-grid">
+          {channels.map((c) => {
+            const count = rules.filter((r) => r.channelId === c.id).length;
+            return (
+              <div className={`chan-card ${c.enabled ? "" : "off"}`} key={c.id}>
+                <div className="chan-top">
+                  <div>
+                    <div className="chan-name">{c.name.replace("Harbor · ", "")}</div>
+                    <div className="chan-purpose">{c.purpose ?? "—"}</div>
                   </div>
-                </td>
-                <td className="tiny" style={{ maxWidth: 300 }}>
-                  {c.purpose ?? "—"}
-                </td>
-                <td className="st idle" style={{ fontSize: 10.5 }}>
-                  {c.webhookRef ?? "—"}
-                  {c.webhookMask ? ` · …${c.webhookMask}` : ""}
-                </td>
-                <td className="tiny">{c.severityMin}</td>
-                <td className="num">{rules.filter((r) => r.channelId === c.id).length}</td>
-                <td>
-                  {c.enabled ? (
-                    <span className="st ok">
-                      <i />
-                      启用
-                    </span>
-                  ) : (
-                    <span className="st idle">
-                      <i />
-                      待建群
-                    </span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Section>
-
-      <Section title="监控项 → 渠道映射" sub="一个监控项只路由到一个渠道">
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>监控项</th>
-              <th>类别</th>
-              <th>站点</th>
-              <th>严重级别</th>
-              <th>渠道</th>
-              <th>触发条件</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rules.map((r) => (
-              <tr key={r.id}>
-                <td>
-                  <div className="site-cell">
-                    <b>{r.name}</b>
-                    <span>{r.key}</span>
+                  <div className="signal" aria-hidden>
+                    {[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ height: `${6 + i * 2}px`, animationPlayState: c.enabled ? "running" : "paused" }} />)}
                   </div>
-                </td>
-                <td className="tiny">{r.category}</td>
-                <td className="tiny">{r.siteId ?? "全部"}</td>
-                <td>
-                  <span className={`tag ${r.severity === "critical" ? "err" : r.severity === "warning" ? "buoy" : ""}`}>{r.severity}</span>
-                </td>
-                <td className="tiny">{byChannel.get(r.channelId)?.name ?? "—"}</td>
-                <td className="tiny" style={{ maxWidth: 260 }}>
-                  {r.condition ?? "—"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Section>
+                </div>
+                <div className="chan-foot">
+                  <span className="channel-key">{(c.webhookRef ?? "—").replace("FEISHU_WEBHOOK_", "")}{c.webhookMask ? ` · …${c.webhookMask}` : ""}</span>
+                  <span>{c.enabled ? `${count} 条规则` : "待接"}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
-      <Section title="最近告警投递" sub="Alert 是否已按规则送到对应群" meta={`${alerts.length} 条`}>
-        <table className="ledger">
-          <thead>
-            <tr>
-              <th>时间</th>
-              <th>级别</th>
-              <th>告警</th>
-              <th>渠道</th>
-              <th>投递</th>
-            </tr>
-          </thead>
-          <tbody>
-            {alerts.length === 0 ? (
-              <tr><td colSpan={5} className="empty">还没有告警。</td></tr>
-            ) : alerts.map((a) => (
-              <tr key={a.id}>
-                <td className="st idle" style={{ fontSize: 10.5 }}>{fmtDate(a.createdAt, true)}</td>
-                <td><span className={`tag ${a.severity === "CRITICAL" ? "err" : a.severity === "WARNING" ? "buoy" : ""}`}>{a.severity}</span></td>
-                <td className="tiny">{a.title}</td>
-                <td className="tiny">{a.channel ?? "—"}</td>
-                <td>
-                  {a.notifiedAt ? (
-                    <span className="st ok"><i />已投递</span>
-                  ) : (
-                    <span className="st warn"><i />待路由</span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Section>
+      <section className="section reveal d3">
+        <div className="section-head">
+          <h2>规则路由 <span className="sub">类别 → 严重级别 → 渠道</span></h2>
+          <span className="section-meta">{rules.length} 条</span>
+        </div>
+        <div className="panel pad" style={{ marginTop: 10 }}>
+          <table className="ledger">
+            <thead><tr><th>监控项</th><th>类别</th><th>严重级别</th><th>渠道</th><th>触发条件</th></tr></thead>
+            <tbody>
+              {rules.map((r) => (
+                <tr key={r.id}>
+                  <td className="tiny">{r.name}</td>
+                  <td className="tiny">{r.category}</td>
+                  <td><span className={`tag ${r.severity === "critical" ? "err" : r.severity === "warning" ? "buoy" : ""}`}>{r.severity}</span></td>
+                  <td className="tiny">{byChannel.get(r.channelId)?.name.replace("Harbor · ", "") ?? "—"}</td>
+                  <td className="tiny">{r.condition ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      <div className="footer">Harbor V0.5 · MonitorChannel / MonitorRule / Alert · 告警由 daemon 每 15 分钟按规则路由；未配置 webhook 的渠道回退到系统群</div>
+      <section className="section reveal d4">
+        <div className="section-head">
+          <h2>最近投递 <span className="sub">Alert.channel / notifiedAt</span></h2>
+          <span className="section-meta">{alerts.length} 条</span>
+        </div>
+        <div className="panel pad" style={{ marginTop: 10 }}>
+          <ul className="feed">
+            {alerts.length === 0 ? <div className="empty">还没有告警。</div> : alerts.map((a) => (
+              <li key={a.id}>
+                <span className={`feed-dot ${a.severity === "CRITICAL" ? "err" : a.notifiedAt ? "" : "warn"}`} />
+                <div>
+                  <div className="feed-title">{a.title}</div>
+                  <div className="feed-meta">
+                    {fmtDate(a.createdAt, true)} · {a.source} · 渠道 {a.channel ?? "—"} · {a.notifiedAt ? "已投递" : "待路由"}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="footer">Harbor Control · MonitorChannel / MonitorRule / Alert · daemon 每 15 分钟路由</div>
     </main>
   );
 }

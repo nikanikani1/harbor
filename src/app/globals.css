@@ -309,3 +309,108 @@ a.row-link { text-decoration: none; }
   .kpi-grid, .fleet, .bottom-grid { grid-template-columns: 1fr 1fr; }
   .nav-inner { padding: 0 12px; }
 }
+
+/* =====================================================================
+   Page-specific: filters / timeline / kanban / signal wall / gsc bars
+   ===================================================================== */
+.filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 6px; }
+.filter {
+  border: 1px solid var(--line); background: rgba(255,255,255,.7); color: var(--ink-2);
+  border-radius: 99px; padding: 4px 11px; font-size: 11px; text-decoration: none;
+  transition: all .15s ease;
+}
+.filter:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+.filter.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.tl { position: relative; margin-top: 6px; padding-left: 18px; }
+.tl::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 1px; background: linear-gradient(var(--line), transparent); }
+.tl-day { font-size: 10.5px; color: var(--faint); letter-spacing: .08em; margin: 18px 0 8px; font-family: var(--font-num); }
+.tl-item { position: relative; margin-bottom: 10px; }
+.tl-item::before {
+  content: ""; position: absolute; left: -18px; top: 12px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--panel); border: 2px solid var(--teal); box-shadow: 0 0 0 3px rgba(11,110,110,.08);
+}
+.tl-item.major::before { border-color: var(--signal); box-shadow: 0 0 0 3px rgba(240,83,45,.09); }
+.tl-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px;
+  box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease;
+}
+.tl-card:hover { transform: translateX(2px); box-shadow: var(--shadow-lift); }
+.tl-title { font-size: 12.5px; font-weight: 700; line-height: 1.4; }
+.tl-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 5px; font-size: 10.5px; color: var(--faint); }
+.tl-why { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.tl-ba { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 7px; font-size: 10.5px; }
+.tl-ba b { font-weight: 600; color: var(--ink-2); }
+
+.gscbars { display: grid; gap: 9px; margin-top: 6px; }
+.gscrow { display: grid; grid-template-columns: 92px 1fr 58px 52px; gap: 10px; align-items: center; font-size: 11px; }
+.gscrow .name { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gsctrack { height: 8px; background: #e6efed; border-radius: 99px; overflow: hidden; }
+.gsctrack span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--sea)); transform-origin: left; animation: grow-x .9s cubic-bezier(.22,1,.36,1) both; }
+.gscrow .num { font-family: var(--font-num); text-align: right; color: var(--ink-2); }
+.gscrow .pos { font-family: var(--font-num); color: var(--faint); text-align: right; }
+
+.metric-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.mcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 15px; box-shadow: var(--shadow); }
+.mcard .lab { font-size: 10.5px; color: var(--muted); }
+.mcard .val { font-family: var(--font-num); font-size: 28px; letter-spacing: -.02em; line-height: 1.1; margin-top: 3px; }
+.mcard .val small { font-size: 11px; color: var(--faint); font-family: var(--font-sans); margin-left: 4px; }
+
+.effect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; }
+.effect { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.effect::after { content: ""; position: absolute; right: -20px; bottom: -30px; width: 80px; height: 80px; border-radius: 50%; border: 1px solid rgba(11,110,110,.1); }
+.effect .site { font-size: 10.5px; color: var(--faint); }
+.effect .metric { font-size: 12px; font-weight: 700; margin-top: 2px; }
+.effect .delta { font-family: var(--font-num); font-size: 26px; letter-spacing: -.02em; margin-top: 4px; }
+.effect .delta.up { color: var(--green); } .effect .delta.down { color: var(--red); }
+.effect .note { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+
+.kanban { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 8px; }
+.kcol { background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-height: 120px; }
+.kcol-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: var(--ink-2); margin-bottom: 8px; }
+.kcol-head span { font-family: var(--font-num); background: #e6efed; border-radius: 99px; padding: 0 7px; font-weight: 600; }
+.acard { background: #fff; border: 1px solid var(--line-2); border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(10,31,39,.04); }
+.acard .t { font-size: 11.5px; font-weight: 600; line-height: 1.35; }
+.acard .m { font-size: 10px; color: var(--faint); margin-top: 3px; }
+.acard .ops { display: flex; gap: 5px; margin-top: 7px; }
+.acard .ops .btn { padding: 3px 8px; font-size: 10.5px; }
+.acard .kind { font-family: var(--font-mono); font-size: 9.5px; color: var(--teal); }
+
+.chan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; }
+.chan-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.chan-card.off { opacity: .72; }
+.chan-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.chan-name { font-size: 12.5px; font-weight: 700; }
+.chan-purpose { font-size: 10.5px; color: var(--muted); margin-top: 4px; min-height: 30px; }
+.chan-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 10px; color: var(--faint); }
+.signal { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+.signal i { width: 3px; background: var(--teal); border-radius: 2px; opacity: .85; animation: pulsebar 2.4s ease-in-out infinite; }
+.signal i:nth-child(2){animation-delay:.2s}.signal i:nth-child(3){animation-delay:.4s}.signal i:nth-child(4){animation-delay:.6s}.signal i:nth-child(5){animation-delay:.8s}
+@keyframes pulsebar { 0%,100%{transform:scaleY(.45)} 50%{transform:scaleY(1)} }
+
+.dossier { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-top: 18px; }
+.dossier-main { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+.dossier-title { font-size: 30px; letter-spacing: -.03em; margin: 4px 0 2px; }
+.dossier-sub { font-size: 11.5px; color: var(--muted); }
+.dossier-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.dossier-stats { display: flex; gap: 24px; margin-top: 16px; }
+.dossier-stat b { display: block; font-family: var(--font-num); font-size: 24px; line-height: 1; }
+.dossier-stat span { font-size: 10px; color: var(--faint); }
+.dossier-side { background: linear-gradient(160deg, #0b2530, #071a20); color: #dff2ee; border-radius: 12px; padding: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.dossier-side::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border: 1px solid rgba(127,224,214,.22); border-radius: 50%; }
+.dossier-side .k { color: #7fb8b2; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.dossier-side .v { font-size: 12px; margin: 3px 0 10px; line-height: 1.45; }
+.dossier-side a { color: #9fe0d3; }
+
+@media (max-width: 1080px) {
+  .metric-cards { grid-template-columns: 1fr 1fr; }
+  .effect-grid, .chan-grid { grid-template-columns: 1fr 1fr; }
+  .kanban { grid-template-columns: repeat(3, 1fr); }
+  .dossier { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .effect-grid, .chan-grid, .metric-cards { grid-template-columns: 1fr; }
+  .kanban { grid-template-columns: 1fr; }
+  .gscrow { grid-template-columns: 78px 1fr 48px; }
+  .gscrow .pos { display: none; }
+}

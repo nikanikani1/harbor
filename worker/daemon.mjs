@@ -27,6 +27,7 @@ const RUNNERS = {
   standards_check: { file: "worker/standards-check.mjs", args: [], selfRecorded: false },
   alert_dispatch: { file: "worker/alert-router.mjs", args: [], selfRecorded: false },
   review_pack: { file: "worker/review-pack.mjs", args: [], selfRecorded: false },
+  db_backup: { file: "worker/backup-db.mjs", args: [], selfRecorded: false },
 };
 
 let running = false;
