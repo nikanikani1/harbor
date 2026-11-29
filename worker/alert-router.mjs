@@ -24,14 +24,23 @@ const CATEGORY_BY_SOURCE = {
   lead_sla: "lead",
   domain_expiry: "uptime",
   kill_rule: "security",
+  seo_weekly: "seo",
+  report_daily: "report",
 };
 
 const SEVERITY_ICON = { CRITICAL: "🔴", WARNING: "🟠", INFO: "🔵" };
 
 async function resolveChannel(source, siteId) {
   const category = CATEGORY_BY_SOURCE[source] ?? "system";
-  const rules = await prisma.monitorRule.findMany({ where: { category }, orderBy: { severity: "asc" } });
-  const rule = rules.find((r) => !r.siteId || r.siteId === siteId) ?? rules[0] ?? null;
+  const rank = { critical: 0, warning: 1, info: 2 };
+  const rules = await prisma.monitorRule.findMany({ where: { category, enabled: true } });
+  rules.sort((a, b) => {
+    const siteA = a.siteId === siteId ? 0 : a.siteId ? 2 : 1;
+    const siteB = b.siteId === siteId ? 0 : b.siteId ? 2 : 1;
+    if (siteA !== siteB) return siteA - siteB;
+    return (rank[a.severity] ?? 3) - (rank[b.severity] ?? 3);
+  });
+  const rule = rules[0] ?? null;
   if (!rule) return { category, channel: null, envName: null };
   const channel = await prisma.monitorChannel.findUnique({ where: { id: rule.channelId } });
   return { category, channel, envName: channel?.webhookRef ?? null };

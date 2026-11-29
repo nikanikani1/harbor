@@ -1730,50 +1730,50 @@
       "name": "每日外链报告",
       "purpose": "外链投放日报、审核队列积压（P2/P3）",
       "webhookRef": "FEISHU_WEBHOOK_LINK",
-      "webhookMask": null,
+      "webhookMask": "16af06",
       "severityMin": "info",
-      "enabled": false,
-      "notes": "G2 机器人已在发卡，webhook 未登记到本机配置"
+      "enabled": true,
+      "notes": "webhook 已配置（2026-11-29，用户提供）"
     },
     {
       "key": "seo",
       "name": "SEO 与收录日报",
       "purpose": "GSC 收录巡检、SEO 7 日卡、sitemap/robots 变更（P2）",
       "webhookRef": "FEISHU_WEBHOOK_SEO",
-      "webhookMask": null,
+      "webhookMask": "6592b0",
       "severityMin": "info",
-      "enabled": false,
-      "notes": "待新建群 + 机器人"
+      "enabled": true,
+      "notes": "webhook 已配置（2026-11-29，用户提供）"
     },
     {
       "key": "lead",
       "name": "客资与商业线索",
       "purpose": "表单/邮箱客资、5 分钟 SLA 超时、外联邮件、Waffo 订单/退款异常（P1）",
-      "webhookRef": "file:sites/_ops/patrol/.feishu-webhook",
+      "webhookRef": "FEISHU_WEBHOOK_LEAD",
       "webhookMask": "901c25",
       "severityMin": "warning",
       "enabled": true,
-      "notes": "G3 原「香港客资站邮箱巡检」改名；客资/外联专用，勿与系统告警混用"
+      "notes": "webhook 已配置（2026-11-29，用户提供）"
     },
     {
       "key": "task",
       "name": "AI 任务运行",
       "purpose": "dsh/paid-tools monitor 等 AI 任务完成/失败、批处理队列异常（P2）",
       "webhookRef": "FEISHU_WEBHOOK_TASK",
-      "webhookMask": null,
+      "webhookMask": "5eb296",
       "severityMin": "info",
-      "enabled": false,
-      "notes": "由「dsh 任务完成通知群」改名或沿用；webhook 待登记"
+      "enabled": true,
+      "notes": "webhook 已配置（2026-11-29，用户提供）"
     },
     {
       "key": "report",
       "name": "运营日报周报",
       "purpose": "每日运营总览、每周复盘汇总（P3）",
       "webhookRef": "FEISHU_WEBHOOK_REPORT",
-      "webhookMask": null,
+      "webhookMask": "bd7527",
       "severityMin": "info",
-      "enabled": false,
-      "notes": "待新建群 + 机器人"
+      "enabled": true,
+      "notes": "webhook 已配置（2026-11-29，用户提供）"
     }
   ],
   "monitorRules": [
@@ -1857,7 +1857,7 @@
     {
       "key": "report.daily",
       "name": "每日运营摘要",
-      "category": "task",
+      "category": "report",
       "site": null,
       "severity": "info",
       "channel": "report",
