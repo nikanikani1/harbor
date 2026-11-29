@@ -20,6 +20,7 @@ for (const c of channels) {
     status = res.status;
   } catch {}
   const reachable = status > 0 && status < 500;
+  if (status === 0) { console.log('[probe] ' + c.key + ' network unclear, skip alert'); continue; }
   if (reachable) ok += 1;
   else {
     bad += 1;
