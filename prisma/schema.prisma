@@ -894,3 +894,19 @@ model BacklinkSnapshot {
   @@unique([siteId, date])
   @@index([siteId, date])
 }
+
+// 立项入口：用户只给想法；域名为 AI 建议、用户购买后回填
+model SiteIntake {
+  id               String   @id @default(cuid())
+  idea             String
+  audience         String?
+  problem          String?
+  revenuePath      String?
+  exitPlan         String?
+  suggestedDomains String?
+  chosenDomain     String?
+  status           String   @default("IDEA") // IDEA / DOMAIN_PENDING / DOMAIN_READY / BUILDING / LIVE
+  siteId           String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
