@@ -46,7 +46,17 @@ async function notify(text) {
 
 const hard = [];
 let local = await fetchStatus("http://127.0.0.1:4400/api/health");
-if (local !== 200) {
+let health = null;
+try {
+  const r = await fetch("http://127.0.0.1:4400/api/health", { signal: AbortSignal.timeout(10000) });
+  health = await r.json();
+} catch {}
+if (local === 503 && health?.checks?.daemon && !health.checks.daemon.ok) {
+  hard.push("daemon_down");
+  start("run-worker.vbs");
+  await new Promise((r) => setTimeout(r, 8000));
+}
+if (local === 0) {
   hard.push(`local=${local}`);
   start("run-web.vbs");
   await new Promise((r) => setTimeout(r, 10000));
@@ -80,6 +90,13 @@ if (hardFail) {
   if (state.lastAlertAt === 0 || Date.now() - state.lastAlertAt > 3600000) shouldAlert = true;
   reason = `hard: ${hard.join("; ") || `local=${local} proxy=${proxy}`}`;
 } else if (state.publicFails >= 3) {
+  if (Date.now() - (state.lastTunnelRestart || 0) > 1800000) {
+    try { execFileSync("taskkill", ["/IM", "cloudflared.exe", "/F"], { stdio: "ignore" }); } catch {}
+    start("run-tunnel.vbs");
+    state.lastTunnelRestart = Date.now();
+    hard.push("tunnel_restarted");
+    await new Promise((r) => setTimeout(r, 10000));
+  }
   if (state.mode !== "PUBLIC_DEGRADED" || Date.now() - state.lastAlertAt > 6 * 3600000) shouldAlert = true;
   state.mode = "PUBLIC_DEGRADED";
   reason = `public down x${state.publicFails} (local/proxy OK)`;
