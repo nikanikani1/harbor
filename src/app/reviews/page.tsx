@@ -1,8 +1,27 @@
 import Link from "next/link";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { Section, Strip, fmtDate } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
+
+async function setActionStatus(formData: FormData, status: "APPROVED" | "DROPPED") {
+  const id = String(formData.get("id") ?? "");
+  if (id) {
+    await prisma.reviewAction.update({ where: { id }, data: { status } });
+    revalidatePath("/reviews");
+  }
+}
+
+async function approveAction(formData: FormData) {
+  "use server";
+  await setActionStatus(formData, "APPROVED");
+}
+
+async function dropAction(formData: FormData) {
+  "use server";
+  await setActionStatus(formData, "DROPPED");
+}
 
 const METRIC_LABEL: Record<string, string> = {
   impressions: "曝光",
@@ -173,7 +192,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
 
       <Section title="本周动作（AI 建议，待执行）" sub="PROPOSED：先批准再改站；改完登记 ChangeLog" meta={`${cycles.reduce((n, c) => n + c.actions.length, 0)} 条`}>
         <table className="ledger">
-          <thead><tr><th>站点</th><th>动作</th><th>类型</th><th>假设 / 验证指标</th><th>验证日</th><th>状态</th></tr></thead>
+          <thead><tr><th>站点</th><th>动作</th><th>类型</th><th>假设 / 验证指标</th><th>验证日</th><th>状态</th><th>操作</th></tr></thead>
           <tbody>
             {cycles.flatMap((c) =>
               c.actions.map((a) => (
@@ -183,7 +202,23 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
                   <td className="tiny">{a.kind}</td>
                   <td className="tiny" style={{ maxWidth: 320 }}>{a.hypothesis ?? ""}{a.expectedMetric ? ` · ${a.expectedMetric}` : ""}</td>
                   <td className="tiny">{a.verifyOn ? fmtDate(a.verifyOn) : "—"}</td>
-                  <td><span className="tag">{a.status}</span></td>
+                  <td><span className={`tag ${a.status === "APPROVED" ? "" : a.status === "DROPPED" ? "err" : ""}`}>{a.status}</span></td>
+                  <td>
+                    {a.status === "PROPOSED" ? (
+                      <span style={{ display: "inline-flex", gap: 6 }}>
+                        <form action={approveAction}>
+                          <input type="hidden" name="id" value={a.id} />
+                          <button className="btn" type="submit">批准</button>
+                        </form>
+                        <form action={dropAction}>
+                          <input type="hidden" name="id" value={a.id} />
+                          <button className="btn" type="submit">废除</button>
+                        </form>
+                      </span>
+                    ) : (
+                      <span className="tiny">—</span>
+                    )}
+                  </td>
                 </tr>
               ))
             )}

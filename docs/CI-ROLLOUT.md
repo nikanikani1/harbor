@@ -175,7 +175,7 @@ contract-site  main   5196901f648f2055d36d19785c3496ba0b753644
 
 > Your rules won't be enforced on this private repository until you move to a GitHub Team or Enterprise organization account.
 
-结论：**当前私有仓库 + GitHub Free 下，branch protection / required status checks 不会生效**。可选方案：
+结论：**当前私有仓库 + GitHub Free 下，branch protection / required status checks 不会生效**。用户已决定 **保持 Free、不升级**；CI 继续作为信号（不阻断），分支保护不启用。可选方案（备查）：
 1. 升级 GitHub Team（约 $4/user/月）——最省事，规则立刻生效；
 2. 仓库转 Public——免费可用，但会暴露代码与历史（含早期提交里的邮箱等），不推荐；
 3. 保留 Free：用「本地 pre-push 脚本 + Harbor 部署前检查」替代强制门禁（当前 CI 仍会跑，只是不阻断 push）。
