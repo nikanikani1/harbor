@@ -1,0 +1,75 @@
+{
+ "at": "2026-11-29T04:44:04.648Z",
+ "sites": {
+  "yuezi": {
+   "domain": "yuezi.hk",
+   "referringDomains": null,
+   "backlinks": null,
+   "authorityScore": null,
+   "error": "no_data"
+  },
+  "fitout": {
+   "domain": "fitout.hk",
+   "referringDomains": 3,
+   "backlinks": 4,
+   "authorityScore": 0,
+   "error": null
+  },
+  "encodekit": {
+   "domain": "base64kit.com",
+   "referringDomains": 2120,
+   "backlinks": 2574,
+   "authorityScore": 2,
+   "error": null
+  },
+  "xmlformatter": {
+   "domain": "prettyxml.com",
+   "referringDomains": 97,
+   "backlinks": 119,
+   "authorityScore": 2,
+   "error": null
+  },
+  "tidytcontracts": {
+   "domain": "tidycontracts.com",
+   "referringDomains": 279,
+   "backlinks": 439,
+   "authorityScore": 2,
+   "error": null
+  },
+  "headshotsnap": {
+   "domain": "headshotsnap.com",
+   "referringDomains": 2613,
+   "backlinks": 2945,
+   "authorityScore": 2,
+   "error": null
+  },
+  "stemextractor": {
+   "domain": "stemextractor.com",
+   "referringDomains": 119,
+   "backlinks": 175,
+   "authorityScore": 0,
+   "error": null
+  },
+  "huemirror": {
+   "domain": "gethuemirror.com",
+   "referringDomains": 0,
+   "backlinks": 0,
+   "authorityScore": null,
+   "error": null
+  },
+  "yardcanvas": {
+   "domain": "getyardcanvas.com",
+   "referringDomains": 0,
+   "backlinks": 0,
+   "authorityScore": null,
+   "error": null
+  },
+  "movescope": {
+   "domain": "moverscope.com",
+   "referringDomains": 0,
+   "backlinks": 0,
+   "authorityScore": null,
+   "error": null
+  }
+ }
+}

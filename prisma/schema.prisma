@@ -86,6 +86,7 @@ model Site {
   decisions     DecisionLog[]
   regressionRuns RegressionRun[]
   keywordIdeas  KeywordIdea[]
+  backlinkSnapshots BacklinkSnapshot[]
 
   @@index([status, archetype])
 }
@@ -876,4 +877,20 @@ model StandardCheck {
 
   @@index([repo, checkedAt])
   @@index([standardKey, checkedAt])
+}
+
+// Semrush 反链快照：验证外链资产是否真的带来引荐域名
+model BacklinkSnapshot {
+  id               String   @id @default(cuid())
+  siteId           String
+  site             Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  date             DateTime
+  referringDomains Int?
+  backlinks        Int?
+  authorityScore   Int?
+  source           String   @default("semrush")
+  createdAt        DateTime @default(now())
+
+  @@unique([siteId, date])
+  @@index([siteId, date])
 }
