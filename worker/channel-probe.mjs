@@ -12,7 +12,7 @@ const prisma = new PrismaClient();
 const channels = await prisma.monitorChannel.findMany({ where: { enabled: true } });
 let ok = 0, bad = 0;
 for (const c of channels) {
-  const url = c.webhookRef ? process.env[c.webhookRef] : null;
+  const url = c.webhookRef ? (process.env[c.webhookRef] || "").trim() : null;
   if (!url) continue;
   let status = 0;
   try {
