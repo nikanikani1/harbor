@@ -1,0 +1,108 @@
+{
+  "at": "2026-11-29T03:31:53.072Z",
+  "base": "http://127.0.0.1:4400",
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "GET /",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /sites",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /sites/yuezi",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /changes",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /reviews",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /monitoring",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /governance",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /assets",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /tasks",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /api/changes",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /api/ci/regression",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "POST /api/ci/regression 无 token 拒绝",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "name": "POST /api/reviews/actions 参数校验",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "name": "站点数 = 10",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "站点档案完整",
+      "ok": true,
+      "detail": "10/10"
+    },
+    {
+      "name": "监控渠道 = 6",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "监控规则 = 8",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "变更台账可读",
+      "ok": true,
+      "detail": "34 条"
+    },
+    {
+      "name": "daemon 心跳 < 3 分钟",
+      "ok": true,
+      "detail": "7s ago"
+    },
+    {
+      "name": "数据库备份 < 26 小时",
+      "ok": true,
+      "detail": "dev-2026-11-29-11-07-56.db（0h 前）"
+    }
+  ]
+}

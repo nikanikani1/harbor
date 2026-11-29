@@ -28,6 +28,7 @@ const RUNNERS = {
   alert_dispatch: { file: "worker/alert-router.mjs", args: [], selfRecorded: false },
   review_pack: { file: "worker/review-pack.mjs", args: [], selfRecorded: false },
   db_backup: { file: "worker/backup-db.mjs", args: [], selfRecorded: false },
+  harbor_selftest: { file: "worker/harbor-check.mjs", args: [], selfRecorded: false },
 };
 
 let running = false;

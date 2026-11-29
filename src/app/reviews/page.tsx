@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { fmtDate } from "@/lib/ui";
 
@@ -22,22 +21,6 @@ const KANBAN: { status: string; label: string }[] = [
   { status: "VERIFIED", label: "已验证" },
   { status: "DROPPED", label: "已废除" },
 ];
-
-async function setActionStatus(formData: FormData, status: "APPROVED" | "DROPPED") {
-  const id = String(formData.get("id") ?? "");
-  if (id) {
-    await prisma.reviewAction.update({ where: { id }, data: { status } });
-    revalidatePath("/reviews");
-  }
-}
-async function approveAction(formData: FormData) {
-  "use server";
-  await setActionStatus(formData, "APPROVED");
-}
-async function dropAction(formData: FormData) {
-  "use server";
-  await setActionStatus(formData, "DROPPED");
-}
 
 export default async function ReviewsPage({ searchParams }: { searchParams: Promise<{ site?: string }> }) {
   const sp = await searchParams;
@@ -137,8 +120,16 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
                     {a.verifyOn ? <div className="m">验证 {fmtDate(a.verifyOn)}</div> : null}
                     {a.status === "PROPOSED" ? (
                       <div className="ops">
-                        <form action={approveAction}><input type="hidden" name="id" value={a.id} /><button className="btn" type="submit">批准</button></form>
-                        <form action={dropAction}><input type="hidden" name="id" value={a.id} /><button className="btn" type="submit">废除</button></form>
+                        <form method="post" action="/api/reviews/actions">
+                          <input type="hidden" name="id" value={a.id} />
+                          <input type="hidden" name="op" value="approve" />
+                          <button className="btn" type="submit">批准</button>
+                        </form>
+                        <form method="post" action="/api/reviews/actions">
+                          <input type="hidden" name="id" value={a.id} />
+                          <input type="hidden" name="op" value="drop" />
+                          <button className="btn" type="submit">废除</button>
+                        </form>
                       </div>
                     ) : null}
                   </div>

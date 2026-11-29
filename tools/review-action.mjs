@@ -75,7 +75,12 @@ async function execute() {
   need(["APPROVED", "PROPOSED"].includes(a.status), `状态 ${a.status} 不能 execute`);
   const title = args["change-title"] ?? `执行复盘动作：${a.title}`;
   const why = args["change-why"] ?? a.hypothesis ?? "周复盘动作";
-  if (dry) return console.log(`[dry] execute ${a.id} -> ChangeLog "${title}"`);
+  const latest = await prisma.siteMetricDaily.findFirst({ where: { siteId: a.siteId }, orderBy: { date: "desc" } });
+  const metric = a.expectedMetric === "avgPosition" ? "avgPosition" : (a.expectedMetric ?? "impressions");
+  const baseline = latest
+    ? { metric, value: latest[metric] ?? null, date: latest.date.toISOString().slice(0, 10) }
+    : null;
+  if (dry) return console.log(`[dry] execute ${a.id} -> ChangeLog "${title}" baseline=${JSON.stringify(baseline)}`);
   const change = await prisma.changeLog.create({
     data: {
       siteId: a.siteId,
@@ -92,16 +97,28 @@ async function execute() {
   });
   await prisma.reviewAction.update({
     where: { id: a.id },
-    data: { status: "EXECUTED", deployedAt: new Date(), changeLogId: change.id },
+    data: {
+      status: "EXECUTED",
+      deployedAt: new Date(),
+      changeLogId: change.id,
+      resultJson: JSON.stringify({ baseline, deployedAt: new Date().toISOString(), observationDays: 14 }),
+    },
   });
-  console.log(`executed: ${a.id} -> ChangeLog ${change.id}`);
+  console.log(`executed: ${a.id} -> ChangeLog ${change.id}；基线 ${JSON.stringify(baseline)}；观察期 14 天`);
 }
 
 async function verify() {
   need(args.id, "缺少 --id");
   const a = await get(args.id);
   need(a.status === "EXECUTED", `状态 ${a.status} 不能 verify（先 execute）`);
-  const baseline = JSON.parse(a.cycle.summaryJson ?? "null") ?? {};
+  const saved = JSON.parse(a.resultJson ?? "null") ?? {};
+  const deployedAt = saved.deployedAt ?? a.deployedAt ?? null;
+  const days = deployedAt ? Math.floor((Date.now() - new Date(deployedAt).getTime()) / 86400000) : 0;
+  if (!args.force && days < 14) {
+    console.error(`观察期未满：${days}/14 天。等数据稳定后再验证；确需提前验证加 --force。`);
+    process.exit(1);
+  }
+  const baseline = saved.baseline ?? JSON.parse(a.cycle.summaryJson ?? "null") ?? {};
   const latest = await prisma.siteMetricDaily.findFirst({
     where: { siteId: a.siteId },
     orderBy: { date: "desc" },
@@ -113,7 +130,9 @@ async function verify() {
     ctr: ["ctr", baseline.ctr, latest.ctr],
     avgPosition: ["position", baseline.avgPosition, latest.avgPosition],
   };
-  const [metric, base, after] = metricMap[a.expectedMetric] ?? metricMap.impressions;
+  const [metric, base, after] = baseline.metric && baseline.value != null
+    ? [baseline.metric, baseline.value, latest[baseline.metric] ?? null]
+    : metricMap[a.expectedMetric] ?? metricMap.impressions;
   const deltaPct = base && after != null ? Math.round(((after - base) / base) * 1000) / 10 : null;
   const verdict = deltaPct == null ? "pending" : metric === "position" ? (deltaPct < 0 ? "positive" : "neutral") : deltaPct > 0 ? "positive" : deltaPct < 0 ? "negative" : "neutral";
   if (dry) return console.log(`[dry] verify ${a.id} ${metric}: ${base} -> ${after} (${deltaPct}%) ${verdict}`);

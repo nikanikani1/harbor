@@ -131,7 +131,7 @@
       "name": "TidyContracts",
       "nameZh": "合同风险检查",
       "archetype": "PAID_TOOL",
-      "status": "PAUSED",
+      "status": "LIVE",
       "primaryDomain": "tidycontracts.com",
       "codebase": "contract-site",
       "repoPath": "D:\\ai-workspace\\contract-site",
@@ -734,6 +734,18 @@
       "maxRetries": 1,
       "notifyPolicy": "on_failure",
       "params": "{\"keep\":30}"
+    },
+    {
+      "key": "harbor_selftest",
+      "name": "Harbor 功能自检",
+      "kind": "harbor_selftest",
+      "schedule": "30 7 * * *",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 180,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{}"
     }
   ],
   "buyers": [
@@ -1009,7 +1021,7 @@
       "revenuePath": "Waffo 订阅",
       "exitPlan": "卖给法律科技/合同模板平台",
       "principles": "不提供法律意见、仅风险提示",
-      "currentStage": "暂停维护，仅保留外链曝光；Worker route 已接管"
+      "currentStage": "在线运行（Worker route 接管）；内容/功能暂停迭代，仅保留外链与收录"
     },
     {
       "site": "movescope",
