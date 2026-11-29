@@ -23,7 +23,7 @@ const TICK_MS = 20000;
 const HEARTBEAT_MS = 30000;
 const RUNNERS = {
   http_check: { file: "worker/check.mjs", args: [], selfRecorded: true },
-  regression: { file: "worker/regression.mjs", args: ["--json"], selfRecorded: false },
+  regression: { file: "worker/regression-task.mjs", args: [], selfRecorded: false },
   gsc_pull: { file: "worker/gsc-task.mjs", args: [], selfRecorded: false },
   standards_check: { file: "worker/standards-check.mjs", args: [], selfRecorded: false },
   alert_dispatch: { file: "worker/alert-router.mjs", args: [], selfRecorded: false },
@@ -35,6 +35,7 @@ const RUNNERS = {
   review_dispatch: { file: "worker/review-dispatch.mjs", args: [], selfRecorded: false },
   daily_audit: { file: "worker/daily-audit.mjs", args: [], selfRecorded: false },
   backup_verify: { file: "worker/backup-verify.mjs", args: [], selfRecorded: false },
+  channel_probe: { file: "worker/channel-probe.mjs", args: [], selfRecorded: false },
 };
 
 let running = false;

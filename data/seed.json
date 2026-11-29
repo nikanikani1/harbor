@@ -806,6 +806,18 @@
       "maxRetries": 1,
       "notifyPolicy": "on_failure",
       "params": "{}"
+    },
+    {
+      "key": "channel_probe",
+      "name": "监控渠道可用性探测",
+      "kind": "channel_probe",
+      "schedule": "30 6 * * *",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 120,
+      "maxRetries": 1,
+      "notifyPolicy": "never",
+      "params": "{}"
     }
   ],
   "buyers": [
