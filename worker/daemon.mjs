@@ -30,6 +30,7 @@ const RUNNERS = {
   db_backup: { file: "worker/backup-db.mjs", args: [], selfRecorded: false },
   harbor_selftest: { file: "worker/harbor-check.mjs", args: [], selfRecorded: false },
   context_backup: { file: "worker/backup-context.mjs", args: [], selfRecorded: false },
+  backlink_sync: { file: "worker/sync-backlinks.mjs", args: [], selfRecorded: false },
 };
 
 let running = false;

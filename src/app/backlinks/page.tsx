@@ -76,7 +76,7 @@ export default async function BacklinksPage() {
             </tbody>
           </table>
           <div className="empty" style={{ marginTop: 8 }}>
-            注：当前导入的是 2026-11-12 渠道表；外链平台的历史成功数据（累计 1000+ 条）还没导出，导入后会体现在这里。
+            数据已同步「普通工具站」会话的每日台账（backlink-posted-log.csv，1319 行）；每日 13:00 自动再同步。外链平台历史成功记录如另有导出，可继续导入。
           </div>
         </div>
       </section>

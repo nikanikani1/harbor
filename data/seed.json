@@ -758,6 +758,18 @@
       "maxRetries": 1,
       "notifyPolicy": "on_failure",
       "params": "{}"
+    },
+    {
+      "key": "backlink_sync",
+      "name": "外链台账同步（普通工具站）",
+      "kind": "backlink_sync",
+      "schedule": "0 13 * * *",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 120,
+      "maxRetries": 1,
+      "notifyPolicy": "on_failure",
+      "params": "{\"src\":\"contract-site/docs/backlink-posted-log.csv\"}"
     }
   ],
   "buyers": [
