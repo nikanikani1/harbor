@@ -72,7 +72,7 @@ async function approve() {
 async function execute() {
   need(args.id, "缺少 --id");
   const a = await get(args.id);
-  need(["APPROVED", "PROPOSED"].includes(a.status), `状态 ${a.status} 不能 execute`);
+  need(["APPROVED", "QUEUED", "PROPOSED"].includes(a.status), `状态 ${a.status} 不能 execute`);
   const title = args["change-title"] ?? `执行复盘动作：${a.title}`;
   const why = args["change-why"] ?? a.hypothesis ?? "周复盘动作";
   const latest = await prisma.siteMetricDaily.findFirst({ where: { siteId: a.siteId }, orderBy: { date: "desc" } });

@@ -1,0 +1,41 @@
+{
+  "at": "2026-11-29T05:42:43.459Z",
+  "items": [
+    {
+      "id": "cmx0um9x10003ta5gw9v2v5p5",
+      "site": "yuezi",
+      "title": "保持内容节奏，观察 2 周点击",
+      "kind": "content",
+      "hypothesis": "点击随排名自然增长",
+      "expectedMetric": "clicks",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9x70007ta5gji0jzmyh",
+      "site": "fitout",
+      "title": "补内容深度（H2+FAQ）并加 2 条内链",
+      "kind": "content",
+      "hypothesis": "均排从 40+ 进 30 内",
+      "expectedMetric": "avgPosition",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9xd000bta5g8sdi0hin",
+      "site": "encodekit",
+      "title": "新增 1 个高需求长尾页并接内链",
+      "kind": "content",
+      "hypothesis": "补页面后 2 周曝光从个位数到 100+",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9xf000dta5gxymsr5g5",
+      "site": "encodekit",
+      "title": "检查 sitemap 与收录状态（未收录页提交）",
+      "kind": "tech",
+      "hypothesis": "收录率提升带动曝光",
+      "expectedMetric": "indexedPages",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    }
+  ]
+}

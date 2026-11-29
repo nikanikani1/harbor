@@ -17,6 +17,7 @@ const METRIC_LABEL: Record<string, string> = {
 const KANBAN: { status: string; label: string }[] = [
   { status: "PROPOSED", label: "建议" },
   { status: "APPROVED", label: "已批准" },
+  { status: "QUEUED", label: "待执行" },
   { status: "EXECUTED", label: "已执行" },
   { status: "VERIFIED", label: "已验证" },
   { status: "DROPPED", label: "已废除" },

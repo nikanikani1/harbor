@@ -770,6 +770,18 @@
       "maxRetries": 1,
       "notifyPolicy": "on_failure",
       "params": "{\"src\":\"contract-site/docs/backlink-posted-log.csv\"}"
+    },
+    {
+      "key": "review_dispatch",
+      "name": "复盘动作调度（排队+通知）",
+      "kind": "review_dispatch",
+      "schedule": "*/15 * * * *",
+      "enabled": true,
+      "visibility": "shared",
+      "timeoutSec": 120,
+      "maxRetries": 1,
+      "notifyPolicy": "never",
+      "params": "{}"
     }
   ],
   "buyers": [
