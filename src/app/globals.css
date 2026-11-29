@@ -365,7 +365,7 @@ a.row-link { text-decoration: none; }
 .effect .delta.up { color: var(--green); } .effect .delta.down { color: var(--red); }
 .effect .note { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
 
-.kanban { display: grid; grid-template-columns: repeat(6, minmax(140px, 1fr)); overflow-x: auto; gap: 12px; margin-top: 8px; }
+.kanban { display: grid; grid-template-columns: repeat(8, minmax(130px, 1fr)); overflow-x: auto; gap: 12px; margin-top: 8px; }
 .kcol { background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-height: 120px; }
 .kcol-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: var(--ink-2); margin-bottom: 8px; }
 .kcol-head span { font-family: var(--font-num); background: #e6efed; border-radius: 99px; padding: 0 7px; font-weight: 600; }

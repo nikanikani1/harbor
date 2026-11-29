@@ -81,3 +81,19 @@ for (const a of alerts) {
 
 console.log(JSON.stringify({ pending: alerts.length, sent }));
 await prisma.$disconnect();
+
+// 自动关闭：站点最新巡检全绿时，关闭该站仍 OPEN 的 health_check 告警
+try {
+  const open = await prisma.alert.findMany({ where: { status: "OPEN", source: "health_check", siteId: { not: null } } });
+  for (const a of open) {
+    const latest = await prisma.healthCheck.findFirst({ where: { siteId: a.siteId }, orderBy: { checkedAt: "desc" } });
+    if (!latest) continue;
+    const rows = await prisma.healthCheck.findMany({ where: { siteId: a.siteId, taskRunId: latest.taskRunId } });
+    if (rows.length && rows.every((r) => r.ok)) {
+      await prisma.alert.update({ where: { id: a.id }, data: { status: "RESOLVED", resolvedAt: new Date() } });
+      console.log(`auto-resolved ${a.id} (${a.title})`);
+    }
+  }
+} catch (e) {
+  console.log("[auto-resolve] skipped", String(e).slice(0, 80));
+}
