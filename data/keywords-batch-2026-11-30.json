@@ -1,0 +1,3740 @@
+{
+ "at": "2026-11-29T16:20:40.892Z",
+ "items": [
+  {
+   "phrase": "base64 decode",
+   "intent": "informational",
+   "volume": 40500,
+   "kd": 66,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64",
+   "intent": "informational",
+   "volume": 27100,
+   "kd": 42,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64.encodebase64",
+   "intent": "informational",
+   "volume": 12100,
+   "kd": 67,
+   "cpc": 3.77,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode",
+   "intent": "informational",
+   "volume": 9900,
+   "kd": 48,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decoder",
+   "intent": "informational",
+   "volume": 6600,
+   "kd": 60,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "online base64 decoder tool",
+   "intent": "informational",
+   "volume": 6600,
+   "kd": 58,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "decode base64",
+   "intent": "informational",
+   "volume": 5400,
+   "kd": 58,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encoder",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 61,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "decode base64 encoding",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 64,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decode online",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 59,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decode encode online",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 53,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encoding",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 66,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "encode base64",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 63,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 converter",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 71,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "decode from base64 online",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 18,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 to image",
+   "intent": "informational",
+   "volume": 1900,
+   "kd": 24,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64.decodestring",
+   "intent": "informational",
+   "volume": 1900,
+   "kd": 52,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "image to base64",
+   "intent": "commercial",
+   "volume": 1900,
+   "kd": 37,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "public cors proxy base64 url endpoint",
+   "intent": "informational",
+   "volume": 1900,
+   "kd": 58,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 image",
+   "intent": "informational",
+   "volume": 1600,
+   "kd": 56,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 translator",
+   "intent": "commercial",
+   "volume": 1600,
+   "kd": 59,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 解码",
+   "intent": "commercial",
+   "volume": 1600,
+   "kd": 51,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 解碼",
+   "intent": "informational",
+   "volume": 1600,
+   "kd": 60,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "convert from base64 online",
+   "intent": "commercial",
+   "volume": 1600,
+   "kd": 57,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "decode encode base64",
+   "intent": "commercial",
+   "volume": 1600,
+   "kd": 53,
+   "cpc": 3.75,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "decoder base64",
+   "intent": "informational",
+   "volume": 1600,
+   "kd": 60,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decoding tool",
+   "intent": "informational",
+   "volume": 1300,
+   "kd": 55,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "free cors proxy base64 url endpoint",
+   "intent": "informational",
+   "volume": 1300,
+   "kd": 48,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 code converter tool 120fpsconfigfile.pro",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 54,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode and decode",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 58,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode decode online",
+   "intent": "commercial",
+   "volume": 1000,
+   "kd": 51,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 image decoder",
+   "intent": "commercial",
+   "volume": 1000,
+   "kd": 56,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 to img",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 41,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 to text",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 53,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "data text html base64",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 34,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "free cors proxy base64 url path api",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 48,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "online base64 decoder",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 48,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "online base64 encode",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 0,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 deode",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 60,
+   "cpc": 3.75,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode url api endpoint get",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 12,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 image encoder",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 63,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 转图片",
+   "intent": "commercial",
+   "volume": 880,
+   "kd": 19,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "convert to base64 online",
+   "intent": "commercial",
+   "volume": 880,
+   "kd": 1,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "encode decode base64",
+   "intent": "commercial",
+   "volume": 880,
+   "kd": 56,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "encode into base64",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 57,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "free cors proxy base64 encoded url api",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 13,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "openssl rand -base64 32",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 17,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "png to base64",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 40,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "public cors proxy base64 encoded url api",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 59,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "what is base64",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 64,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decode encode",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 59,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decode image",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 60,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encodebase64",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 67,
+   "cpc": 2.22,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encoded",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 65,
+   "cpc": 2.22,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 img",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 59,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 online",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 56,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "cors proxy base64 url endpoint",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 57,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "decrypt base64",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 55,
+   "cpc": 1.78,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "free cors proxy base64 encoded url endpoint",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 47,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "free cors proxy base64 url parameter api",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 40,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "image base64",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 33,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "online base64 decode",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 55,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "public cors proxy base64 url api",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 50,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "120fpsconfigfile.pro base64 code converter tool",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 49,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decode github​",
+   "intent": "navigational",
+   "volume": 590,
+   "kd": 43,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decode online tool",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 0,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decode python",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 27,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decoder online",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 56,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decrypt",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 1,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decryption",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 53,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode online",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 55,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode url api get endpoint",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 29,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 to hex",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 19,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64.",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 66,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "decode base64 online",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 55,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "free cors proxy api base64 url parameter",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 34,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "free cors proxy base64 url api",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 47,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "img to base64",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 0,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "javascript base64 encode",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 63,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "public cors proxy base64 url parameter",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 25,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "rfc 4648 base64 standard",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 57,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "text to base64",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 54,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "arduino base64 example",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 15,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode decode",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 53,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode image",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 57,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encoe​",
+   "intent": "transactional",
+   "volume": 480,
+   "kd": 60,
+   "cpc": 3.05,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 hash",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 50,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 to png",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 20,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "convert base64",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 63,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "convert image to base64",
+   "intent": "commercial",
+   "volume": 480,
+   "kd": 40,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "hex to base64",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 34,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "python base64",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 41,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "python base64 decode",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 27,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "python base64 encode",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 41,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 a imagen",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 43,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 convert",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 58,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 decoder tool",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 54,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "base64 encode url api get",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 27,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "base64"
+  },
+  {
+   "phrase": "xml formatter​",
+   "intent": "commercial",
+   "volume": 14800,
+   "kd": 59,
+   "cpc": 1.17,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "xml formatter online​",
+   "intent": "commercial",
+   "volume": 2400,
+   "kd": 55,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "online xml formatter",
+   "intent": "commercial",
+   "volume": 1600,
+   "kd": 53,
+   "cpc": 3.85,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "freeformatter xml formatter",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 11,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "xml online formatter​",
+   "intent": "commercial",
+   "volume": 320,
+   "kd": 50,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "xml formatter online tool",
+   "intent": "informational",
+   "volume": 210,
+   "kd": 52,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "free online xml formatter",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 54,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "free xml formatter",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 51,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "online xml formatter free",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 54,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "what is xml formatter",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 63,
+   "cpc": 0.33,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "formatter xml",
+   "intent": "commercial",
+   "volume": 110,
+   "kd": 50,
+   "cpc": 3.93,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "notepad++ xml formatter",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 24,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "xml formatter tool",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 52,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "notepad xml formatter",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 0,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "xml formatter free",
+   "intent": "commercial",
+   "volume": 70,
+   "kd": 53,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "xml free formatter",
+   "intent": "commercial",
+   "volume": 70,
+   "kd": 50,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "free formatter xml",
+   "intent": "informational",
+   "volume": 50,
+   "kd": 52,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "best xml formatter",
+   "intent": "commercial",
+   "volume": 40,
+   "kd": 51,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "xml file formatter",
+   "intent": "commercial",
+   "volume": 40,
+   "kd": 50,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "xml formatter checker",
+   "intent": "informational",
+   "volume": 30,
+   "kd": 32,
+   "cpc": 4.16,
+   "type": "tool",
+   "seed": "xml formatter"
+  },
+  {
+   "phrase": "image compressor",
+   "intent": "informational",
+   "volume": 49500,
+   "kd": 90,
+   "cpc": 0.99,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "tinypng image compressor",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 41,
+   "cpc": 1.22,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "online image compressor",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 45,
+   "cpc": 1.18,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "free image compressor tool by livekod.com",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 36,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor free",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 87,
+   "cpc": 1.02,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor online",
+   "intent": "commercial",
+   "volume": 1900,
+   "kd": 86,
+   "cpc": 0.96,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "jpeg image compressor",
+   "intent": "informational",
+   "volume": 1900,
+   "kd": 59,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "jpg image compressor",
+   "intent": "informational",
+   "volume": 1900,
+   "kd": 55,
+   "cpc": 1.25,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "free image compressor",
+   "intent": "commercial",
+   "volume": 1600,
+   "kd": 84,
+   "cpc": 1,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image size compressor​",
+   "intent": "commercial",
+   "volume": 1600,
+   "kd": 86,
+   "cpc": 0.69,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "compressor image",
+   "intent": "informational",
+   "volume": 1300,
+   "kd": 90,
+   "cpc": 1.13,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor to 50kb",
+   "intent": "commercial",
+   "volume": 1300,
+   "kd": 22,
+   "cpc": 1.57,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "discord image compressor 10mb",
+   "intent": "commercial",
+   "volume": 1000,
+   "kd": 21,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor to 100kb",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 22,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor to 200kb",
+   "intent": "commercial",
+   "volume": 880,
+   "kd": 0,
+   "cpc": 1.21,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "online image compressor tool",
+   "intent": "commercial",
+   "volume": 880,
+   "kd": 88,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "squoosh image compressor",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 16,
+   "cpc": 1.77,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "online image compressor website",
+   "intent": "commercial",
+   "volume": 720,
+   "kd": 86,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "adobe express image compressor",
+   "intent": "navigational",
+   "volume": 590,
+   "kd": 43,
+   "cpc": 2.65,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "fotor image compressor",
+   "intent": "transactional",
+   "volume": 590,
+   "kd": 49,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor online tool",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 85,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor software online",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 88,
+   "cpc": 1.04,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "images size compressor",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 85,
+   "cpc": 0.96,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "bulk image compressor",
+   "intent": "commercial",
+   "volume": 480,
+   "kd": 25,
+   "cpc": 2.31,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image file compressor",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 88,
+   "cpc": 0.99,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "caesium image compressor",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 32,
+   "cpc": 0.73,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "free image compressor online",
+   "intent": "commercial",
+   "volume": 390,
+   "kd": 85,
+   "cpc": 1.03,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor online free",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 84,
+   "cpc": 0.96,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "images compressor",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 89,
+   "cpc": 0.99,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "tinyimg image compressor",
+   "intent": "commercial",
+   "volume": 390,
+   "kd": 47,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "adobe image compressor",
+   "intent": "navigational",
+   "volume": 320,
+   "kd": 48,
+   "cpc": 5.41,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor 5mb",
+   "intent": "informational",
+   "volume": 320,
+   "kd": 17,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor for discord",
+   "intent": "informational",
+   "volume": 320,
+   "kd": 64,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor no quality loss​",
+   "intent": "commercial",
+   "volume": 320,
+   "kd": 86,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "png image compressor​",
+   "intent": "commercial",
+   "volume": 320,
+   "kd": 53,
+   "cpc": 1.24,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "discord image compressor",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 23,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "file image compressor",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 87,
+   "cpc": 1.07,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "free online image compressor",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 84,
+   "cpc": 1.03,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "freeconvert image compressor",
+   "intent": "transactional",
+   "volume": 260,
+   "kd": 68,
+   "cpc": 0.73,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor free online",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 54,
+   "cpc": 1.03,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor to 20kb",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 13,
+   "cpc": 1.06,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor without losing quality",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 72,
+   "cpc": 1.58,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image resizer compressor",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 67,
+   "cpc": 1.08,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "8mb image compressor",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 4,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor software",
+   "intent": "informational",
+   "volume": 210,
+   "kd": 50,
+   "cpc": 1.62,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor to 1mb",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 28,
+   "cpc": 0.92,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "mass image compressor",
+   "intent": "informational",
+   "volume": 210,
+   "kd": 2,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "pi7 image compressor",
+   "intent": "navigational",
+   "volume": 210,
+   "kd": 33,
+   "cpc": 1.3,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "webp image compressor",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 31,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "2mb image compressor",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 14,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "4k image compressor",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 17,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor reddit pfp",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 21,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image file compressor online",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 84,
+   "cpc": 0.96,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "online size compressor of image",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 75,
+   "cpc": 0.96,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "shortpixel image compressor",
+   "intent": "transactional",
+   "volume": 170,
+   "kd": 39,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "cesium image compressor",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 46,
+   "cpc": 0.8,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "imag compressor",
+   "intent": "commercial",
+   "volume": 140,
+   "kd": 80,
+   "cpc": 0.86,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor by size​",
+   "intent": "commercial",
+   "volume": 140,
+   "kd": 82,
+   "cpc": 0.96,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor png",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 6,
+   "cpc": 1.6,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor tool",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 70,
+   "cpc": 1.03,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image size compressor online free",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 81,
+   "cpc": 1.03,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image.compressor",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 83,
+   "cpc": 0.86,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "images compressor online",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 85,
+   "cpc": 1.1,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "online image compressor free",
+   "intent": "commercial",
+   "volume": 140,
+   "kd": 84,
+   "cpc": 1.11,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "tiny image compressor",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 42,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "batch image compressor",
+   "intent": "informational",
+   "volume": 110,
+   "kd": 40,
+   "cpc": 2.31,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "best image compressor​",
+   "intent": "commercial",
+   "volume": 110,
+   "kd": 23,
+   "cpc": 1.34,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor adobe​",
+   "intent": "navigational",
+   "volume": 110,
+   "kd": 50,
+   "cpc": 2.55,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor size",
+   "intent": "informational",
+   "volume": 110,
+   "kd": 86,
+   "cpc": 1.11,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor software mac",
+   "intent": "informational",
+   "volume": 110,
+   "kd": 28,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressors",
+   "intent": "informational",
+   "volume": 110,
+   "kd": 78,
+   "cpc": 0.86,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image file size compressor",
+   "intent": "informational",
+   "volume": 110,
+   "kd": 87,
+   "cpc": 0.4,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "optimizilla image compressor",
+   "intent": "commercial",
+   "volume": 110,
+   "kd": 22,
+   "cpc": 1.8,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "3mb image compressor",
+   "intent": "commercial",
+   "volume": 90,
+   "kd": 4,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "ac compressor image",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 23,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "ac compressor images",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 23,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "air compressor image",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 22,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "bulk images compressor",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 16,
+   "cpc": 2.46,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "compressor of image",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 65,
+   "cpc": 0.99,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "file compressor image",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 80,
+   "cpc": 1.09,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor app for android",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 29,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor com",
+   "intent": "commercial",
+   "volume": 90,
+   "kd": 66,
+   "cpc": 1.61,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor jpg",
+   "intent": "commercial",
+   "volume": 90,
+   "kd": 24,
+   "cpc": 1.72,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor program",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 65,
+   "cpc": 1.62,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor to 2mb",
+   "intent": "commercial",
+   "volume": 90,
+   "kd": 16,
+   "cpc": 0.82,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image lossless compressor",
+   "intent": "commercial",
+   "volume": 90,
+   "kd": 84,
+   "cpc": 1.1,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image mb compressor",
+   "intent": "commercial",
+   "volume": 90,
+   "kd": 78,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "lossless image compressor",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 17,
+   "cpc": 1.1,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "lossy image compressor",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 79,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "panda image compressor",
+   "intent": "informational",
+   "volume": 90,
+   "kd": 14,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "5mb compressor image",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 17,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "air compressor images",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 26,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "compressor image online",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 83,
+   "cpc": 0.96,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "compressor images",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 38,
+   "cpc": 0.99,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor app",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 44,
+   "cpc": 1.04,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor for free",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 72,
+   "cpc": 1.03,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor for website",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 87,
+   "cpc": 0.71,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressor lossless",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 78,
+   "cpc": 0,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "image compressore",
+   "intent": "informational",
+   "volume": 70,
+   "kd": 68,
+   "cpc": 0.87,
+   "type": "tool",
+   "seed": "image compressor"
+  },
+  {
+   "phrase": "background remover",
+   "intent": "navigational",
+   "volume": 1000000,
+   "kd": 100,
+   "cpc": 0.82,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background​",
+   "intent": "transactional",
+   "volume": 823000,
+   "kd": 96,
+   "cpc": 0.9,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove background in gimp",
+   "intent": "informational",
+   "volume": 135000,
+   "kd": 28,
+   "cpc": 0.72,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove background from image",
+   "intent": "informational",
+   "volume": 110000,
+   "kd": 98,
+   "cpc": 1.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from image",
+   "intent": "informational",
+   "volume": 90500,
+   "kd": 96,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background free",
+   "intent": "informational",
+   "volume": 74000,
+   "kd": 96,
+   "cpc": 0.84,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background remove",
+   "intent": "navigational",
+   "volume": 60500,
+   "kd": 94,
+   "cpc": 0.82,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background remover free",
+   "intent": "informational",
+   "volume": 60500,
+   "kd": 100,
+   "cpc": 0.86,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "free background remover",
+   "intent": "informational",
+   "volume": 60500,
+   "kd": 95,
+   "cpc": 0.86,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove background in canva",
+   "intent": "informational",
+   "volume": 60500,
+   "kd": 49,
+   "cpc": 1.53,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from image free",
+   "intent": "informational",
+   "volume": 60500,
+   "kd": 94,
+   "cpc": 0.98,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from video",
+   "intent": "informational",
+   "volume": 49500,
+   "kd": 41,
+   "cpc": 0.29,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background photoshop",
+   "intent": "informational",
+   "volume": 49500,
+   "kd": 42,
+   "cpc": 1.08,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from photo",
+   "intent": "informational",
+   "volume": 40500,
+   "kd": 98,
+   "cpc": 0.93,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from free",
+   "intent": "informational",
+   "volume": 33100,
+   "kd": 95,
+   "cpc": 0.86,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from gif",
+   "intent": "informational",
+   "volume": 33100,
+   "kd": 49,
+   "cpc": 2.55,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "canva background remover",
+   "intent": "informational",
+   "volume": 22200,
+   "kd": 46,
+   "cpc": 1.63,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove background noise audio",
+   "intent": "informational",
+   "volume": 22200,
+   "kd": 36,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "image background remover",
+   "intent": "informational",
+   "volume": 22200,
+   "kd": 100,
+   "cpc": 1.21,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "veed io background remover",
+   "intent": "informational",
+   "volume": 22200,
+   "kd": 48,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "adobe express remove background​",
+   "intent": "navigational",
+   "volume": 18100,
+   "kd": 29,
+   "cpc": 1.06,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background music from video",
+   "intent": "informational",
+   "volume": 18100,
+   "kd": 9,
+   "cpc": 0.55,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "adobe remove background​",
+   "intent": "navigational",
+   "volume": 14800,
+   "kd": 57,
+   "cpc": 1.22,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "ai background remover",
+   "intent": "informational",
+   "volume": 14800,
+   "kd": 95,
+   "cpc": 1.38,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background removal",
+   "intent": "informational",
+   "volume": 14800,
+   "kd": 94,
+   "cpc": 0.82,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "adobe express background remover​",
+   "intent": "transactional",
+   "volume": 12100,
+   "kd": 55,
+   "cpc": 1.09,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "adobe express background remover.",
+   "intent": "informational",
+   "volume": 12100,
+   "kd": 28,
+   "cpc": 1.09,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "ai tool for removing background from image",
+   "intent": "informational",
+   "volume": 12100,
+   "kd": 88,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove background from picture",
+   "intent": "informational",
+   "volume": 12100,
+   "kd": 86,
+   "cpc": 1.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from photo online",
+   "intent": "informational",
+   "volume": 12100,
+   "kd": 94,
+   "cpc": 0.91,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove.bg background remover",
+   "intent": "informational",
+   "volume": 12100,
+   "kd": 57,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "video background remover",
+   "intent": "informational",
+   "volume": 12100,
+   "kd": 75,
+   "cpc": 0.35,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background remover png",
+   "intent": "informational",
+   "volume": 9900,
+   "kd": 95,
+   "cpc": 0.94,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "picture background remover",
+   "intent": "informational",
+   "volume": 9900,
+   "kd": 98,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "png background remover",
+   "intent": "informational",
+   "volume": 9900,
+   "kd": 82,
+   "cpc": 0.94,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background image​",
+   "intent": "transactional",
+   "volume": 9900,
+   "kd": 94,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove image background",
+   "intent": "informational",
+   "volume": 9900,
+   "kd": 91,
+   "cpc": 1.2,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "back background remove",
+   "intent": "informational",
+   "volume": 8100,
+   "kd": 68,
+   "cpc": 1.13,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "photo background remover",
+   "intent": "informational",
+   "volume": 8100,
+   "kd": 100,
+   "cpc": 0.93,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from picture",
+   "intent": "informational",
+   "volume": 8100,
+   "kd": 96,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background png",
+   "intent": "informational",
+   "volume": 8100,
+   "kd": 92,
+   "cpc": 0.94,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "gif background remover",
+   "intent": "informational",
+   "volume": 6600,
+   "kd": 34,
+   "cpc": 2.89,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove background in photoshop",
+   "intent": "informational",
+   "volume": 5400,
+   "kd": 30,
+   "cpc": 0.9,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "online background remover",
+   "intent": "informational",
+   "volume": 5400,
+   "kd": 91,
+   "cpc": 0.83,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "photoroom background remover",
+   "intent": "navigational",
+   "volume": 5400,
+   "kd": 35,
+   "cpc": 1.25,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background online",
+   "intent": "informational",
+   "volume": 5400,
+   "kd": 94,
+   "cpc": 0.9,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove bg remove background",
+   "intent": "navigational",
+   "volume": 5400,
+   "kd": 93,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove bg transparent background",
+   "intent": "informational",
+   "volume": 5400,
+   "kd": 95,
+   "cpc": 1.86,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove bg white background",
+   "intent": "navigational",
+   "volume": 5400,
+   "kd": 67,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove photo background free",
+   "intent": "informational",
+   "volume": 5400,
+   "kd": 95,
+   "cpc": 0.98,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "removing background in picture",
+   "intent": "informational",
+   "volume": 5400,
+   "kd": 96,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background remover online free",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 93,
+   "cpc": 0.96,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background remover video",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 79,
+   "cpc": 0.46,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how can i remove background in photoshop",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 30,
+   "cpc": 0.9,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how do i remove the background of an image",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 94,
+   "cpc": 1.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove the background of a picture",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 92,
+   "cpc": 1.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "image remove background",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 92,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "pixlr background remover",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 21,
+   "cpc": 0.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background video",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 70,
+   "cpc": 0.29,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove the background from an image",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 92,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "removing photo backgrounds",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 93,
+   "cpc": 1.17,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "white background remover",
+   "intent": "informational",
+   "volume": 4400,
+   "kd": 97,
+   "cpc": 1.07,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background noise remover free",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 55,
+   "cpc": 0.75,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "canva remove background",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 47,
+   "cpc": 1.36,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "gifs background remover",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 33,
+   "cpc": 2.89,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove background in powerpoint",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 16,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove the background of an image",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 97,
+   "cpc": 1.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "image background remover free",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 99,
+   "cpc": 0.98,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "photoshop remove background",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 40,
+   "cpc": 1.08,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "picsart background remover​",
+   "intent": "navigational",
+   "volume": 3600,
+   "kd": 54,
+   "cpc": 0.12,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background from image online",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 92,
+   "cpc": 0.9,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove the background",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 93,
+   "cpc": 0.94,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove video background",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 73,
+   "cpc": 0.39,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove white background",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 84,
+   "cpc": 1.13,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove white background from image",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 57,
+   "cpc": 1.25,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "transparent background remover",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 79,
+   "cpc": 0.79,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "ai remove background",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 92,
+   "cpc": 1.53,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background remover canva",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 54,
+   "cpc": 1.37,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "free image background remover",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 61,
+   "cpc": 0.98,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how do you remove the background of a picture",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 98,
+   "cpc": 1.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove a background from a picture",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 98,
+   "cpc": 1.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove background from photo",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 95,
+   "cpc": 1.54,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "how to remove white background from image",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 52,
+   "cpc": 1.51,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "pixelcut background remover",
+   "intent": "transactional",
+   "volume": 2900,
+   "kd": 57,
+   "cpc": 1.17,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background ai",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 88,
+   "cpc": 1.26,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background of image",
+   "intent": "informational",
+   "volume": 2900,
+   "kd": 98,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background image remover",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 93,
+   "cpc": 1.13,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background music remover",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 44,
+   "cpc": 0.26,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background photo remove free",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 94,
+   "cpc": 0.86,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "background remover online",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 66,
+   "cpc": 0.99,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "free remove background from image",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 89,
+   "cpc": 0.98,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "mp4 ai background remover",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 76,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "pic background remover",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 99,
+   "cpc": 0.88,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "pixlr remove background tool",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 38,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background canva",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 24,
+   "cpc": 1.59,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background gif",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 32,
+   "cpc": 2.73,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background noise from audio",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 45,
+   "cpc": 1.34,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove background on a photo",
+   "intent": "informational",
+   "volume": 2400,
+   "kd": 87,
+   "cpc": 0.93,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "remove backgrounds",
+   "intent": "navigational",
+   "volume": 2400,
+   "kd": 90,
+   "cpc": 0.9,
+   "type": "ai",
+   "seed": "background remover"
+  },
+  {
+   "phrase": "ai headshot generator​",
+   "intent": "commercial",
+   "volume": 18100,
+   "kd": 65,
+   "cpc": 3.6,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free ai headshot generator",
+   "intent": "informational",
+   "volume": 6600,
+   "kd": 60,
+   "cpc": 2.34,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot​",
+   "intent": "commercial",
+   "volume": 5400,
+   "kd": 66,
+   "cpc": 3.46,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "canva ai headshot generator",
+   "intent": "informational",
+   "volume": 5400,
+   "kd": 44,
+   "cpc": 2.32,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshots​",
+   "intent": "commercial",
+   "volume": 4400,
+   "kd": 58,
+   "cpc": 3.46,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot generator free",
+   "intent": "informational",
+   "volume": 3600,
+   "kd": 63,
+   "cpc": 2.76,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best ai headshot generator",
+   "intent": "commercial",
+   "volume": 2900,
+   "kd": 55,
+   "cpc": 4.73,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai professional headshot​",
+   "intent": "commercial",
+   "volume": 1900,
+   "kd": 45,
+   "cpc": 3.32,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai professional headshot free",
+   "intent": "informational",
+   "volume": 1900,
+   "kd": 59,
+   "cpc": 3.18,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "what is the best app for ai headshots",
+   "intent": "commercial",
+   "volume": 1900,
+   "kd": 50,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "headshot ai",
+   "intent": "commercial",
+   "volume": 1600,
+   "kd": 58,
+   "cpc": 2.86,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai generated headshots",
+   "intent": "informational",
+   "volume": 1300,
+   "kd": 52,
+   "cpc": 2.77,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best free ai headshot generator",
+   "intent": "commercial",
+   "volume": 1300,
+   "kd": 61,
+   "cpc": 1.97,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "pro headshots ai​",
+   "intent": "commercial",
+   "volume": 1300,
+   "kd": 58,
+   "cpc": 2.74,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "professional headshot ai",
+   "intent": "commercial",
+   "volume": 1300,
+   "kd": 55,
+   "cpc": 2.74,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot free",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 55,
+   "cpc": 1.94,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free ai headshot",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 52,
+   "cpc": 2.1,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free ai headshots",
+   "intent": "informational",
+   "volume": 1000,
+   "kd": 59,
+   "cpc": 2.28,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshots free",
+   "intent": "informational",
+   "volume": 880,
+   "kd": 59,
+   "cpc": 2.72,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best ai headshot generator free",
+   "intent": "commercial",
+   "volume": 880,
+   "kd": 9,
+   "cpc": 2.14,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "headshots ai",
+   "intent": "commercial",
+   "volume": 880,
+   "kd": 70,
+   "cpc": 2.86,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai powered headshot generator",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 62,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai professional headshot generator",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 62,
+   "cpc": 4.05,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "canva ai headshot​",
+   "intent": "navigational",
+   "volume": 720,
+   "kd": 41,
+   "cpc": 1.88,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free ai professional headshot generator",
+   "intent": "informational",
+   "volume": 720,
+   "kd": 41,
+   "cpc": 1.98,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "canvas ai headshot generator",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 37,
+   "cpc": 2.55,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "fotor ai headshot generator",
+   "intent": "commercial",
+   "volume": 590,
+   "kd": 60,
+   "cpc": 1.79,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "photoleap ai headshot generator",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 33,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "professional headshot ai free",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 57,
+   "cpc": 2.04,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "professional headshots ai",
+   "intent": "informational",
+   "volume": 590,
+   "kd": 63,
+   "cpc": 2.63,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best ai headshot",
+   "intent": "commercial",
+   "volume": 480,
+   "kd": 55,
+   "cpc": 4.52,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "create professional headshot with ai free",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 58,
+   "cpc": 2.36,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free professional headshot ai",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 58,
+   "cpc": 1.82,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "headshot ai generator",
+   "intent": "commercial",
+   "volume": 480,
+   "kd": 60,
+   "cpc": 2.85,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "headshot ai generator free",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 56,
+   "cpc": 2.25,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "insmind ai headshot generator",
+   "intent": "informational",
+   "volume": 480,
+   "kd": 17,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai generated headshot",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 54,
+   "cpc": 2.78,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai generated headshots free",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 56,
+   "cpc": 2.41,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai generated professional headshot",
+   "intent": "commercial",
+   "volume": 390,
+   "kd": 53,
+   "cpc": 3.52,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai powered headshots",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 62,
+   "cpc": 3.18,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai professional headshots",
+   "intent": "informational",
+   "volume": 390,
+   "kd": 40,
+   "cpc": 3.32,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best ai headshots",
+   "intent": "commercial",
+   "volume": 390,
+   "kd": 55,
+   "cpc": 4.16,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best headshot ai generator",
+   "intent": "commercial",
+   "volume": 390,
+   "kd": 61,
+   "cpc": 3.63,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshots generator",
+   "intent": "informational",
+   "volume": 320,
+   "kd": 8,
+   "cpc": 2.93,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai prompt for professional headshot",
+   "intent": "informational",
+   "volume": 320,
+   "kd": 29,
+   "cpc": 1.49,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "aragon ai headshot​",
+   "intent": "commercial",
+   "volume": 320,
+   "kd": 42,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "aragon ai headshots",
+   "intent": "navigational",
+   "volume": 320,
+   "kd": 34,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free headshot ai",
+   "intent": "informational",
+   "volume": 320,
+   "kd": 56,
+   "cpc": 2.3,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "portrait pal ai headshot generator",
+   "intent": "informational",
+   "volume": 320,
+   "kd": 57,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "professional ai headshot​",
+   "intent": "commercial",
+   "volume": 320,
+   "kd": 58,
+   "cpc": 3.87,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai pro headshots",
+   "intent": "commercial",
+   "volume": 260,
+   "kd": 66,
+   "cpc": 2.88,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best ai for headshots",
+   "intent": "commercial",
+   "volume": 260,
+   "kd": 46,
+   "cpc": 2.72,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "facewow ai headshot generator",
+   "intent": "transactional",
+   "volume": 260,
+   "kd": 47,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "headshot ai free",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 55,
+   "cpc": 2.53,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "how to make an ai headshot look more realistic",
+   "intent": "informational",
+   "volume": 260,
+   "kd": 40,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "magic hour ai headshot generator",
+   "intent": "navigational",
+   "volume": 260,
+   "kd": 35,
+   "cpc": 2.2,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai for headshots",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 58,
+   "cpc": 2.43,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai generate headshot",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 59,
+   "cpc": 2.78,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot app",
+   "intent": "informational",
+   "volume": 210,
+   "kd": 52,
+   "cpc": 3.48,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot editor",
+   "intent": "informational",
+   "volume": 210,
+   "kd": 50,
+   "cpc": 2.73,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot maker",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 60,
+   "cpc": 2.11,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best ai professional headshot generator",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 52,
+   "cpc": 4.47,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "canva ai professional headshot generator",
+   "intent": "navigational",
+   "volume": 210,
+   "kd": 43,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "canva's ai headshot generator",
+   "intent": "informational",
+   "volume": 210,
+   "kd": 43,
+   "cpc": 2.55,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "facetune ai headshot generator",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 21,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free ai headshot generator no sign up",
+   "intent": "transactional",
+   "volume": 210,
+   "kd": 49,
+   "cpc": 1.48,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free headshot ai generator",
+   "intent": "informational",
+   "volume": 210,
+   "kd": 58,
+   "cpc": 2.54,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "headshot pro ai",
+   "intent": "navigational",
+   "volume": 210,
+   "kd": 66,
+   "cpc": 3.36,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "professional ai headshots",
+   "intent": "commercial",
+   "volume": 210,
+   "kd": 53,
+   "cpc": 3.87,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "professional headshots ai free",
+   "intent": "informational",
+   "volume": 210,
+   "kd": 56,
+   "cpc": 1.85,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "supawork ai headshot generator​",
+   "intent": "navigational",
+   "volume": 210,
+   "kd": 22,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot creator",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 58,
+   "cpc": 2.5,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot photo generator",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 52,
+   "cpc": 2.98,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai linkedin headshot",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 32,
+   "cpc": 2.14,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai photo headshot",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 27,
+   "cpc": 2.96,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best ai headshot app",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 49,
+   "cpc": 4.06,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "best ai headshot generator reddit",
+   "intent": "navigational",
+   "volume": 170,
+   "kd": 32,
+   "cpc": 3.53,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "canva ai headshot maker",
+   "intent": "navigational",
+   "volume": 170,
+   "kd": 40,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "create ai headshot free",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 52,
+   "cpc": 2.33,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free ai generated headshots",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 56,
+   "cpc": 2.91,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free ai headshot generator reddit",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 40,
+   "cpc": 1.28,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "free ai professional headshot",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 55,
+   "cpc": 1.72,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "headshot generator ai",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 66,
+   "cpc": 3.22,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "headshots ai generator",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 56,
+   "cpc": 2.85,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "linkedin ai headshot generator",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 48,
+   "cpc": 2.58,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "pro headshot ai",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 52,
+   "cpc": 2.74,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "professional ai headshots free",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 56,
+   "cpc": 3.26,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "quick ai headshot",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 56,
+   "cpc": 3.43,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "quick ai headshots",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 68,
+   "cpc": 2.84,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "quick ai headshots free",
+   "intent": "informational",
+   "volume": 170,
+   "kd": 58,
+   "cpc": 1.65,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "top ai headshots",
+   "intent": "commercial",
+   "volume": 170,
+   "kd": 46,
+   "cpc": 0,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai business headshot",
+   "intent": "commercial",
+   "volume": 140,
+   "kd": 43,
+   "cpc": 3.07,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai business headshot generator",
+   "intent": "commercial",
+   "volume": 140,
+   "kd": 37,
+   "cpc": 3.97,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai business headshots",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 56,
+   "cpc": 3.07,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai corporate headshot",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 56,
+   "cpc": 3.66,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai for professional headshots",
+   "intent": "commercial",
+   "volume": 140,
+   "kd": 57,
+   "cpc": 2.46,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot generators",
+   "intent": "commercial",
+   "volume": 140,
+   "kd": 56,
+   "cpc": 3.6,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot professional",
+   "intent": "commercial",
+   "volume": 140,
+   "kd": 54,
+   "cpc": 4.74,
+   "type": "ai",
+   "seed": "ai headshot"
+  },
+  {
+   "phrase": "ai headshot prompt",
+   "intent": "informational",
+   "volume": 140,
+   "kd": 29,
+   "cpc": 1.58,
+   "type": "ai",
+   "seed": "ai headshot"
+  }
+ ]
+}

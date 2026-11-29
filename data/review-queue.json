@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T15:42:54.976Z",
+  "at": "2026-11-29T15:56:55.892Z",
   "items": [
     {
       "id": "cmx0um9x10003ta5gw9v2v5p5",
@@ -34,6 +34,78 @@
       "title": "检查 sitemap 与收录状态（未收录页提交）",
       "kind": "tech",
       "hypothesis": "收录率提升带动曝光",
+      "expectedMetric": "indexedPages",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9xk000hta5gmtludukn",
+      "site": "xmlformatter",
+      "title": "新增 1 个高需求长尾页并接内链",
+      "kind": "content",
+      "hypothesis": "补页面后 2 周曝光从个位数到 100+",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9xm000jta5gjj6t24vy",
+      "site": "xmlformatter",
+      "title": "检查 sitemap 与收录状态（未收录页提交）",
+      "kind": "tech",
+      "hypothesis": "收录率提升带动曝光",
+      "expectedMetric": "indexedPages",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9xr000nta5gcab9wudr",
+      "site": "tidytcontracts",
+      "title": "新增 1 个高需求长尾页并接内链",
+      "kind": "content",
+      "hypothesis": "补页面后 2 周曝光从个位数到 100+",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9xt000pta5gda3nz5i4",
+      "site": "tidytcontracts",
+      "title": "检查 sitemap 与收录状态（未收录页提交）",
+      "kind": "tech",
+      "hypothesis": "收录率提升带动曝光",
+      "expectedMetric": "indexedPages",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9xx000tta5gr0eilt5z",
+      "site": "headshotsnap",
+      "title": "新增 1 个高需求长尾页并接内链",
+      "kind": "content",
+      "hypothesis": "补页面后 2 周曝光从个位数到 100+",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9xz000vta5gwxgkw23y",
+      "site": "headshotsnap",
+      "title": "检查 sitemap 与收录状态（未收录页提交）",
+      "kind": "tech",
+      "hypothesis": "收录率提升带动曝光",
+      "expectedMetric": "indexedPages",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9y5000zta5glh43hc0l",
+      "site": "stemextractor",
+      "title": "补内容深度（H2+FAQ）并加 2 条内链",
+      "kind": "content",
+      "hypothesis": "均排从 40+ 进 30 内",
+      "expectedMetric": "avgPosition",
+      "verifyOn": "2026-12-12T20:14:14.000Z"
+    },
+    {
+      "id": "cmx0um9ya0013ta5gtd59ewbp",
+      "site": "huemirror",
+      "title": "确认 GSC 资源验证 + 提交 sitemap",
+      "kind": "tech",
+      "hypothesis": "数据缺失时，先保证能被抓到",
       "expectedMetric": "indexedPages",
       "verifyOn": "2026-12-12T20:14:14.000Z"
     },
@@ -74,6 +146,24 @@
       "verifyOn": "2026-12-13T15:27:17.870Z"
     },
     {
+      "id": "cmx1zt3sj0003ta5cm9ykrhxh",
+      "site": "stemextractor",
+      "title": "检查 GSC 索引未收录原因并修复",
+      "kind": "tech",
+      "hypothesis": "按 GSC 邮件新原因逐页核查，修正后请求编入索引",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-13T15:27:17.875Z"
+    },
+    {
+      "id": "cmx1zt3sn0005ta5c8tlwwgh0",
+      "site": "headshotsnap",
+      "title": "检查 GSC 索引未收录原因并修复",
+      "kind": "tech",
+      "hypothesis": "按 GSC 邮件新原因逐页核查，修正后请求编入索引",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-13T15:27:17.878Z"
+    },
+    {
       "id": "cmx1zt3sq0007ta5c45gawt6k",
       "site": "yardcanvas",
       "title": "检查 GSC 索引未收录原因并修复",
@@ -81,6 +171,87 @@
       "hypothesis": "按 GSC 邮件新原因逐页核查，修正后请求编入索引",
       "expectedMetric": "impressions",
       "verifyOn": "2026-12-13T15:27:17.882Z"
+    },
+    {
+      "id": "cmx1zt3st0009ta5czy9x4wne",
+      "site": "tidytcontracts",
+      "title": "检查 GSC 索引未收录原因并修复",
+      "kind": "tech",
+      "hypothesis": "按 GSC 邮件新原因逐页核查，修正后请求编入索引",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-13T15:27:17.885Z"
+    },
+    {
+      "id": "cmx1zt3sw000bta5c54oq9gus",
+      "site": "huemirror",
+      "title": "修复 Product/Merchant 结构化数据（image/aggregateRating）",
+      "kind": "tech",
+      "hypothesis": "按 GSC 结构化数据报告补 image、aggregateRating 等字段",
+      "expectedMetric": "clicks",
+      "verifyOn": "2026-12-13T15:27:17.888Z"
+    },
+    {
+      "id": "cmx206jzd0001ta204v02sl2i",
+      "site": "headshotsnap",
+      "title": "索引修复：30 曝光 / 均排 76，先查索引与标题",
+      "kind": "tech",
+      "hypothesis": "GSC 显示曝光极低、均排 76；先确认核心页是否被收录，再改 title/description",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-13T15:37:45.383Z"
+    },
+    {
+      "id": "cmx206jzh0003ta20k3e33jli",
+      "site": "headshotsnap",
+      "title": "新增 3 篇对比/指南页（AI headshot vs 摄影）",
+      "kind": "content",
+      "hypothesis": "单产品页没有内容入口；补对比/指南承接信息型搜索",
+      "expectedMetric": "clicks",
+      "verifyOn": "2026-12-13T15:37:45.388Z"
+    },
+    {
+      "id": "cmx206jzl0005ta20ytlisrgt",
+      "site": "tidytcontracts",
+      "title": "评估恢复或关站：当前 23 曝光 / 0 点击，先补 3 个模板页与索引",
+      "kind": "content",
+      "hypothesis": "内容暂停导致零增长；若继续，先补模板/指南页并恢复 sitemap",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-13T15:37:45.391Z"
+    },
+    {
+      "id": "cmx206jzp0007ta20k2l62ioz",
+      "site": "huemirror",
+      "title": "提交 sitemap + 请求编入索引（GSC 新资源）",
+      "kind": "tech",
+      "hypothesis": "GSC 新资源仍在处理；先确保 sitemap/robots 可读并手动请求核心页",
+      "expectedMetric": "indexedPages",
+      "verifyOn": "2026-12-13T15:37:45.396Z"
+    },
+    {
+      "id": "cmx206jzs0009ta20qqkyhpb6",
+      "site": "yardcanvas",
+      "title": "修复索引重定向原因 + 提交 sitemap",
+      "kind": "tech",
+      "hypothesis": "GSC 邮件指出网页自动重定向；检查 canonical/www/尾斜杠",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-13T15:37:45.399Z"
+    },
+    {
+      "id": "cmx206jzw000bta20ab1082l6",
+      "site": "xmlformatter",
+      "title": "重写 Top 查询 title/description + 补 FAQ",
+      "kind": "content",
+      "hypothesis": "99 曝光 / 0 点击 / 均排 65；标题与内容深度不足",
+      "expectedMetric": "clicks",
+      "verifyOn": "2026-12-13T15:37:45.402Z"
+    },
+    {
+      "id": "cmx206jzz000dta200x34j0er",
+      "site": "encodekit",
+      "title": "核对 GSC 索引与 canonical：2120 引荐域名只有 89 曝光",
+      "kind": "tech",
+      "hypothesis": "外链很多但曝光极低，疑似索引/规范链接/查询错配",
+      "expectedMetric": "impressions",
+      "verifyOn": "2026-12-13T15:37:45.406Z"
     }
   ]
 }
