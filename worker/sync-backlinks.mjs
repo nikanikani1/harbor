@@ -34,6 +34,7 @@ const DOMAIN_TO_SLUG = {
   "headshotsnap.com": "headshotsnap",
   "stemextractor.com": "stemextractor",
   "tidycontracts.com": "tidytcontracts",
+  "tidycontracts": "tidytcontracts",
   "fitout.hk": "fitout",
   "yuezi.hk": "yuezi",
   "moverscope.com": "movescope",
