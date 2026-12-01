@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T03:00:11.366Z",
+  "at": "2026-12-01T03:00:04.085Z",
   "mode": "warn-only",
   "repos": [
     {
@@ -34,7 +34,7 @@
         {
           "key": "commit",
           "status": "pass",
-          "detail": "2026-11-30（0 天前）"
+          "detail": "2026-11-30（1 天前）"
         },
         {
           "key": "clean",
@@ -75,7 +75,7 @@
         {
           "key": "commit",
           "status": "pass",
-          "detail": "2026-11-29（1 天前）"
+          "detail": "2026-12-01（0 天前）"
         },
         {
           "key": "clean",
@@ -116,12 +116,12 @@
         {
           "key": "commit",
           "status": "pass",
-          "detail": "2026-11-29（1 天前）"
+          "detail": "2026-12-01（0 天前）"
         },
         {
           "key": "clean",
-          "status": "warn",
-          "detail": "1 个未提交"
+          "status": "pass",
+          "detail": "clean"
         }
       ]
     },
@@ -157,7 +157,7 @@
         {
           "key": "commit",
           "status": "pass",
-          "detail": "2026-11-30（0 天前）"
+          "detail": "2026-11-30（1 天前）"
         },
         {
           "key": "clean",
@@ -168,8 +168,8 @@
     }
   ],
   "totals": {
-    "pass": 22,
-    "warn": 6,
+    "pass": 23,
+    "warn": 5,
     "fail": 0
   }
 }

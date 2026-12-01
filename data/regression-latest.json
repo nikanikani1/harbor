@@ -1,9 +1,9 @@
 {
   "version": 1,
   "suite": "harbor-regression",
-  "startedAt": "2026-11-30T01:30:07.821Z",
-  "finishedAt": "2026-11-30T01:30:52.998Z",
-  "durationMs": 45177,
+  "startedAt": "2026-12-01T01:30:19.790Z",
+  "finishedAt": "2026-12-01T01:31:16.013Z",
+  "durationMs": 56223,
   "configPath": "D:\\ai-workspace\\harbor\\data\\regression-targets.json",
   "options": {
     "concurrency": 3,
@@ -29,7 +29,7 @@
         "skipped": 0,
         "total": 10
       },
-      "durationMs": 16775,
+      "durationMs": 17240,
       "homeStatus": 200,
       "checks": [
         {
@@ -39,10 +39,10 @@
           "method": "GET",
           "url": "https://base64kit.com/",
           "status": 200,
-          "ms": 11897,
+          "ms": 12008,
           "bytes": 25443,
           "grade": "pass",
-          "detail": "HTTP 200・25443B・11897ms・重试1次后成功",
+          "detail": "HTTP 200・25443B・12008ms・重试1次后成功",
           "attempts": 2
         },
         {
@@ -52,10 +52,10 @@
           "method": "GET",
           "url": "https://base64kit.com/base64-decode/",
           "status": 200,
-          "ms": 783,
+          "ms": 785,
           "bytes": 26710,
           "grade": "pass",
-          "detail": "HTTP 200・26710B・783ms",
+          "detail": "HTTP 200・26710B・785ms",
           "attempts": 1
         },
         {
@@ -65,10 +65,10 @@
           "method": "GET",
           "url": "https://base64kit.com/base64-encoder/",
           "status": 200,
-          "ms": 309,
+          "ms": 316,
           "bytes": 22140,
           "grade": "pass",
-          "detail": "HTTP 200・22140B・309ms",
+          "detail": "HTTP 200・22140B・316ms",
           "attempts": 1
         },
         {
@@ -91,10 +91,10 @@
           "method": "GET",
           "url": "https://base64kit.com/about/",
           "status": 200,
-          "ms": 281,
+          "ms": 325,
           "bytes": 16869,
           "grade": "pass",
-          "detail": "HTTP 200・16869B・281ms",
+          "detail": "HTTP 200・16869B・325ms",
           "attempts": 1
         },
         {
@@ -104,31 +104,31 @@
           "method": "GET",
           "url": "https://base64kit.com/",
           "status": 200,
-          "ms": 1225,
+          "ms": 1364,
           "bytes": null,
           "grade": "pass",
-          "detail": "3/3 个资源 200（273ms/660ms/292ms）",
+          "detail": "3/3 个资源 200（290ms/786ms/288ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/assets/style.css",
                 "status": 200,
-                "ms": 273,
+                "ms": 290,
                 "contentType": "text/css; charset=utf-8",
                 "error": ""
               },
               {
                 "url": "/assets/tool.js",
                 "status": 200,
-                "ms": 660,
+                "ms": 786,
                 "contentType": "application/javascript",
                 "error": ""
               },
               {
                 "url": "/assets/consent.js",
                 "status": 200,
-                "ms": 292,
+                "ms": 288,
                 "contentType": "application/javascript",
                 "error": ""
               }
@@ -142,10 +142,10 @@
           "method": "GET",
           "url": "https://base64kit.com/sitemap.xml",
           "status": 200,
-          "ms": 239,
+          "ms": 289,
           "bytes": null,
           "grade": "pass",
-          "detail": "8 个 URL（下限 6）・239ms",
+          "detail": "8 个 URL（下限 6）・289ms",
           "attempts": 0,
           "evidence": {
             "locCount": 8,
@@ -163,10 +163,10 @@
           "method": "GET",
           "url": "https://base64kit.com/robots.txt",
           "status": 200,
-          "ms": 284,
+          "ms": 262,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・284ms",
+          "detail": "200・含 Sitemap 行・262ms",
           "attempts": 0
         },
         {
@@ -176,7 +176,7 @@
           "method": "GET",
           "url": "https://www.base64kit.com/",
           "status": 301,
-          "ms": 1041,
+          "ms": 1102,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://base64kit.com/",
@@ -189,14 +189,14 @@
           "method": "TLS",
           "url": "https://base64kit.com/",
           "status": null,
-          "ms": 415,
+          "ms": 487,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-07（剩 69 天）",
+          "detail": "有效至 2027-02-07（剩 68 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-07",
-            "days": 69,
+            "days": 68,
             "issuer": "Google Trust Services"
           }
         }
@@ -219,7 +219,7 @@
         "skipped": 0,
         "total": 10
       },
-      "durationMs": 13887,
+      "durationMs": 16424,
       "homeStatus": 200,
       "checks": [
         {
@@ -229,10 +229,10 @@
           "method": "GET",
           "url": "https://prettyxml.com/",
           "status": 200,
-          "ms": 11454,
+          "ms": 11980,
           "bytes": 21692,
           "grade": "pass",
-          "detail": "HTTP 200・21692B・11454ms・重试1次后成功",
+          "detail": "HTTP 200・21692B・11980ms・重试1次后成功",
           "attempts": 2
         },
         {
@@ -242,10 +242,10 @@
           "method": "GET",
           "url": "https://prettyxml.com/xml-formatter/",
           "status": 200,
-          "ms": 470,
+          "ms": 686,
           "bytes": 34359,
           "grade": "pass",
-          "detail": "HTTP 200・34359B・470ms",
+          "detail": "HTTP 200・34359B・686ms",
           "attempts": 1
         },
         {
@@ -255,10 +255,10 @@
           "method": "GET",
           "url": "https://prettyxml.com/xml-validator/",
           "status": 200,
-          "ms": 191,
+          "ms": 258,
           "bytes": 27866,
           "grade": "pass",
-          "detail": "HTTP 200・27866B・191ms",
+          "detail": "HTTP 200・27866B・258ms",
           "attempts": 1
         },
         {
@@ -268,10 +268,10 @@
           "method": "GET",
           "url": "https://prettyxml.com/xml-minifier/",
           "status": 200,
-          "ms": 144,
+          "ms": 255,
           "bytes": 20713,
           "grade": "pass",
-          "detail": "HTTP 200・20713B・144ms",
+          "detail": "HTTP 200・20713B・255ms",
           "attempts": 1
         },
         {
@@ -281,10 +281,10 @@
           "method": "GET",
           "url": "https://prettyxml.com/about/",
           "status": 200,
-          "ms": 187,
+          "ms": 241,
           "bytes": 18251,
           "grade": "pass",
-          "detail": "HTTP 200・18251B・187ms",
+          "detail": "HTTP 200・18251B・241ms",
           "attempts": 1
         },
         {
@@ -294,31 +294,31 @@
           "method": "GET",
           "url": "https://prettyxml.com/",
           "status": 200,
-          "ms": 727,
+          "ms": 1261,
           "bytes": null,
           "grade": "pass",
-          "detail": "3/3 个资源 200（148ms/324ms/255ms）",
+          "detail": "3/3 个资源 200（236ms/788ms/237ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/assets/style.css",
                 "status": 200,
-                "ms": 148,
+                "ms": 236,
                 "contentType": "text/css; charset=utf-8",
                 "error": ""
               },
               {
                 "url": "/assets/xml-core.js",
                 "status": 200,
-                "ms": 324,
+                "ms": 788,
                 "contentType": "application/javascript",
                 "error": ""
               },
               {
                 "url": "/assets/tool.js",
                 "status": 200,
-                "ms": 255,
+                "ms": 237,
                 "contentType": "application/javascript",
                 "error": ""
               }
@@ -332,10 +332,10 @@
           "method": "GET",
           "url": "https://prettyxml.com/sitemap.xml",
           "status": 200,
-          "ms": 151,
+          "ms": 300,
           "bytes": null,
           "grade": "pass",
-          "detail": "8 个 URL（下限 6）・151ms",
+          "detail": "8 个 URL（下限 6）・300ms",
           "attempts": 0,
           "evidence": {
             "locCount": 8,
@@ -353,10 +353,10 @@
           "method": "GET",
           "url": "https://prettyxml.com/robots.txt",
           "status": 200,
-          "ms": 154,
+          "ms": 249,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・154ms",
+          "detail": "200・含 Sitemap 行・249ms",
           "attempts": 0
         },
         {
@@ -366,7 +366,7 @@
           "method": "GET",
           "url": "https://www.prettyxml.com/",
           "status": 301,
-          "ms": 290,
+          "ms": 701,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://prettyxml.com/",
@@ -379,14 +379,14 @@
           "method": "TLS",
           "url": "https://prettyxml.com/",
           "status": null,
-          "ms": 115,
+          "ms": 485,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-07（剩 69 天）",
+          "detail": "有效至 2027-02-07（剩 68 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-07",
-            "days": 69,
+            "days": 68,
             "issuer": "Google Trust Services"
           }
         }
@@ -409,7 +409,7 @@
         "skipped": 0,
         "total": 12
       },
-      "durationMs": 15799,
+      "durationMs": 16720,
       "homeStatus": 200,
       "checks": [
         {
@@ -419,10 +419,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/",
           "status": 200,
-          "ms": 12600,
+          "ms": 12438,
           "bytes": 126173,
           "grade": "pass",
-          "detail": "HTTP 200・126173B・12600ms・重试1次后成功",
+          "detail": "HTTP 200・126173B・12438ms・重试1次后成功",
           "attempts": 2
         },
         {
@@ -432,10 +432,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/pricing",
           "status": 200,
-          "ms": 731,
+          "ms": 979,
           "bytes": 83674,
           "grade": "pass",
-          "detail": "HTTP 200・83674B・731ms",
+          "detail": "HTTP 200・83674B・979ms",
           "attempts": 1
         },
         {
@@ -445,10 +445,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/ai-vocal-remover",
           "status": 200,
-          "ms": 175,
+          "ms": 152,
           "bytes": 119466,
           "grade": "pass",
-          "detail": "HTTP 200・119466B・175ms",
+          "detail": "HTTP 200・119466B・152ms",
           "attempts": 1
         },
         {
@@ -458,10 +458,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/how-it-works",
           "status": 200,
-          "ms": 145,
+          "ms": 165,
           "bytes": 77039,
           "grade": "pass",
-          "detail": "HTTP 200・77039B・145ms",
+          "detail": "HTTP 200・77039B・165ms",
           "attempts": 1
         },
         {
@@ -471,10 +471,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/orders",
           "status": 200,
-          "ms": 136,
+          "ms": 118,
           "bytes": 31978,
           "grade": "pass",
-          "detail": "HTTP 200・31978B・136ms",
+          "detail": "HTTP 200・31978B・118ms",
           "attempts": 1
         },
         {
@@ -484,31 +484,31 @@
           "method": "GET",
           "url": "https://stemextractor.com/",
           "status": 200,
-          "ms": 508,
+          "ms": 552,
           "bytes": null,
           "grade": "pass",
-          "detail": "3/3 个资源 200（115ms/267ms/126ms）",
+          "detail": "3/3 个资源 200（100ms/349ms/103ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/_next/static/css/800ff7fdfd43721c.css",
                 "status": 200,
-                "ms": 115,
+                "ms": 100,
                 "contentType": "text/css",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/webpack-867f939c581c01a3.js",
                 "status": 200,
-                "ms": 267,
+                "ms": 349,
                 "contentType": "text/javascript",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/87c73c54-94dfd33dd614faf8.js",
                 "status": 200,
-                "ms": 126,
+                "ms": 103,
                 "contentType": "text/javascript",
                 "error": ""
               }
@@ -522,10 +522,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/api/version",
           "status": 200,
-          "ms": 515,
+          "ms": 704,
           "bytes": null,
           "grade": "pass",
-          "detail": "HTTP 200・JSON ok・status=ok・515ms",
+          "detail": "HTTP 200・JSON ok・status=ok・704ms",
           "attempts": 1
         },
         {
@@ -535,10 +535,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/api/health",
           "status": 200,
-          "ms": 109,
+          "ms": 162,
           "bytes": null,
           "grade": "pass",
-          "detail": "HTTP 200・JSON ok・status=ok・109ms",
+          "detail": "HTTP 200・JSON ok・status=ok・162ms",
           "attempts": 1
         },
         {
@@ -548,10 +548,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/sitemap.xml",
           "status": 200,
-          "ms": 77,
+          "ms": 121,
           "bytes": null,
           "grade": "pass",
-          "detail": "16 个 URL（下限 12）・77ms",
+          "detail": "16 个 URL（下限 12）・121ms",
           "attempts": 0,
           "evidence": {
             "locCount": 16,
@@ -569,10 +569,10 @@
           "method": "GET",
           "url": "https://stemextractor.com/robots.txt",
           "status": 200,
-          "ms": 96,
+          "ms": 114,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・96ms",
+          "detail": "200・含 Sitemap 行・114ms",
           "attempts": 0
         },
         {
@@ -582,7 +582,7 @@
           "method": "GET",
           "url": "https://www.stemextractor.com/",
           "status": 301,
-          "ms": 593,
+          "ms": 1095,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://stemextractor.com/",
@@ -595,14 +595,14 @@
           "method": "TLS",
           "url": "https://stemextractor.com/",
           "status": null,
-          "ms": 111,
+          "ms": 116,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-10（剩 72 天）",
+          "detail": "有效至 2027-02-10（剩 71 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-10",
-            "days": 72,
+            "days": 71,
             "issuer": "Google Trust Services"
           }
         }
@@ -625,7 +625,7 @@
         "skipped": 0,
         "total": 11
       },
-      "durationMs": 6617,
+      "durationMs": 5987,
       "homeStatus": 200,
       "checks": [
         {
@@ -635,10 +635,10 @@
           "method": "GET",
           "url": "https://headshotsnap.com/",
           "status": 200,
-          "ms": 1536,
+          "ms": 1588,
           "bytes": 150751,
           "grade": "pass",
-          "detail": "HTTP 200・150751B・1536ms",
+          "detail": "HTTP 200・150751B・1588ms",
           "attempts": 1
         },
         {
@@ -648,10 +648,10 @@
           "method": "GET",
           "url": "https://headshotsnap.com/pricing",
           "status": 200,
-          "ms": 294,
+          "ms": 340,
           "bytes": 90557,
           "grade": "pass",
-          "detail": "HTTP 200・90557B・294ms",
+          "detail": "HTTP 200・90557B・340ms",
           "attempts": 1
         },
         {
@@ -661,10 +661,10 @@
           "method": "GET",
           "url": "https://headshotsnap.com/orders",
           "status": 200,
-          "ms": 271,
+          "ms": 248,
           "bytes": 22739,
           "grade": "pass",
-          "detail": "HTTP 200・22739B・271ms",
+          "detail": "HTTP 200・22739B・248ms",
           "attempts": 1
         },
         {
@@ -674,10 +674,10 @@
           "method": "GET",
           "url": "https://headshotsnap.com/terms",
           "status": 200,
-          "ms": 264,
+          "ms": 256,
           "bytes": 39986,
           "grade": "pass",
-          "detail": "HTTP 200・39986B・264ms",
+          "detail": "HTTP 200・39986B・256ms",
           "attempts": 1
         },
         {
@@ -687,31 +687,31 @@
           "method": "GET",
           "url": "https://headshotsnap.com/",
           "status": 200,
-          "ms": 1102,
+          "ms": 1072,
           "bytes": null,
           "grade": "pass",
-          "detail": "3/3 个资源 200（234ms/629ms/239ms）",
+          "detail": "3/3 个资源 200（217ms/642ms/213ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/_next/static/css/6a2470775f99eaeb.css",
                 "status": 200,
-                "ms": 234,
+                "ms": 217,
                 "contentType": "text/css",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/webpack-867f939c581c01a3.js",
                 "status": 200,
-                "ms": 629,
+                "ms": 642,
                 "contentType": "text/javascript",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/87c73c54-94dfd33dd614faf8.js",
                 "status": 200,
-                "ms": 239,
+                "ms": 213,
                 "contentType": "text/javascript",
                 "error": ""
               }
@@ -725,10 +725,10 @@
           "method": "GET",
           "url": "https://headshotsnap.com/api/version",
           "status": 200,
-          "ms": 657,
+          "ms": 517,
           "bytes": null,
           "grade": "pass",
-          "detail": "HTTP 200・JSON ok・status=ok・657ms",
+          "detail": "HTTP 200・JSON ok・status=ok・517ms",
           "attempts": 1
         },
         {
@@ -738,10 +738,10 @@
           "method": "GET",
           "url": "https://headshotsnap.com/api/health",
           "status": 200,
-          "ms": 233,
+          "ms": 232,
           "bytes": null,
           "grade": "pass",
-          "detail": "HTTP 200・JSON ok・status=ok・233ms",
+          "detail": "HTTP 200・JSON ok・status=ok・232ms",
           "attempts": 1
         },
         {
@@ -751,10 +751,10 @@
           "method": "GET",
           "url": "https://headshotsnap.com/sitemap.xml",
           "status": 200,
-          "ms": 234,
+          "ms": 249,
           "bytes": null,
           "grade": "pass",
-          "detail": "15 个 URL（下限 10）・234ms",
+          "detail": "15 个 URL（下限 10）・249ms",
           "attempts": 0,
           "evidence": {
             "locCount": 15,
@@ -772,10 +772,10 @@
           "method": "GET",
           "url": "https://headshotsnap.com/robots.txt",
           "status": 200,
-          "ms": 225,
+          "ms": 239,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・225ms",
+          "detail": "200・含 Sitemap 行・239ms",
           "attempts": 0
         },
         {
@@ -785,7 +785,7 @@
           "method": "GET",
           "url": "https://www.headshotsnap.com/",
           "status": 301,
-          "ms": 1400,
+          "ms": 844,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://headshotsnap.com/",
@@ -798,14 +798,14 @@
           "method": "TLS",
           "url": "https://headshotsnap.com/",
           "status": null,
-          "ms": 401,
+          "ms": 400,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-10（剩 72 天）",
+          "detail": "有效至 2027-02-10（剩 71 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-10",
-            "days": 72,
+            "days": 71,
             "issuer": "Google Trust Services"
           }
         }
@@ -828,7 +828,7 @@
         "skipped": 0,
         "total": 11
       },
-      "durationMs": 6768,
+      "durationMs": 5899,
       "homeStatus": 200,
       "checks": [
         {
@@ -838,10 +838,10 @@
           "method": "GET",
           "url": "https://gethuemirror.com/",
           "status": 200,
-          "ms": 1404,
+          "ms": 1318,
           "bytes": 89814,
           "grade": "pass",
-          "detail": "HTTP 200・89814B・1404ms",
+          "detail": "HTTP 200・89814B・1318ms",
           "attempts": 1
         },
         {
@@ -851,10 +851,10 @@
           "method": "GET",
           "url": "https://gethuemirror.com/pricing",
           "status": 200,
-          "ms": 271,
-          "bytes": 48839,
+          "ms": 288,
+          "bytes": 48937,
           "grade": "pass",
-          "detail": "HTTP 200・48839B・271ms",
+          "detail": "HTTP 200・48937B・288ms",
           "attempts": 1
         },
         {
@@ -864,10 +864,10 @@
           "method": "GET",
           "url": "https://gethuemirror.com/styles/copper",
           "status": 200,
-          "ms": 263,
+          "ms": 284,
           "bytes": 60402,
           "grade": "pass",
-          "detail": "HTTP 200・60402B・263ms",
+          "detail": "HTTP 200・60402B・284ms",
           "attempts": 1
         },
         {
@@ -877,10 +877,10 @@
           "method": "GET",
           "url": "https://gethuemirror.com/orders",
           "status": 200,
-          "ms": 265,
+          "ms": 267,
           "bytes": 28041,
           "grade": "pass",
-          "detail": "HTTP 200・28041B・265ms",
+          "detail": "HTTP 200・28041B・267ms",
           "attempts": 1
         },
         {
@@ -890,31 +890,31 @@
           "method": "GET",
           "url": "https://gethuemirror.com/",
           "status": 200,
-          "ms": 1087,
+          "ms": 1069,
           "bytes": null,
           "grade": "pass",
-          "detail": "3/3 个资源 200（224ms/631ms/232ms）",
+          "detail": "3/3 个资源 200（227ms/620ms/222ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
-                "url": "/_next/static/css/5102a64d030f07a7.css",
+                "url": "/_next/static/css/ffac25a20738d866.css",
                 "status": 200,
-                "ms": 224,
+                "ms": 227,
                 "contentType": "text/css",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/webpack-867f939c581c01a3.js",
                 "status": 200,
-                "ms": 631,
+                "ms": 620,
                 "contentType": "text/javascript",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/87c73c54-94dfd33dd614faf8.js",
                 "status": 200,
-                "ms": 232,
+                "ms": 222,
                 "contentType": "text/javascript",
                 "error": ""
               }
@@ -928,7 +928,7 @@
           "method": "GET",
           "url": "https://gethuemirror.com/api/version",
           "status": 404,
-          "ms": 736,
+          "ms": 600,
           "bytes": null,
           "grade": "degraded",
           "detail": "HTTP 404（配置允许降级：404/500/502/503）",
@@ -941,7 +941,7 @@
           "method": "GET",
           "url": "https://gethuemirror.com/api/health",
           "status": 404,
-          "ms": 256,
+          "ms": 248,
           "bytes": null,
           "grade": "degraded",
           "detail": "HTTP 404（配置允许降级：404/500/502/503）",
@@ -954,13 +954,13 @@
           "method": "GET",
           "url": "https://gethuemirror.com/sitemap.xml",
           "status": 200,
-          "ms": 259,
+          "ms": 268,
           "bytes": null,
           "grade": "pass",
-          "detail": "8 个 URL（下限 6）・259ms",
+          "detail": "10 个 URL（下限 6）・268ms",
           "attempts": 0,
           "evidence": {
-            "locCount": 8,
+            "locCount": 10,
             "sample": [
               "https://gethuemirror.com",
               "https://gethuemirror.com/pricing",
@@ -975,10 +975,10 @@
           "method": "GET",
           "url": "https://gethuemirror.com/robots.txt",
           "status": 200,
-          "ms": 214,
+          "ms": 238,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・214ms",
+          "detail": "200・含 Sitemap 行・238ms",
           "attempts": 0
         },
         {
@@ -988,7 +988,7 @@
           "method": "GET",
           "url": "https://www.gethuemirror.com/",
           "status": 301,
-          "ms": 1611,
+          "ms": 920,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://gethuemirror.com/",
@@ -1001,14 +1001,14 @@
           "method": "TLS",
           "url": "https://gethuemirror.com/",
           "status": null,
-          "ms": 402,
+          "ms": 398,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-19（剩 81 天）",
+          "detail": "有效至 2027-02-19（剩 80 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-19",
-            "days": 81,
+            "days": 80,
             "issuer": "Google Trust Services"
           }
         }
@@ -1031,7 +1031,7 @@
         "skipped": 0,
         "total": 11
       },
-      "durationMs": 17265,
+      "durationMs": 6891,
       "homeStatus": 200,
       "checks": [
         {
@@ -1041,11 +1041,11 @@
           "method": "GET",
           "url": "https://getyardcanvas.com/",
           "status": 200,
-          "ms": 12199,
+          "ms": 1435,
           "bytes": 90391,
           "grade": "pass",
-          "detail": "HTTP 200・90391B・12199ms・重试1次后成功",
-          "attempts": 2
+          "detail": "HTTP 200・90391B・1435ms",
+          "attempts": 1
         },
         {
           "id": "page:/pricing",
@@ -1054,10 +1054,10 @@
           "method": "GET",
           "url": "https://getyardcanvas.com/pricing",
           "status": 200,
-          "ms": 256,
+          "ms": 283,
           "bytes": 49312,
           "grade": "pass",
-          "detail": "HTTP 200・49312B・256ms",
+          "detail": "HTTP 200・49312B・283ms",
           "attempts": 1
         },
         {
@@ -1067,10 +1067,10 @@
           "method": "GET",
           "url": "https://getyardcanvas.com/styles/cottage",
           "status": 200,
-          "ms": 282,
+          "ms": 281,
           "bytes": 61518,
           "grade": "pass",
-          "detail": "HTTP 200・61518B・282ms",
+          "detail": "HTTP 200・61518B・281ms",
           "attempts": 1
         },
         {
@@ -1080,10 +1080,10 @@
           "method": "GET",
           "url": "https://getyardcanvas.com/orders",
           "status": 200,
-          "ms": 237,
+          "ms": 278,
           "bytes": 28188,
           "grade": "pass",
-          "detail": "HTTP 200・28188B・237ms",
+          "detail": "HTTP 200・28188B・278ms",
           "attempts": 1
         },
         {
@@ -1093,31 +1093,31 @@
           "method": "GET",
           "url": "https://getyardcanvas.com/",
           "status": 200,
-          "ms": 1070,
+          "ms": 1147,
           "bytes": null,
           "grade": "pass",
-          "detail": "3/3 个资源 200（227ms/598ms/245ms）",
+          "detail": "3/3 个资源 200（209ms/663ms/275ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/_next/static/css/5102a64d030f07a7.css",
                 "status": 200,
-                "ms": 227,
+                "ms": 209,
                 "contentType": "text/css",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/webpack-867f939c581c01a3.js",
                 "status": 200,
-                "ms": 598,
+                "ms": 663,
                 "contentType": "text/javascript",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/87c73c54-94dfd33dd614faf8.js",
                 "status": 200,
-                "ms": 245,
+                "ms": 275,
                 "contentType": "text/javascript",
                 "error": ""
               }
@@ -1131,7 +1131,7 @@
           "method": "GET",
           "url": "https://getyardcanvas.com/api/version",
           "status": 404,
-          "ms": 643,
+          "ms": 1064,
           "bytes": null,
           "grade": "degraded",
           "detail": "HTTP 404（配置允许降级：404/500/502/503）",
@@ -1144,7 +1144,7 @@
           "method": "GET",
           "url": "https://getyardcanvas.com/api/health",
           "status": 404,
-          "ms": 259,
+          "ms": 280,
           "bytes": null,
           "grade": "degraded",
           "detail": "HTTP 404（配置允许降级：404/500/502/503）",
@@ -1178,10 +1178,10 @@
           "method": "GET",
           "url": "https://getyardcanvas.com/robots.txt",
           "status": 200,
-          "ms": 231,
+          "ms": 212,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・231ms",
+          "detail": "200・含 Sitemap 行・212ms",
           "attempts": 0
         },
         {
@@ -1191,7 +1191,7 @@
           "method": "GET",
           "url": "https://www.getyardcanvas.com/",
           "status": 301,
-          "ms": 1140,
+          "ms": 1253,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://getyardcanvas.com/",
@@ -1204,14 +1204,14 @@
           "method": "TLS",
           "url": "https://getyardcanvas.com/",
           "status": null,
-          "ms": 700,
+          "ms": 410,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-19（剩 81 天）",
+          "detail": "有效至 2027-02-19（剩 80 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-19",
-            "days": 81,
+            "days": 80,
             "issuer": "Google Trust Services"
           }
         }
@@ -1234,7 +1234,7 @@
         "skipped": 0,
         "total": 12
       },
-      "durationMs": 5361,
+      "durationMs": 17220,
       "homeStatus": 200,
       "checks": [
         {
@@ -1244,10 +1244,10 @@
           "method": "GET",
           "url": "https://yuezi.hk/",
           "status": 200,
-          "ms": 917,
+          "ms": 1150,
           "bytes": 28279,
           "grade": "pass",
-          "detail": "HTTP 200・28279B・917ms",
+          "detail": "HTTP 200・28279B・1150ms",
           "attempts": 1
         },
         {
@@ -1257,10 +1257,10 @@
           "method": "GET",
           "url": "https://yuezi.hk/contact/",
           "status": 200,
-          "ms": 278,
+          "ms": 305,
           "bytes": 9784,
           "grade": "pass",
-          "detail": "HTTP 200・9784B・278ms",
+          "detail": "HTTP 200・9784B・305ms",
           "attempts": 1
         },
         {
@@ -1270,10 +1270,10 @@
           "method": "GET",
           "url": "https://yuezi.hk/causeway-bay/",
           "status": 200,
-          "ms": 265,
+          "ms": 306,
           "bytes": 14232,
           "grade": "pass",
-          "detail": "HTTP 200・14232B・265ms",
+          "detail": "HTTP 200・14232B・306ms",
           "attempts": 1
         },
         {
@@ -1283,10 +1283,10 @@
           "method": "GET",
           "url": "https://yuezi.hk/price/",
           "status": 200,
-          "ms": 266,
+          "ms": 306,
           "bytes": 16964,
           "grade": "pass",
-          "detail": "HTTP 200・16964B・266ms",
+          "detail": "HTTP 200・16964B・306ms",
           "attempts": 1
         },
         {
@@ -1296,10 +1296,10 @@
           "method": "GET",
           "url": "https://yuezi.hk/privacy/",
           "status": 200,
-          "ms": 245,
+          "ms": 305,
           "bytes": 7722,
           "grade": "pass",
-          "detail": "HTTP 200・7722B・245ms",
+          "detail": "HTTP 200・7722B・305ms",
           "attempts": 1
         },
         {
@@ -1309,24 +1309,24 @@
           "method": "GET",
           "url": "https://yuezi.hk/",
           "status": 200,
-          "ms": 986,
+          "ms": 1022,
           "bytes": null,
           "grade": "pass",
-          "detail": "2/2 个资源 200（204ms/782ms）",
+          "detail": "2/2 个资源 200（264ms/758ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/assets/style.css?v=76179cbe-7246f213",
                 "status": 200,
-                "ms": 204,
+                "ms": 264,
                 "contentType": "text/css; charset=utf-8",
                 "error": ""
               },
               {
                 "url": "/assets/app.js?v=76179cbe-7246f213",
                 "status": 200,
-                "ms": 782,
+                "ms": 758,
                 "contentType": "application/javascript",
                 "error": ""
               }
@@ -1340,10 +1340,10 @@
           "method": "GET",
           "url": "https://yuezi.hk/sitemap.xml",
           "status": 200,
-          "ms": 231,
+          "ms": 287,
           "bytes": null,
           "grade": "pass",
-          "detail": "31 个 URL（下限 25）・231ms",
+          "detail": "31 个 URL（下限 25）・287ms",
           "attempts": 0,
           "evidence": {
             "locCount": 31,
@@ -1361,10 +1361,10 @@
           "method": "GET",
           "url": "https://yuezi.hk/robots.txt",
           "status": 200,
-          "ms": 240,
+          "ms": 285,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・240ms",
+          "detail": "200・含 Sitemap 行・285ms",
           "attempts": 0
         },
         {
@@ -1374,11 +1374,11 @@
           "method": "GET",
           "url": "https://www.yuezi.hk/",
           "status": 301,
-          "ms": 1019,
+          "ms": 11696,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://yuezi.hk/",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "id": "ssl:证书",
@@ -1387,14 +1387,14 @@
           "method": "TLS",
           "url": "https://yuezi.hk/",
           "status": null,
-          "ms": 402,
+          "ms": 500,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-10（剩 72 天）",
+          "detail": "有效至 2027-02-10（剩 71 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-10",
-            "days": 72,
+            "days": 71,
             "issuer": "Google Trust Services"
           }
         },
@@ -1428,7 +1428,7 @@
           "method": "GET",
           "url": "https://yuezi.hk/contact/",
           "status": 200,
-          "ms": 251,
+          "ms": 274,
           "bytes": null,
           "grade": "pass",
           "detail": "邮箱走 Cloudflare email-protection；未发现明文邮箱/电话（不显示电话可接受）",
@@ -1458,7 +1458,7 @@
         "skipped": 0,
         "total": 12
       },
-      "durationMs": 5447,
+      "durationMs": 16942,
       "homeStatus": 200,
       "checks": [
         {
@@ -1468,10 +1468,10 @@
           "method": "GET",
           "url": "https://fitout.hk/",
           "status": 200,
-          "ms": 947,
+          "ms": 1171,
           "bytes": 43296,
           "grade": "pass",
-          "detail": "HTTP 200・43296B・947ms",
+          "detail": "HTTP 200・43296B・1171ms",
           "attempts": 1
         },
         {
@@ -1481,10 +1481,10 @@
           "method": "GET",
           "url": "https://fitout.hk/contact/",
           "status": 200,
-          "ms": 268,
+          "ms": 311,
           "bytes": 10159,
           "grade": "pass",
-          "detail": "HTTP 200・10159B・268ms",
+          "detail": "HTTP 200・10159B・311ms",
           "attempts": 1
         },
         {
@@ -1494,10 +1494,10 @@
           "method": "GET",
           "url": "https://fitout.hk/price/",
           "status": 200,
-          "ms": 349,
+          "ms": 315,
           "bytes": 11536,
           "grade": "pass",
-          "detail": "HTTP 200・11536B・349ms",
+          "detail": "HTTP 200・11536B・315ms",
           "attempts": 1
         },
         {
@@ -1507,10 +1507,10 @@
           "method": "GET",
           "url": "https://fitout.hk/kwun-tong/",
           "status": 200,
-          "ms": 334,
+          "ms": 272,
           "bytes": 19611,
           "grade": "pass",
-          "detail": "HTTP 200・19611B・334ms",
+          "detail": "HTTP 200・19611B・272ms",
           "attempts": 1
         },
         {
@@ -1520,10 +1520,10 @@
           "method": "GET",
           "url": "https://fitout.hk/faq/",
           "status": 200,
-          "ms": 298,
+          "ms": 309,
           "bytes": 10257,
           "grade": "pass",
-          "detail": "HTTP 200・10257B・298ms",
+          "detail": "HTTP 200・10257B・309ms",
           "attempts": 1
         },
         {
@@ -1533,24 +1533,24 @@
           "method": "GET",
           "url": "https://fitout.hk/",
           "status": 200,
-          "ms": 861,
+          "ms": 892,
           "bytes": null,
           "grade": "pass",
-          "detail": "2/2 个资源 200（231ms/630ms）",
+          "detail": "2/2 个资源 200（214ms/678ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/assets/style.css?v=357719d9-5362066a",
                 "status": 200,
-                "ms": 231,
+                "ms": 214,
                 "contentType": "text/css; charset=utf-8",
                 "error": ""
               },
               {
                 "url": "/assets/app.js?v=357719d9-5362066a",
                 "status": 200,
-                "ms": 630,
+                "ms": 678,
                 "contentType": "application/javascript",
                 "error": ""
               }
@@ -1564,10 +1564,10 @@
           "method": "GET",
           "url": "https://fitout.hk/sitemap.xml",
           "status": 200,
-          "ms": 280,
+          "ms": 264,
           "bytes": null,
           "grade": "pass",
-          "detail": "47 个 URL（下限 40）・280ms",
+          "detail": "47 个 URL（下限 40）・264ms",
           "attempts": 0,
           "evidence": {
             "locCount": 47,
@@ -1585,10 +1585,10 @@
           "method": "GET",
           "url": "https://fitout.hk/robots.txt",
           "status": 200,
-          "ms": 305,
+          "ms": 263,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・305ms",
+          "detail": "200・含 Sitemap 行・263ms",
           "attempts": 0
         },
         {
@@ -1598,11 +1598,11 @@
           "method": "GET",
           "url": "https://www.fitout.hk/",
           "status": 301,
-          "ms": 855,
+          "ms": 11754,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://fitout.hk/",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "id": "ssl:证书",
@@ -1611,14 +1611,14 @@
           "method": "TLS",
           "url": "https://fitout.hk/",
           "status": null,
-          "ms": 384,
+          "ms": 385,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-10（剩 72 天）",
+          "detail": "有效至 2027-02-10（剩 71 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-10",
-            "days": 72,
+            "days": 71,
             "issuer": "Google Trust Services"
           }
         },
@@ -1652,7 +1652,7 @@
           "method": "GET",
           "url": "https://fitout.hk/contact/",
           "status": 200,
-          "ms": 288,
+          "ms": 283,
           "bytes": null,
           "grade": "pass",
           "detail": "邮箱走 Cloudflare email-protection；未发现明文邮箱/电话（不显示电话可接受）",
@@ -1672,17 +1672,17 @@
       "domain": "tidycontracts.com",
       "archetype": "PAID_TOOL",
       "expectedStatus": "PAUSED",
-      "status": "degraded",
+      "status": "warn",
       "ok": true,
       "counts": {
-        "pass": 10,
-        "warn": 0,
+        "pass": 9,
+        "warn": 1,
         "degraded": 1,
         "fail": 0,
         "skipped": 0,
         "total": 11
       },
-      "durationMs": 7928,
+      "durationMs": 32078,
       "homeStatus": 200,
       "checks": [
         {
@@ -1692,10 +1692,10 @@
           "method": "GET",
           "url": "https://tidycontracts.com/en",
           "status": 200,
-          "ms": 1517,
+          "ms": 2230,
           "bytes": 54577,
           "grade": "pass",
-          "detail": "HTTP 200・54577B・1517ms",
+          "detail": "HTTP 200・54577B・2230ms",
           "attempts": 1
         },
         {
@@ -1705,10 +1705,10 @@
           "method": "GET",
           "url": "https://tidycontracts.com/en/pricing",
           "status": 200,
-          "ms": 298,
+          "ms": 494,
           "bytes": 33779,
           "grade": "pass",
-          "detail": "HTTP 200・33779B・298ms",
+          "detail": "HTTP 200・33779B・494ms",
           "attempts": 1
         },
         {
@@ -1718,10 +1718,10 @@
           "method": "GET",
           "url": "https://tidycontracts.com/en/review",
           "status": 200,
-          "ms": 282,
+          "ms": 365,
           "bytes": 38589,
           "grade": "pass",
-          "detail": "HTTP 200・38589B・282ms",
+          "detail": "HTTP 200・38589B・365ms",
           "attempts": 1
         },
         {
@@ -1731,10 +1731,10 @@
           "method": "GET",
           "url": "https://tidycontracts.com/en/guides",
           "status": 200,
-          "ms": 300,
+          "ms": 432,
           "bytes": 24547,
           "grade": "pass",
-          "detail": "HTTP 200・24547B・300ms",
+          "detail": "HTTP 200・24547B・432ms",
           "attempts": 1
         },
         {
@@ -1744,31 +1744,31 @@
           "method": "GET",
           "url": "https://tidycontracts.com/en",
           "status": 200,
-          "ms": 1188,
+          "ms": 11128,
           "bytes": null,
-          "grade": "pass",
-          "detail": "3/3 个资源 200（226ms/669ms/293ms）",
+          "grade": "warn",
+          "detail": "1/3 个资源异常：/_next/static/chunks/webpack-595d242d702b0aa7.js→timeout",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/_next/static/css/424c019126fd8ede.css",
                 "status": 200,
-                "ms": 226,
+                "ms": 331,
                 "contentType": "text/css",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/webpack-595d242d702b0aa7.js",
-                "status": 200,
-                "ms": 669,
-                "contentType": "text/javascript",
-                "error": ""
+                "status": 0,
+                "ms": 10007,
+                "contentType": "",
+                "error": "timeout"
               },
               {
                 "url": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
                 "status": 200,
-                "ms": 293,
+                "ms": 790,
                 "contentType": "text/javascript",
                 "error": ""
               }
@@ -1782,10 +1782,10 @@
           "method": "GET",
           "url": "https://tidycontracts.com/api/version",
           "status": 200,
-          "ms": 645,
+          "ms": 2698,
           "bytes": null,
           "grade": "pass",
-          "detail": "HTTP 200・JSON ok・645ms",
+          "detail": "HTTP 200・JSON ok・2698ms",
           "attempts": 1
         },
         {
@@ -1795,7 +1795,7 @@
           "method": "GET",
           "url": "https://tidycontracts.com/api/health",
           "status": 404,
-          "ms": 1043,
+          "ms": 1496,
           "bytes": null,
           "grade": "degraded",
           "detail": "HTTP 404（配置允许降级：404/500/502/503）",
@@ -1808,10 +1808,10 @@
           "method": "GET",
           "url": "https://tidycontracts.com/sitemap.xml",
           "status": 200,
-          "ms": 377,
+          "ms": 302,
           "bytes": null,
           "grade": "pass",
-          "detail": "57 个 URL（下限 45）・377ms",
+          "detail": "57 个 URL（下限 45）・302ms",
           "attempts": 0,
           "evidence": {
             "locCount": 57,
@@ -1829,10 +1829,10 @@
           "method": "GET",
           "url": "https://tidycontracts.com/robots.txt",
           "status": 200,
-          "ms": 284,
+          "ms": 245,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・284ms",
+          "detail": "200・含 Sitemap 行・245ms",
           "attempts": 0
         },
         {
@@ -1842,11 +1842,11 @@
           "method": "GET",
           "url": "https://www.tidycontracts.com/",
           "status": 301,
-          "ms": 1566,
+          "ms": 12227,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://tidycontracts.com/",
-          "attempts": 1
+          "attempts": 2
         },
         {
           "id": "ssl:证书",
@@ -1855,14 +1855,14 @@
           "method": "TLS",
           "url": "https://tidycontracts.com/",
           "status": null,
-          "ms": 427,
+          "ms": 457,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-26（剩 89 天）",
+          "detail": "有效至 2027-02-26（剩 88 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-26",
-            "days": 89,
+            "days": 88,
             "issuer": "Let's Encrypt"
           }
         }
@@ -1885,7 +1885,7 @@
         "skipped": 0,
         "total": 10
       },
-      "durationMs": 17125,
+      "durationMs": 15938,
       "homeStatus": 200,
       "checks": [
         {
@@ -1895,10 +1895,10 @@
           "method": "GET",
           "url": "https://moverscope.com/",
           "status": 200,
-          "ms": 905,
+          "ms": 957,
           "bytes": 61646,
           "grade": "pass",
-          "detail": "HTTP 200・61646B・905ms",
+          "detail": "HTTP 200・61646B・957ms",
           "attempts": 1
         },
         {
@@ -1908,10 +1908,10 @@
           "method": "GET",
           "url": "https://moverscope.com/movers/",
           "status": 200,
-          "ms": 499,
+          "ms": 286,
           "bytes": 51294,
           "grade": "pass",
-          "detail": "HTTP 200・51294B・499ms",
+          "detail": "HTTP 200・51294B・286ms",
           "attempts": 1
         },
         {
@@ -1921,10 +1921,10 @@
           "method": "GET",
           "url": "https://moverscope.com/cost/",
           "status": 200,
-          "ms": 443,
+          "ms": 289,
           "bytes": 61494,
           "grade": "pass",
-          "detail": "HTTP 200・61494B・443ms",
+          "detail": "HTTP 200・61494B・289ms",
           "attempts": 1
         },
         {
@@ -1934,10 +1934,10 @@
           "method": "GET",
           "url": "https://moverscope.com/movers/ca/los-angeles/",
           "status": 200,
-          "ms": 599,
+          "ms": 276,
           "bytes": 69110,
           "grade": "pass",
-          "detail": "HTTP 200・69110B・599ms",
+          "detail": "HTTP 200・69110B・276ms",
           "attempts": 1
         },
         {
@@ -1947,10 +1947,10 @@
           "method": "GET",
           "url": "https://moverscope.com/methodology/",
           "status": 200,
-          "ms": 433,
+          "ms": 263,
           "bytes": 16641,
           "grade": "pass",
-          "detail": "HTTP 200・16641B・433ms",
+          "detail": "HTTP 200・16641B・263ms",
           "attempts": 1
         },
         {
@@ -1960,31 +1960,31 @@
           "method": "GET",
           "url": "https://moverscope.com/",
           "status": 200,
-          "ms": 1360,
+          "ms": 1186,
           "bytes": null,
           "grade": "pass",
-          "detail": "3/3 个资源 200（287ms/753ms/320ms）",
+          "detail": "3/3 个资源 200（264ms/661ms/261ms）",
           "attempts": 0,
           "evidence": {
             "assets": [
               {
                 "url": "/_next/static/css/4cc67246e19cc0bf.css",
                 "status": 200,
-                "ms": 287,
+                "ms": 264,
                 "contentType": "text/css; charset=utf-8",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/webpack-2b4d7c5d580743fd.js",
                 "status": 200,
-                "ms": 753,
+                "ms": 661,
                 "contentType": "application/javascript",
                 "error": ""
               },
               {
                 "url": "/_next/static/chunks/4bd1b696-c7408084347438ae.js",
                 "status": 200,
-                "ms": 320,
+                "ms": 261,
                 "contentType": "application/javascript",
                 "error": ""
               }
@@ -1998,10 +1998,10 @@
           "method": "GET",
           "url": "https://moverscope.com/sitemap.xml",
           "status": 200,
-          "ms": 303,
+          "ms": 276,
           "bytes": null,
           "grade": "pass",
-          "detail": "2832 个 URL（下限 2500）・303ms",
+          "detail": "2832 个 URL（下限 2500）・276ms",
           "attempts": 0,
           "evidence": {
             "locCount": 2832,
@@ -2019,10 +2019,10 @@
           "method": "GET",
           "url": "https://moverscope.com/robots.txt",
           "status": 200,
-          "ms": 289,
+          "ms": 241,
           "bytes": null,
           "grade": "pass",
-          "detail": "200・含 Sitemap 行・289ms",
+          "detail": "200・含 Sitemap 行・241ms",
           "attempts": 0
         },
         {
@@ -2032,7 +2032,7 @@
           "method": "GET",
           "url": "https://www.moverscope.com/",
           "status": 301,
-          "ms": 11795,
+          "ms": 11675,
           "bytes": null,
           "grade": "pass",
           "detail": "301 → https://moverscope.com/",
@@ -2045,14 +2045,14 @@
           "method": "TLS",
           "url": "https://moverscope.com/",
           "status": null,
-          "ms": 494,
+          "ms": 485,
           "bytes": null,
           "grade": "pass",
-          "detail": "有效至 2027-02-22（剩 84 天）",
+          "detail": "有效至 2027-02-22（剩 83 天）",
           "attempts": 0,
           "evidence": {
             "validTo": "2027-02-22",
-            "days": 84,
+            "days": 83,
             "issuer": "Google Trust Services"
           }
         }
@@ -2063,15 +2063,15 @@
   "totals": {
     "sites": 10,
     "checks": 110,
-    "pass": 105,
-    "warn": 0,
+    "pass": 104,
+    "warn": 1,
     "degraded": 5,
     "fail": 0,
     "skipped": 0,
     "siteStatus": {
       "pass": 7,
-      "warn": 0,
-      "degraded": 3,
+      "warn": 1,
+      "degraded": 2,
       "fail": 0
     }
   },

@@ -1,0 +1,539 @@
+{
+ "at": "2026-12-01T02:00:00.900Z",
+ "sites": {
+  "yuezi": {
+   "domain": "yuezi.hk",
+   "totals": {
+    "clicks": 25,
+    "impressions": 797,
+    "ctr": 3.1,
+    "avgPosition": 28.8
+   },
+   "queries": [
+    {
+     "query": "saint bella",
+     "clicks": 3,
+     "impressions": 20
+    },
+    {
+     "query": "麗豪酒店月子中心好唔好",
+     "clicks": 3,
+     "impressions": 4
+    },
+    {
+     "query": "聖貝拉月子中心",
+     "clicks": 1,
+     "impressions": 11
+    },
+    {
+     "query": "saint bella hong kong",
+     "clicks": 1,
+     "impressions": 3
+    },
+    {
+     "query": "月子中心",
+     "clicks": 0,
+     "impressions": 44
+    },
+    {
+     "query": "陪月中心",
+     "clicks": 0,
+     "impressions": 29
+    },
+    {
+     "query": "產後 護理 中心",
+     "clicks": 0,
+     "impressions": 27
+    },
+    {
+     "query": "產後 月子 中心 價錢",
+     "clicks": 0,
+     "impressions": 26
+    },
+    {
+     "query": "產後 月子 中心",
+     "clicks": 0,
+     "impressions": 22
+    },
+    {
+     "query": "天恩月子中心價錢",
+     "clicks": 0,
+     "impressions": 20
+    }
+   ],
+   "error": null
+  },
+  "fitout": {
+   "domain": "fitout.hk",
+   "totals": {
+    "clicks": 14,
+    "impressions": 1510,
+    "ctr": 0.9,
+    "avgPosition": 40.3
+   },
+   "queries": [
+    {
+     "query": "distinct design 好 唔 好",
+     "clicks": 2,
+     "impressions": 10
+    },
+    {
+     "query": "公屋裝修",
+     "clicks": 1,
+     "impressions": 39
+    },
+    {
+     "query": "distinct design",
+     "clicks": 1,
+     "impressions": 30
+    },
+    {
+     "query": "屯門裝修公司推介",
+     "clicks": 1,
+     "impressions": 4
+    },
+    {
+     "query": "油漆價格",
+     "clicks": 1,
+     "impressions": 1
+    },
+    {
+     "query": "居屋裝修",
+     "clicks": 0,
+     "impressions": 58
+    },
+    {
+     "query": "元朗裝修公司",
+     "clicks": 0,
+     "impressions": 52
+    },
+    {
+     "query": "室內設計收費",
+     "clicks": 0,
+     "impressions": 44
+    },
+    {
+     "query": "室內設計圖費用",
+     "clicks": 0,
+     "impressions": 44
+    },
+    {
+     "query": "裝修報價",
+     "clicks": 0,
+     "impressions": 33
+    }
+   ],
+   "error": null
+  },
+  "encodekit": {
+   "domain": "base64kit.com",
+   "totals": {
+    "clicks": 0,
+    "impressions": 95,
+    "ctr": 0,
+    "avgPosition": 41.1
+   },
+   "queries": [
+    {
+     "query": "url decode",
+     "clicks": 0,
+     "impressions": 6
+    },
+    {
+     "query": "base64 to text",
+     "clicks": 0,
+     "impressions": 3
+    },
+    {
+     "query": "decode url",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "base63 encode",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "base64 encode",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "decode percent encoding",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "urldecode encode",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "percent encoding javascript",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "decode a url",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "url decoding",
+     "clicks": 0,
+     "impressions": 1
+    }
+   ],
+   "error": null
+  },
+  "xmlformatter": {
+   "domain": "prettyxml.com",
+   "totals": {
+    "clicks": 0,
+    "impressions": 91,
+    "ctr": 0,
+    "avgPosition": 63.3
+   },
+   "queries": [
+    {
+     "query": "validate xml",
+     "clicks": 0,
+     "impressions": 6
+    },
+    {
+     "query": "xml formatter online",
+     "clicks": 0,
+     "impressions": 5
+    },
+    {
+     "query": "xml linter",
+     "clicks": 0,
+     "impressions": 4
+    },
+    {
+     "query": "xml formatter",
+     "clicks": 0,
+     "impressions": 4
+    },
+    {
+     "query": "what is xml formatter",
+     "clicks": 0,
+     "impressions": 3
+    },
+    {
+     "query": "xml validator",
+     "clicks": 0,
+     "impressions": 3
+    },
+    {
+     "query": "xml file validator",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "online xml formatter free",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "verify xml",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "xml online formatter",
+     "clicks": 0,
+     "impressions": 2
+    }
+   ],
+   "error": null
+  },
+  "tidytcontracts": {
+   "domain": "tidycontracts.com",
+   "totals": {
+    "clicks": 0,
+    "impressions": 33,
+    "ctr": 0,
+    "avgPosition": 76
+   },
+   "queries": [
+    {
+     "query": "easy mnda contract",
+     "clicks": 0,
+     "impressions": 3
+    },
+    {
+     "query": "free contractor contract",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "best nda template",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "nda in spanish",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "independent contractor contract sample",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "free independent contractor agreement template",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "independent contractor agreement example",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "independent contractor agreement",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "independent contractor agreement template word",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "free contractor contract template",
+     "clicks": 0,
+     "impressions": 1
+    }
+   ],
+   "error": null
+  },
+  "headshotsnap": {
+   "domain": "headshotsnap.com",
+   "totals": {
+    "clicks": 0,
+    "impressions": 29,
+    "ctr": 0,
+    "avgPosition": 78.1
+   },
+   "queries": [
+    {
+     "query": "ai professional headshot",
+     "clicks": 0,
+     "impressions": 8
+    },
+    {
+     "query": "professional headshot ai",
+     "clicks": 0,
+     "impressions": 7
+    },
+    {
+     "query": "professional ai headshot",
+     "clicks": 0,
+     "impressions": 3
+    },
+    {
+     "query": "ai business headshot",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "professional ai headshots",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "linkedin headshot",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "headshot doctor",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "ai generated professional headshot",
+     "clicks": 0,
+     "impressions": 1
+    },
+    {
+     "query": "doctor headshots",
+     "clicks": 0,
+     "impressions": 1
+    }
+   ],
+   "error": null
+  },
+  "stemextractor": {
+   "domain": "stemextractor.com",
+   "totals": {
+    "clicks": 6,
+    "impressions": 426,
+    "ctr": 1.4,
+    "avgPosition": 54.9
+   },
+   "queries": [
+    {
+     "query": "stem extractor",
+     "clicks": 1,
+     "impressions": 17
+    },
+    {
+     "query": "vocal remover ai",
+     "clicks": 0,
+     "impressions": 12
+    },
+    {
+     "query": "how to remove vocals from a song",
+     "clicks": 0,
+     "impressions": 11
+    },
+    {
+     "query": "acapella extractor",
+     "clicks": 0,
+     "impressions": 10
+    },
+    {
+     "query": "ai vocal remover",
+     "clicks": 0,
+     "impressions": 10
+    },
+    {
+     "query": "ai powered stem splitter",
+     "clicks": 0,
+     "impressions": 9
+    },
+    {
+     "query": "remove vocals from a song",
+     "clicks": 0,
+     "impressions": 7
+    },
+    {
+     "query": "how to remove voice from a song",
+     "clicks": 0,
+     "impressions": 6
+    },
+    {
+     "query": "vocal remover and isolation ai",
+     "clicks": 0,
+     "impressions": 5
+    },
+    {
+     "query": "online stem tool",
+     "clicks": 0,
+     "impressions": 5
+    }
+   ],
+   "error": null
+  },
+  "huemirror": {
+   "domain": "gethuemirror.com",
+   "totals": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "avgPosition": 0
+   },
+   "queries": [],
+   "error": null
+  },
+  "yardcanvas": {
+   "domain": "getyardcanvas.com",
+   "totals": {
+    "clicks": 0,
+    "impressions": 13,
+    "ctr": 0,
+    "avgPosition": 32.7
+   },
+   "queries": [
+    {
+     "query": "yardai",
+     "clicks": 0,
+     "impressions": 5
+    },
+    {
+     "query": "japanese garden landscaping -site:youtube.com -site:reddit.com -site:x.com -site:twitter.com -site:facebook.com -site:instagram.com -site:tiktok.com -site:linkedin.com -site:pinterest.com -site:nytimes.com -site:wsj.com -site:yelp.com -site:rottentomatoes.com",
+     "clicks": 0,
+     "impressions": 3
+    },
+    {
+     "query": "japanese garden stones -site:youtube.com -site:reddit.com -site:x.com -site:twitter.com -site:facebook.com -site:instagram.com -site:tiktok.com -site:linkedin.com -site:pinterest.com -site:nytimes.com -site:wsj.com -site:yelp.com -site:rottentomatoes.com",
+     "clicks": 0,
+     "impressions": 2
+    },
+    {
+     "query": "japanese garden plants and trees -site:youtube.com -site:reddit.com -site:x.com -site:twitter.com -site:facebook.com -site:instagram.com -site:tiktok.com -site:linkedin.com -site:pinterest.com -site:nytimes.com -site:wsj.com -site:yelp.com -site:rottentomatoes.com",
+     "clicks": 0,
+     "impressions": 1
+    }
+   ],
+   "error": null
+  },
+  "movescope": {
+   "domain": "moverscope.com",
+   "totals": {
+    "clicks": 11,
+    "impressions": 1,
+    "ctr": 0.1,
+    "avgPosition": 57.5
+   },
+   "queries": [
+    {
+     "query": "moving companies",
+     "clicks": 1,
+     "impressions": 96
+    },
+    {
+     "query": "moving company in san francisco",
+     "clicks": 1,
+     "impressions": 2
+    },
+    {
+     "query": "philadelphia movers llc",
+     "clicks": 1,
+     "impressions": 2
+    },
+    {
+     "query": "dallas movers",
+     "clicks": 0,
+     "impressions": 92
+    },
+    {
+     "query": "movers",
+     "clicks": 0,
+     "impressions": 71
+    },
+    {
+     "query": "austin movers",
+     "clicks": 0,
+     "impressions": 71
+    },
+    {
+     "query": "movers dallas",
+     "clicks": 0,
+     "impressions": 69
+    },
+    {
+     "query": "licensed movers in charlotte",
+     "clicks": 0,
+     "impressions": 67
+    },
+    {
+     "query": "movers in dallas",
+     "clicks": 0,
+     "impressions": 61
+    },
+    {
+     "query": "minneapolis moving companies",
+     "clicks": 0,
+     "impressions": 57
+    }
+   ],
+   "error": null
+  }
+ }
+}
