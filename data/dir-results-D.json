@@ -1,0 +1,802 @@
+[
+  {
+    "directory": "uneed.best",
+    "site": "XMLFormatter",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85955",
+    "status": "submitted_pending_launch",
+    "evidence": "already submitted: XMLFormatter; draft https://www.uneed.best/edit/waiting-line/85955；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "XMLFormatter",
+    "listingUrl": "https://pitchwall.co/product/xml-formatter-online-amp-xml-validator-format",
+    "status": "submitted_pending_review",
+    "evidence": "after submit: XML Formatter Online &amp; XML Validator — Format, | Status Sponsored Guest Post Watch: Protect your paid backlinks Automatically. Track, monitor, and enforce backlinks you pay for or exchange. Produc；PitchWall 站内状态页显示 Under Review，公开产品页当前 404（免费档预计 >30 天才发布），暂无法验证公开 listing",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "XMLFormatter",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "XMLFormatter",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "XMLFormatter",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "XMLFormatter",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "XMLFormatter",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "XMLFormatter",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "XMLFormatter",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "XMLFormatter",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "EncodeKit",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85958",
+    "status": "submitted_pending_launch",
+    "evidence": "already submitted: EncodeKit; draft https://www.uneed.best/edit/waiting-line/85958；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "not_submitted",
+    "evidence": "hackstack-products.json 无 EncodeKit 条目（产品库仅 9 站），缺产品数据未提交；补齐后可直接复用同一自动化流程",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "EncodeKit",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "StemExtractor",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85963",
+    "status": "submitted_pending_launch",
+    "evidence": "draft page https://www.uneed.best/edit/waiting-line/85963；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "failed",
+    "evidence": "ElementResolutionError: page.click timed out after 3002ms: Locator loc=role:button[name=\"Next\"] matched 1 elements, but none can receive input; element is disabled；Next 按钮不可点（批量连续提交触发限流/校验），建议隔日单站重试",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "StemExtractor",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "HeadshotSnap",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85964",
+    "status": "submitted_pending_launch",
+    "evidence": "draft page https://www.uneed.best/edit/waiting-line/85964；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "HeadshotSnap",
+    "listingUrl": "https://pitchwall.co/product/ai-headshot-generator-professional-headshots",
+    "status": "submitted_pending_review",
+    "evidence": "Under Review; tag=ai(496); details=1200 chars；PitchWall 站内状态页显示 Under Review，公开产品页当前 404（免费档预计 >30 天才发布），暂无法验证公开 listing",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "HeadshotSnap",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "HeadshotSnap",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "HeadshotSnap",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "HeadshotSnap",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "HeadshotSnap",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "HeadshotSnap",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "HeadshotSnap",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "HeadshotSnap",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "HueMirror",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85966",
+    "status": "submitted_pending_launch",
+    "evidence": "draft page https://www.uneed.best/edit/waiting-line/85966；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "HueMirror",
+    "listingUrl": "https://pitchwall.co/product/ai-hair-color-changer-try-a-shade-on-your-selfie",
+    "status": "submitted_pending_review",
+    "evidence": "Under Review; tag=ai(496); details=1200 chars；PitchWall 站内状态页显示 Under Review，公开产品页当前 404（免费档预计 >30 天才发布），暂无法验证公开 listing",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "HueMirror",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "HueMirror",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "HueMirror",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "HueMirror",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "HueMirror",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "HueMirror",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "HueMirror",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "HueMirror",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "YardCanvas",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85967",
+    "status": "submitted_pending_launch",
+    "evidence": "draft page https://www.uneed.best/edit/waiting-line/85967；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "YardCanvas",
+    "listingUrl": "https://pitchwall.co/product/ai-landscape-design-from-a-photo-yardcanvas",
+    "status": "blocked",
+    "evidence": "Submit Product Sponsored Guest Post Watch: Protect your paid backlinks Automatically. Track, monitor, and enforce backlinks you pay for or exchange. Products Submit Product Videos Blog Advertise Search ⌘K My Products Ent；提交页校验未通过/Next 禁用，未生成可提交草稿，可单站重试",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "YardCanvas",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "YardCanvas",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "YardCanvas",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "YardCanvas",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "YardCanvas",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "YardCanvas",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "YardCanvas",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "YardCanvas",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "TidyContracts",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/69470",
+    "status": "submitted_pending_launch",
+    "evidence": "already submitted: TidyContracts; draft https://www.uneed.best/edit/waiting-line/69470；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "TidyContracts",
+    "listingUrl": "https://pitchwall.co/product/tidycontracts-ai-contract-risk-check-for-freelan",
+    "status": "submitted_pending_review",
+    "evidence": "Under Review; tag=Business(630); details=1200 chars；PitchWall 站内状态页显示 Under Review，公开产品页当前 404（免费档预计 >30 天才发布），暂无法验证公开 listing",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "TidyContracts",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "TidyContracts",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "TidyContracts",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "TidyContracts",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "TidyContracts",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "TidyContracts",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "TidyContracts",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "TidyContracts",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "FitoutHK",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85968",
+    "status": "submitted_pending_launch",
+    "evidence": "draft page https://www.uneed.best/edit/waiting-line/85968；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "FitoutHK",
+    "listingUrl": "https://pitchwall.co/product/2026-5",
+    "status": "submitted_pending_review",
+    "evidence": "Under Review; tag=Business(630); details=1200 chars；PitchWall 站内状态页显示 Under Review，公开产品页当前 404（免费档预计 >30 天才发布），暂无法验证公开 listing",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "FitoutHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "FitoutHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "FitoutHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "FitoutHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "FitoutHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "FitoutHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "FitoutHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "FitoutHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "YueziHK",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85969",
+    "status": "submitted_pending_launch",
+    "evidence": "draft page https://www.uneed.best/edit/waiting-line/85969；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "tag=Business(630); details=1200; not edit: https://pitchwall.co/product/submit?plan=free；提交页校验未通过/Next 禁用，未生成可提交草稿，可单站重试",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "YueziHK",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "uneed.best",
+    "site": "MoveScope",
+    "listingUrl": "https://www.uneed.best/edit/waiting-line/85979",
+    "status": "submitted_pending_launch",
+    "evidence": "draft page https://www.uneed.best/edit/waiting-line/85979?new=true；站内草稿箱已确认；Uneed 免费队列一次只排一个 launch，公开 /tool 页需排队发布后才可见",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "pitchwall.co",
+    "site": "MoveScope",
+    "listingUrl": "https://pitchwall.co/product/moving-companies-by-city-licensed-us-movers-amp",
+    "status": "submitted_pending_review",
+    "evidence": "Under Review; tag=Business(630); details=1200 chars；PitchWall 站内状态页显示 Under Review，公开产品页当前 404（免费档预计 >30 天才发布），暂无法验证公开 listing",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "devhunt.org",
+    "site": "MoveScope",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档 nofollow 且排在 8,281 个工具后（预计 ~Nov 2031），dofollow/近期上线需 $19 付费 → 按「禁止付费」跳过（已登录成功，非登录问题）",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "saashub.com",
+    "site": "MoveScope",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：提交第二个产品起必须注册，注册表单含 reCAPTCHA + hCaptcha → 隐形验证，无法自动完成",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "fazier.com",
+    "site": "MoveScope",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Basic Free 档要求站点放置 backlink/embed badge（homepage/footer），Lite 档 $29 付费 → 按 badge/付费规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "twelve.tools",
+    "site": "MoveScope",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：免费档要求站点挂 backlink/badge；去 badge 需 $25.20 付费 → 按规则跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "alltopstartups.com",
+    "site": "MoveScope",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：目录 listing 为付费产品（页面明示 payment，免费 featured 已暂停）→ 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "startupstash.com",
+    "site": "MoveScope",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Get listed / Get featured 为付费产品 → 跳过",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "f6s.com",
+    "site": "MoveScope",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：前置 Cloudflare bot check + 需公司账号/邮箱验证 → blocked",
+    "at": "2026-12-04T18:27:41.694Z"
+  },
+  {
+    "directory": "tinystartups.com",
+    "site": "MoveScope",
+    "listingUrl": "",
+    "status": "blocked",
+    "evidence": "平台级阻断：Google 登录成功，但 5 步提交流程（含人工审核）无法稳定自动完成 → 留人工",
+    "at": "2026-12-04T18:27:41.694Z"
+  }
+]
