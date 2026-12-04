@@ -1,0 +1,452 @@
+[
+ {
+  "directory": "alternativeto.net",
+  "site": "XMLFormatter",
+  "url": "https://prettyxml.com/",
+  "listingUrl": "https://alternativeto.net/software/xmlformatter/",
+  "status": "submitted_pending_review",
+  "evidence": "manage https://alternativeto.net/manage-add-alternatives/?id=51dd54 ; public alt page created, outbound link absent while in moderation queue",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "EncodeKit",
+  "url": "https://base64kit.com/",
+  "listingUrl": "https://alternativeto.net/software/encodekit/",
+  "status": "submitted_pending_review",
+  "evidence": "manage https://alternativeto.net/manage-add-alternatives/?id=8c257d ; public alt page created, outbound link absent while in moderation queue",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "YueziHK",
+  "url": "https://yuezi.hk/",
+  "listingUrl": "https://alternativeto.net/software/yuezihk/",
+  "status": "submitted_pending_review",
+  "evidence": "manage https://alternativeto.net/manage-add-alternatives/?id=7e05fe ; public alt page created, outbound link absent while in moderation queue",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "FitoutHK",
+  "url": "https://fitout.hk/",
+  "listingUrl": "https://alternativeto.net/software/fitouthk/",
+  "status": "submitted_pending_review",
+  "evidence": "manage https://alternativeto.net/manage-add-alternatives/?id=5d6a97 ; public alt page created, outbound link absent while in moderation queue",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "TidyContracts",
+  "url": "https://tidycontracts.com/en",
+  "listingUrl": "https://alternativeto.net/software/tidycontracts/",
+  "status": "submitted_pending_review",
+  "evidence": "manage https://alternativeto.net/manage-add-alternatives/?id=b5f6e7 ; public alt page created, outbound link absent while in moderation queue",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "HueMirror",
+  "url": "https://gethuemirror.com/",
+  "listingUrl": "https://alternativeto.net/software/huemirror/",
+  "status": "submitted_pending_review",
+  "evidence": "manage https://alternativeto.net/manage-add-alternatives/?id=8f8a19 ; public alt page created, outbound link absent while in moderation queue",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "YardCanvas",
+  "url": "https://getyardcanvas.com/",
+  "listingUrl": "https://alternativeto.net/software/yardcanvas/",
+  "status": "submitted_pending_review",
+  "evidence": "manage https://alternativeto.net/manage-add-alternatives/?id=05bbb3 ; public alt page created, outbound link absent while in moderation queue",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "MoveScope",
+  "url": "https://moverscope.com/",
+  "listingUrl": "https://alternativeto.net/software/movescope/",
+  "status": "submitted_pending_review",
+  "evidence": "manage https://alternativeto.net/manage-add-alternatives/?id=f7f0a3 ; public alt page created, outbound link absent while in moderation queue",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "StemExtractor",
+  "url": "https://stemextractor.com/",
+  "listingUrl": "",
+  "status": "validation_error",
+  "evidence": "form submitted twice; stayed on /manage-item/ with empty error array, no app page created (icon 362KB og:image uploaded ok). Needs manual retry.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "alternativeto.net",
+  "site": "HeadshotSnap",
+  "url": "https://headshotsnap.com/",
+  "listingUrl": "",
+  "status": "validation_error",
+  "evidence": "same as StemExtractor; form did not post, no app page created. Needs manual retry.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "HueMirror",
+  "url": "https://gethuemirror.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "HueMirror",
+  "url": "https://gethuemirror.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "HueMirror",
+  "url": "https://gethuemirror.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "HueMirror",
+  "url": "https://gethuemirror.com/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "YardCanvas",
+  "url": "https://getyardcanvas.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "YardCanvas",
+  "url": "https://getyardcanvas.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "YardCanvas",
+  "url": "https://getyardcanvas.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "YardCanvas",
+  "url": "https://getyardcanvas.com/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "HeadshotSnap",
+  "url": "https://headshotsnap.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "HeadshotSnap",
+  "url": "https://headshotsnap.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "HeadshotSnap",
+  "url": "https://headshotsnap.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "HeadshotSnap",
+  "url": "https://headshotsnap.com/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "StemExtractor",
+  "url": "https://stemextractor.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "StemExtractor",
+  "url": "https://stemextractor.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "StemExtractor",
+  "url": "https://stemextractor.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "StemExtractor",
+  "url": "https://stemextractor.com/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "EncodeKit",
+  "url": "https://base64kit.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "EncodeKit",
+  "url": "https://base64kit.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "EncodeKit",
+  "url": "https://base64kit.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "EncodeKit",
+  "url": "https://base64kit.com/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "XMLFormatter",
+  "url": "https://prettyxml.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "XMLFormatter",
+  "url": "https://prettyxml.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "XMLFormatter",
+  "url": "https://prettyxml.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "XMLFormatter",
+  "url": "https://prettyxml.com/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "TidyContracts",
+  "url": "https://tidycontracts.com/en",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "TidyContracts",
+  "url": "https://tidycontracts.com/en",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "TidyContracts",
+  "url": "https://tidycontracts.com/en",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "TidyContracts",
+  "url": "https://tidycontracts.com/en",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "FitoutHK",
+  "url": "https://fitout.hk/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "FitoutHK",
+  "url": "https://fitout.hk/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "FitoutHK",
+  "url": "https://fitout.hk/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "FitoutHK",
+  "url": "https://fitout.hk/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "YueziHK",
+  "url": "https://yuezi.hk/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "YueziHK",
+  "url": "https://yuezi.hk/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "YueziHK",
+  "url": "https://yuezi.hk/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "YueziHK",
+  "url": "https://yuezi.hk/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "saashub.com",
+  "site": "MoveScope",
+  "url": "https://moverscope.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Submit page states \"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\" + Login/Register required. Not automated per site policy.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "devhunt.org",
+  "site": "MoveScope",
+  "url": "https://moverscope.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "Free login OK (Google OAuth). After autofill, submission lands on /account/tools/activate-launch/... which requires paid launch (9 basic same-week, 9 boosted). No free path confirmed; paid forbidden by task.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "sourceforge.net",
+  "site": "MoveScope",
+  "url": "https://moverscope.com/",
+  "listingUrl": "",
+  "status": "blocked",
+  "evidence": "sourceforge.net returns Cloudflare human-verification interstitial (正在进行安全验证) to the agent browser; account+project review also required.",
+  "at": "2026-12-05T02:00:00+08:00"
+ },
+ {
+  "directory": "microlaunch.net",
+  "site": "MoveScope",
+  "url": "https://moverscope.com/",
+  "listingUrl": "",
+  "status": "not_attempted",
+  "evidence": "Requires account signup (Signup button, no logged-in session) and launch scheduling; deprioritised after time budget spent on AlternativeTo.",
+  "at": "2026-12-05T02:00:00+08:00"
+ }
+]
