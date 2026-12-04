@@ -13,7 +13,7 @@ for (const f of files) {
   if (!Array.isArray(arr)) continue;
   for (const r of arr) {
     if (!r || !r.directory || !r.site) continue;
-    if (!/live|submitted|pending/i.test(String(r.status))) continue;
+    if (!/live|submitted|pending|queued/i.test(String(r.status))) continue;
     const key = `${r.directory}|${r.site}`;
     if (seen.has(key)) continue;
     seen.add(key);
