@@ -1,0 +1,62 @@
+[
+ {
+  "slug": "xmlformatter",
+  "repo": "harbor-xmlformatter-directory",
+  "url": "https://github.com/nikanikani1/harbor-xmlformatter-directory",
+  "ok": true
+ },
+ {
+  "slug": "yuezi",
+  "repo": "harbor-yuezi-directory",
+  "url": "https://github.com/nikanikani1/harbor-yuezi-directory",
+  "ok": true
+ },
+ {
+  "slug": "fitout",
+  "repo": "harbor-fitout-directory",
+  "url": "https://github.com/nikanikani1/harbor-fitout-directory",
+  "ok": true
+ },
+ {
+  "slug": "stemextractor",
+  "repo": "harbor-stemextractor-directory",
+  "url": "https://github.com/nikanikani1/harbor-stemextractor-directory",
+  "ok": true
+ },
+ {
+  "slug": "headshotsnap",
+  "repo": "harbor-headshotsnap-directory",
+  "url": "https://github.com/nikanikani1/harbor-headshotsnap-directory",
+  "ok": true
+ },
+ {
+  "slug": "huemirror",
+  "repo": "harbor-huemirror-directory",
+  "url": "https://github.com/nikanikani1/harbor-huemirror-directory",
+  "ok": true
+ },
+ {
+  "slug": "yardcanvas",
+  "repo": "harbor-yardcanvas-directory",
+  "url": "https://github.com/nikanikani1/harbor-yardcanvas-directory",
+  "ok": true
+ },
+ {
+  "slug": "tidytcontracts",
+  "repo": "harbor-tidytcontracts-directory",
+  "url": "https://github.com/nikanikani1/harbor-tidytcontracts-directory",
+  "ok": true
+ },
+ {
+  "slug": "movescope",
+  "repo": "harbor-movescope-directory",
+  "url": "https://github.com/nikanikani1/harbor-movescope-directory",
+  "ok": true
+ },
+ {
+  "slug": "encodekit",
+  "repo": "harbor-encodekit-directory",
+  "url": "https://github.com/nikanikani1/harbor-encodekit-directory",
+  "ok": true
+ }
+]
