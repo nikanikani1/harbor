@@ -24,26 +24,40 @@ for (const s of sites) {
   try {
     await page.goto(url, { timeout: 90000 });
     await page.waitForFunction(
-      () => /总点击次数|暂无数据|No data|没有数据/.test(document.body.innerText),
+      () => /总点击次数|暂无数据|No data|没有数据|无权访问/.test(document.body.innerText),
       undefined,
       { timeout: 30000 }
     ).catch(() => {});
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(1000);
     const data = await page.evaluate(() => {
+      const parseN = (raw) => {
+        if (raw == null) return null;
+        let s = String(raw).trim().replace(/,/g, "");
+        let mult = 1;
+        if (/K$/i.test(s)) { mult = 1e3; s = s.slice(0, -1); }
+        else if (/M$/i.test(s)) { mult = 1e6; s = s.slice(0, -1); }
+        else if (/B$/i.test(s)) { mult = 1e9; s = s.slice(0, -1); }
+        else if (/万$/.test(s)) { mult = 1e4; s = s.slice(0, -1); }
+        else if (/亿$/.test(s)) { mult = 1e8; s = s.slice(0, -1); }
+        s = s.replace(/%$/, "");
+        const n = parseFloat(s);
+        return Number.isFinite(n) ? n * mult : null;
+      };
       const t = document.body.innerText.replace(/\s+/g, " ");
       const num = (label) => {
-        const m = t.match(new RegExp(label + "\\s*([0-9.,]+%?)"));
-        return m ? m[1] : null;
+        const m = t.match(new RegExp(label + "\\s*([0-9.,]+(?:[KMB万]|亿)?%?)"));
+        return m ? parseN(m[1]) : null;
       };
       const noData = /暂无数据|No data|没有数据/.test(t);
+      const denied = /无权访问|no access|权限/i.test(t);
       const processing = /正在处理数据|正在验证|processing/i.test(t);
       const queries = [];
       const rows = [...document.querySelectorAll("tr")];
       for (const tr of rows) {
         const cells = [...tr.querySelectorAll("td")].map((td) => td.innerText.replace(/\s+/g, " ").trim());
         if (cells.length >= 2 && cells[0] && !/点击次数|展示|总点击/.test(cells[0])) {
-          const clicks = parseInt(cells[1], 10);
-          const impressions = parseInt(cells[2], 10);
+          const clicks = parseN(cells[1]);
+          const impressions = cells[2] ? parseN(cells[2]) : null;
           if (cells[0].length > 1 && Number.isFinite(clicks)) {
             queries.push({ query: cells[0], clicks, impressions: Number.isFinite(impressions) ? impressions : null });
           }
@@ -51,6 +65,7 @@ for (const s of sites) {
       }
       return {
         noData,
+        denied,
         processing,
         clicks: num("总点击次数"),
         impressions: num("总曝光次数"),
@@ -59,14 +74,16 @@ for (const s of sites) {
         queries: queries.slice(0, 10),
       };
     });
-    if (data.noData || data.clicks == null) {
+    if (data.denied) {
+      entry.error = "no_permission";
+    } else if (data.noData || data.clicks == null) {
       entry.error = data.processing ? "processing" : data.noData ? "no_data" : "parse_failed";
     } else {
       entry.totals = {
-        clicks: parseInt(String(data.clicks).replace(/,/g, ""), 10),
-        impressions: parseInt(String(data.impressions ?? "0").replace(/,/g, ""), 10),
-        ctr: data.ctr ? parseFloat(String(data.ctr).replace("%", "")) : null,
-        avgPosition: data.position ? parseFloat(String(data.position).replace(/,/g, "")) : null,
+        clicks: Math.round(data.clicks),
+        impressions: Math.round(data.impressions ?? 0),
+        ctr: data.ctr ?? null,
+        avgPosition: data.position ?? null,
       };
       entry.queries = data.queries;
     }
